@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pelvicfloortrainer/core/state/app_state.dart';
+import 'package:pelvicfloortrainer/core/state/country.dart';
 import 'package:pelvicfloortrainer/core/theme/app_theme.dart';
 import 'package:pelvicfloortrainer/features/sources/sources_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -99,6 +100,14 @@ Future<void> _loadFonts() async {
   }
 }
 
+class _FixedCountry extends CountryNotifier {
+  _FixedCountry(this.code);
+  final String code;
+
+  @override
+  String build() => code;
+}
+
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -116,7 +125,10 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [prefsProvider.overrideWithValue(prefs)],
+          overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            countryProvider.overrideWith(() => _FixedCountry(arabic ? 'SA' : 'GB')),
+          ],
           child: RepaintBoundary(
             key: key,
             child: MaterialApp(

@@ -232,6 +232,43 @@ class Strings {
           'How the app applies it: three sessions a day of at least 8 contractions, holds that lengthen over twelve weeks, and a reminder that supervised training is the first-line treatment.',
       'sourcesDisclaimer':
           'This app is not a medical device and does not diagnose, treat, cure or prevent any condition.',
+
+      // country sources
+      'countryLabel': 'Country',
+      'countryGB': 'United Kingdom',
+      'countryUS': 'United States',
+      'countrySA': 'Saudi Arabia',
+      'countryTR': 'Türkiye',
+      'countryOther': 'Elsewhere',
+      'countryDoseOwn':
+          'The health authority here states the dose, and this app follows it.',
+      'countryDoseBorrowed':
+          "The health authority here states no pelvic floor dose. The dose in this app comes from NICE NG123 (UK) and NIDDK (US), and is labelled as theirs, not as this country's.",
+      'countryNothingRead':
+          'No health-authority page for {c} has been read yet, so nothing is claimed for it. The dose comes from NICE NG123 (UK) and NIDDK (US), labelled as theirs.',
+      'docReadOn': 'Read {d}',
+      'docPublishedOn': 'Published {d}',
+      'docMhraLabel': 'MHRA, medical devices: software applications',
+      'docMhra':
+          'Software that claims to diagnose or treat is a medical device in the UK. This app claims neither, and says so on the first screen.',
+      'docNiddkLabel':
+          'NIH / NIDDK, Kegel exercises (three times a day, three positions, a journal, women and men)',
+      'docFdaLabel':
+          'FDA, device software functions including mobile medical applications',
+      'docFda':
+          'US policy is applied function by function. This app does not diagnose or treat, so it stays outside device regulation.',
+      'docAuaLabel': 'AUA/SUFU, stress urinary incontinence guideline',
+      'docAua':
+          'The AUA/SUFU guideline is licensed for individual clinical use only and may not be reproduced in an app. None of its text is used here; the clinical line comes from NICE and NIDDK.',
+      'docMohWomenLabel': 'Saudi Ministry of Health, urinary incontinence in women',
+      'docMohWomen':
+          'The Ministry lists pelvic floor (Kegel) exercises among the non-surgical methods. The page states no dose.',
+      'docMohPostLabel': 'Saudi Ministry of Health, exercise after childbirth',
+      'docMohPost':
+          "The Ministry's postpartum page covers general exercise and states no pelvic floor dose.",
+      'docTrLabel': 'Turkish Ministry of Health, urinary incontinence in women',
+      'docTr':
+          'The Ministry page covers causes and treatment options. It states no pelvic floor training dose.',
       // disclaimer
       'disclaimerTitle': 'Before you start',
       'disclaimerBody':
@@ -322,7 +359,7 @@ class Strings {
       'doseTitle': 'الجرعة التي يتبعها هذا البرنامج',
       'dose45':
           '8 انقباضات على الأقل، ثلاث مرات يوميًا. هذا نص الفقرة 1.4.5 من إرشاد \u2068NICE NG123\u2069.',
-      'sessionShape': '{c} انقباضة، {h}، راحة {r}',
+      'sessionShape': '{c} انقباضة، كل واحدة {h}، ثم راحة {r}',
       'dose44':
           'إرشاد NICE رقم NG123، الفقرة 1.4.4: يُعرض برنامج تدريب خاضع للإشراف لمدة 3 أشهر على الأقل كعلاج أول لسلس البول الإجهادي أو المختلط.',
       'doseLink': 'اقرأ المصدر',
@@ -436,6 +473,40 @@ class Strings {
           'كيف يطبّقه التطبيق: ثلاث جلسات يوميًا من 8 انقباضات على الأقل، وقبضات تطول على مدى اثني عشر أسبوعًا، وتذكير بأن التدريب الخاضع للإشراف هو العلاج الأول.',
       'sourcesDisclaimer':
           'هذا التطبيق ليس جهازًا طبيًا، ولا يشخّص ولا يعالج ولا يشفي أي حالة.',
+
+      'countryLabel': 'الدولة',
+      'countryGB': 'المملكة المتحدة',
+      'countryUS': 'الولايات المتحدة',
+      'countrySA': 'السعودية',
+      'countryTR': 'تركيا',
+      'countryOther': 'بلد آخر',
+      'countryDoseOwn': 'سلطة الصحة هنا تنص على الجرعة، وهذا التطبيق يتبعها.',
+      'countryDoseBorrowed':
+          'سلطة الصحة هنا لا تنص على جرعة لقاع الحوض. الجرعة في هذا التطبيق من \u2068NICE NG123\u2069 (بريطانيا) و\u2068NIDDK\u2069 (أمريكا)، منسوبة إليهما لا إلى هذا البلد.',
+      'countryNothingRead':
+          'لم تُقرأ بعد صفحة لسلطة صحية في {c}، فلا يُنسب إليها شيء. الجرعة من \u2068NICE NG123\u2069 (بريطانيا) و\u2068NIDDK\u2069 (أمريكا)، منسوبة إليهما.',
+      'docReadOn': 'قُرئت في {d}',
+      'docPublishedOn': 'نُشرت في {d}',
+      'docMhraLabel': 'هيئة تنظيم الأدوية البريطانية \u2068MHRA\u2069: الأجهزة الطبية وتطبيقات البرمجيات',
+      'docMhra':
+          'البرنامج الذي يدّعي التشخيص أو العلاج جهاز طبي في بريطانيا. هذا التطبيق لا يدّعي أيًا منهما، ويقول ذلك على الشاشة الأولى.',
+      'docNiddkLabel':
+          'المعاهد الوطنية للصحة \u2068NIDDK\u2069: تمارين كيجل (ثلاث مرات يوميًا، ثلاثة أوضاع، سجل يومي، للنساء والرجال)',
+      'docFdaLabel': 'إدارة الغذاء والدواء الأمريكية \u2068FDA\u2069: وظائف برمجيات الأجهزة',
+      'docFda':
+          'السياسة الأمريكية تُطبَّق وظيفةً وظيفة. هذا التطبيق لا يشخّص ولا يعالج، فيبقى خارج تنظيم الأجهزة.',
+      'docAuaLabel': 'إرشاد \u2068AUA/SUFU\u2069 لسلس الإجهاد',
+      'docAua':
+          'ترخيص إرشاد \u2068AUA/SUFU\u2069 للاستخدام السريري الفردي فقط، ولا يسمح بإعادة نشره في تطبيق. لا يُستخدم من نصه شيء هنا، والسطر السريري مأخوذ من \u2068NICE\u2069 و\u2068NIDDK\u2069.',
+      'docMohWomenLabel': 'وزارة الصحة السعودية: سلس البول عند النساء',
+      'docMohWomen':
+          'تذكر الوزارة تمارين قاع الحوض (كيجل) بين الطرق غير الجراحية. والصفحة لا تنص على جرعة.',
+      'docMohPostLabel': 'وزارة الصحة السعودية: تمارين ما بعد الولادة',
+      'docMohPost':
+          'صفحة الوزارة بعد الولادة تتناول التمرين العام، ولا تنص على جرعة لقاع الحوض.',
+      'docTrLabel': 'وزارة الصحة التركية: سلس البول عند النساء',
+      'docTr':
+          'تتناول الصفحة الأسباب وخيارات العلاج، ولا تنص على جرعة لتدريب قاع الحوض.',
       'disclaimerTitle': 'قبل أن تبدأ',
       'disclaimerBody':
           'هذا التطبيق يعلّم تمارين قاع الحوض. ليس جهازًا طبيًا، ولا يشخّص، ولا يعالج أو يشفي أي حالة. ولا يغني عن أخصائي علاج طبيعي لقاع الحوض، وهو العلاج الأول في الإرشاد الذي يتبعه التطبيق. توقف إذا آلمك تمرين، وراجع طبيبًا في حال الألم أو الثقل أو الضغط أو النزيف أو زيادة التسريب.',
@@ -639,6 +710,42 @@ class Strings {
           'Uygulama nasıl uyguluyor: günde üç seans en az 8 kasılma, on iki hafta boyunca uzayan tutuşlar ve denetimli eğitimin ilk tedavi olduğu hatırlatması.',
       'sourcesDisclaimer':
           'Bu uygulama tıbbi bir cihaz değildir; teşhis etmez, tedavi etmez, iyileştirmez ve herhangi bir durumu önlemez.',
+
+      'countryLabel': 'Ülke',
+      'countryGB': 'Birleşik Krallık',
+      'countryUS': 'Amerika Birleşik Devletleri',
+      'countrySA': 'Suudi Arabistan',
+      'countryTR': 'Türkiye',
+      'countryOther': 'Başka bir ülke',
+      'countryDoseOwn':
+          'Buradaki sağlık otoritesi dozu belirtiyor; uygulama onu izliyor.',
+      'countryDoseBorrowed':
+          'Buradaki sağlık otoritesi pelvik taban dozu belirtmiyor. Uygulamadaki doz NICE NG123 (BK) ve NIDDK (ABD) kaynaklıdır ve onlara atfedilir, bu ülkeye değil.',
+      'countryNothingRead':
+          '{c} için henüz bir sağlık otoritesi sayfası okunmadı, bu yüzden ona hiçbir şey atfedilmiyor. Doz NICE NG123 (BK) ve NIDDK (ABD) kaynaklıdır.',
+      'docReadOn': 'Okunma: {d}',
+      'docPublishedOn': 'Yayın: {d}',
+      'docMhraLabel': 'MHRA, tıbbi cihazlar: yazılım uygulamaları',
+      'docMhra':
+          'Teşhis veya tedavi iddiası taşıyan yazılım Birleşik Krallık’ta tıbbi cihazdır. Bu uygulama ikisini de iddia etmez ve bunu ilk ekranda söyler.',
+      'docNiddkLabel':
+          'NIH / NIDDK, Kegel egzersizleri (günde üç kez, üç pozisyon, günlük, kadın ve erkek)',
+      'docFdaLabel':
+          'FDA, mobil tıbbi uygulamalar dahil cihaz yazılım işlevleri',
+      'docFda':
+          'ABD politikası işlev işlev uygulanır. Bu uygulama teşhis veya tedavi etmediği için cihaz düzenlemesinin dışında kalır.',
+      'docAuaLabel': 'AUA/SUFU, stres idrar kaçırma kılavuzu',
+      'docAua':
+          'AUA/SUFU kılavuzu yalnızca bireysel klinik kullanım için lisanslıdır ve bir uygulamada çoğaltılamaz. Burada metninden hiçbir şey kullanılmadı; klinik çizgi NICE ve NIDDK’dan geliyor.',
+      'docMohWomenLabel': 'Suudi Arabistan Sağlık Bakanlığı, kadınlarda idrar kaçırma',
+      'docMohWomen':
+          'Bakanlık pelvik taban (Kegel) egzersizlerini cerrahi olmayan yöntemler arasında sayıyor. Sayfa doz belirtmiyor.',
+      'docMohPostLabel': 'Suudi Arabistan Sağlık Bakanlığı, doğum sonrası egzersiz',
+      'docMohPost':
+          'Bakanlığın doğum sonrası sayfası genel egzersizi ele alıyor ve pelvik taban dozu belirtmiyor.',
+      'docTrLabel': 'Türkiye Sağlık Bakanlığı, kadınlarda idrar kaçırma',
+      'docTr':
+          'Sayfa nedenleri ve tedavi seçeneklerini ele alıyor. Pelvik taban eğitimi için doz belirtmiyor.',
       'disclaimerTitle': 'Başlamadan önce',
       'disclaimerBody':
           'Bu uygulama pelvik taban kas eğitimini öğretir. Tıbbi bir cihaz değildir, teşhis etmez, bir durumu tedavi etmez veya iyileştirmez. Bu uygulamanın izlediği kılavuzda ilk tedavi olan pelvik sağlık fizyoterapistinin yerini tutmaz. Egzersiz ağrıtıyorsa durun; ağrı, ağırlık, baskı, kanama veya artan kaçırma için bir hekime danışın.',
