@@ -77,10 +77,6 @@ Future<void> _loadFonts() async {
       'assets/fonts/almarai/Almarai-Bold.ttf',
       'assets/fonts/almarai/Almarai-ExtraBold.ttf',
     ],
-    'Amiri': [
-      'assets/fonts/amiri/Amiri-Regular.ttf',
-      'assets/fonts/amiri/Amiri-Bold.ttf',
-    ],
   };
   for (final entry in families.entries) {
     final loader = FontLoader(entry.key);

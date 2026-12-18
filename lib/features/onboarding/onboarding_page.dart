@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/art/art.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/notifications/reminders.dart';
@@ -124,9 +123,18 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Widget _welcome(ThemeData theme, AppPalette p, AppState state) {
     return ListView(
       children: [
-        const SizedBox(height: 4),
-        const LiftArt(height: 112),
-        const SizedBox(height: 8),
+        const SizedBox(height: 2),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Image.asset(
+            'assets/art/onboarding.png',
+            height: 156,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, -0.30),
+          ),
+        ),
+        const SizedBox(height: 10),
         Text(context.tr('welcomeTitle'),
             style: theme.textTheme.displayLarge?.copyWith(fontSize: 34)),
         const SizedBox(height: 14),

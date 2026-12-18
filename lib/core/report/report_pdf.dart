@@ -73,19 +73,19 @@ Future<Uint8List> buildReportPdf({
   final regular = pw.Font.ttf(
     await rootBundle.load('assets/fonts/almarai/Almarai-Regular.ttf'),
   );
-  final bold = pw.Font.ttf(
-    await rootBundle.load('assets/fonts/almarai/Almarai-Bold.ttf'),
-  );
   final latin = pw.Font.ttf(
     await rootBundle.load('assets/fonts/noto/NotoSans-Regular.ttf'),
   );
   final latinBold = pw.Font.ttf(
     await rootBundle.load('assets/fonts/noto/NotoSans-Bold.ttf'),
   );
+  final arabicBold = pw.Font.ttf(
+    await rootBundle.load('assets/fonts/almarai/Almarai-ExtraBold.ttf'),
+  );
 
   final theme = pw.ThemeData.withFont(
     base: rtl ? regular : latin,
-    bold: rtl ? bold : latinBold,
+    bold: rtl ? arabicBold : latinBold,
     fontFallback: rtl ? [latin] : [regular],
   );
 

@@ -55,14 +55,16 @@ class ProgrammePage extends ConsumerWidget {
                     ),
                     Expanded(
                       child: StatTile(
-                        value: '${context.d('${current.holdSeconds}')} ${context.tr('secShort')}',
+                        value: Strings.of(context)
+                            .quantity('${current.holdSeconds}', context.tr('secShort')),
                         label: context.tr('holdLabel'),
                         accent: p.sand,
                       ),
                     ),
                     Expanded(
                       child: StatTile(
-                        value: '${context.d('${current.restSeconds}')} ${context.tr('secShort')}',
+                        value: Strings.of(context)
+                            .quantity('${current.restSeconds}', context.tr('secShort')),
                         label: context.tr('restLabel'),
                         accent: p.sage,
                       ),

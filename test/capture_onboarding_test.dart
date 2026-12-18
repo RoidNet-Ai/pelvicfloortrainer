@@ -77,10 +77,6 @@ Future<void> _loadFonts() async {
       'assets/fonts/almarai/Almarai-Bold.ttf',
       'assets/fonts/almarai/Almarai-ExtraBold.ttf',
     ],
-    'Amiri': [
-      'assets/fonts/amiri/Amiri-Regular.ttf',
-      'assets/fonts/amiri/Amiri-Bold.ttf',
-    ],
   };
   for (final entry in families.entries) {
     final loader = FontLoader(entry.key);
@@ -135,6 +131,14 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 300));
+      // The welcome screen carries a real illustration; decode it before the
+      // capture, or the frame is a blank card.
+      await tester.runAsync(() async {
+        await precacheImage(
+          const AssetImage('assets/art/onboarding.png'),
+          tester.element(find.byType(MaterialApp)),
+        );
+      });
       await tester.pump(const Duration(milliseconds: 600));
       final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(key));
       final file = File('fastlane/screenshots/$locale/raw/07.png');

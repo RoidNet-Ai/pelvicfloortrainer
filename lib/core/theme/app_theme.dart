@@ -91,15 +91,20 @@ class AppPalette {
       Theme.of(context).brightness == Brightness.dark ? dark : light;
 }
 
-/// One type scale for the whole app. Amiri carries headings in both
-/// languages (a book serif in English, a Naskh in Arabic); Almarai reads in
-/// Arabic and Noto Sans in English and Turkish.
+/// One type scale for the whole app. One Arabic face only: Almarai, at a
+/// heavier weight for headings. Latin reads in Noto Sans.
 class AppType {
-  static const String display = 'Amiri';
   static const String sansEn = 'Noto Sans';
   static const String sansAr = 'Almarai';
 
   static String bodyFamily(bool arabic) => arabic ? sansAr : sansEn;
+
+  /// Headings use the same family as body: in Arabic that is Almarai at a
+  /// heavier weight (owner rule: Almarai is the only Arabic face), in Latin
+  /// Noto Sans Bold. No second Arabic face anywhere in the app.
+  static String displayFamily(bool arabic) => bodyFamily(arabic);
+  static FontWeight displayWeight(bool arabic) =>
+      arabic ? FontWeight.w800 : FontWeight.w700;
 
   static List<String> fallbackFor(bool arabic) =>
       arabic ? const [sansEn] : const [sansAr];
@@ -182,28 +187,28 @@ class AppTheme {
         centerTitle: false,
         iconTheme: IconThemeData(color: p.ink),
         titleTextStyle: TextStyle(
-          fontFamily: AppType.display,
+          fontFamily: AppType.displayFamily(arabic),
           fontFamilyFallback: fallback,
           fontSize: 22,
-          fontWeight: FontWeight.w700,
+          fontWeight: AppType.displayWeight(arabic),
           color: p.ink,
         ),
       ),
       textTheme: TextTheme(
         displayLarge: TextStyle(
-          fontFamily: AppType.display,
+          fontFamily: AppType.displayFamily(arabic),
           fontFamilyFallback: fallback,
           fontSize: 40,
-          height: 1.1,
-          fontWeight: FontWeight.w700,
+          height: 1.16,
+          fontWeight: AppType.displayWeight(arabic),
           color: p.ink,
         ),
         headlineMedium: TextStyle(
-          fontFamily: AppType.display,
+          fontFamily: AppType.displayFamily(arabic),
           fontFamilyFallback: fallback,
           fontSize: 27,
-          height: 1.18,
-          fontWeight: FontWeight.w700,
+          height: 1.24,
+          fontWeight: AppType.displayWeight(arabic),
           color: p.ink,
         ),
         titleLarge: t(20, weight: FontWeight.w700, height: 1.25),

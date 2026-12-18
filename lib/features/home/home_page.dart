@@ -69,7 +69,8 @@ class HomePage extends ConsumerWidget {
                 child: StatTile(
                   value: state.bestHold == 0
                       ? '-'
-                      : '${context.d('${state.bestHold}')} ${context.tr('secShort')}',
+                      : Strings.of(context).quantity(
+                          '${state.bestHold}', context.tr('secShort')),
                   label: context.tr('holdsBest'),
                   accent: p.sand,
                 ),

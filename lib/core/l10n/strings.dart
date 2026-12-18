@@ -24,6 +24,11 @@ class Strings {
   /// Arabic included (owner rule 2026-12-15).
   String d(String value) => bidiNumbers(latinDigits(value));
 
+  /// A number with its unit, kept in one run so the unit does not jump to the
+  /// wrong side of the number in Arabic.
+  String quantity(String value, String unit) =>
+      bidiIsolated('${latinDigits(value)} $unit');
+
   String minutes(int n) => switch (code) {
         'ar' => d('$n دقيقة'),
         'tr' => d('$n dakika'),
@@ -81,9 +86,9 @@ class Strings {
       'welcomeTitle': 'The dose, in the open',
       'welcomeSub':
           'At least 8 contractions, three times a day, for twelve weeks. Most apps hide that behind a subscription. Here the whole programme is free, offline, and stated on the first screen.',
-      'welcomeB1': 'Three guided sessions a day, with reminders',
-      'welcomeB2': 'Audio, vibration and on-screen cues: use it without looking',
-      'welcomeB3': 'A 12-week report you can hand to a pelvic health physio',
+      'welcomeB1': 'Three sessions a day, with reminders',
+      'welcomeB2': 'Sound, buzz and screen cues: no need to look',
+      'welcomeB3': 'A 12-week report for your physio',
       'choosePath': 'Which path fits you?',
       'choosePathSub':
           'The muscles are the same; the cautions and the progression are not. You can change this later.',
@@ -293,9 +298,9 @@ class Strings {
       'welcomeTitle': 'الجرعة أمامك، لا خلف جدار',
       'welcomeSub':
           '8 انقباضات على الأقل، ثلاث مرات يوميًا، لمدة 12 أسبوعًا. معظم التطبيقات تخفي هذا خلف اشتراك. هنا البرنامج كامل مجانًا، وبلا إنترنت، ومكتوب على الشاشة الأولى.',
-      'welcomeB1': 'ثلاث جلسات موجّهة يوميًا مع تذكيرات',
-      'welcomeB2': 'إشارات صوتية واهتزاز وشاشة: تستطيع التمرين دون النظر إلى الهاتف',
-      'welcomeB3': 'تقرير 12 أسبوعًا تقدّمه لأخصائي علاج طبيعي لقاع الحوض',
+      'welcomeB1': 'ثلاث جلسات يوميًا مع تذكيرات',
+      'welcomeB2': 'صوت واهتزاز وشاشة: بلا حاجة للنظر',
+      'welcomeB3': 'تقرير 12 أسبوعًا لأخصائي العلاج',
       'choosePath': 'أي مسار يناسبك؟',
       'choosePathSub':
           'العضلات واحدة، لكن التحذيرات والتدرّج يختلفان. يمكنك تغيير المسار لاحقًا.',
@@ -316,8 +321,8 @@ class Strings {
       'homeTitle': 'ثلاث جلسات، اثنا عشر أسبوعًا',
       'doseTitle': 'الجرعة التي يتبعها هذا البرنامج',
       'dose45':
-          '8 انقباضات على الأقل، ثلاث مرات يوميًا. هذا نص الفقرة 1.4.5 من إرشاد NICE NG123.',
-      'sessionShape': '{c} انقباضة، كل واحدة {h}، وبينها {r} للراحة',
+          '8 انقباضات على الأقل، ثلاث مرات يوميًا. هذا نص الفقرة 1.4.5 من إرشاد \u2068NICE NG123\u2069.',
+      'sessionShape': '{c} انقباضة، {h}، راحة {r}',
       'dose44':
           'إرشاد NICE رقم NG123، الفقرة 1.4.4: يُعرض برنامج تدريب خاضع للإشراف لمدة 3 أشهر على الأقل كعلاج أول لسلس البول الإجهادي أو المختلط.',
       'doseLink': 'اقرأ المصدر',
@@ -495,9 +500,9 @@ class Strings {
       'welcomeTitle': 'Doz açıkta',
       'welcomeSub':
           'Günde üç kez en az 8 kasılma, on iki hafta boyunca. Çoğu uygulama bunu aboneliğin arkasına saklar. Burada programın tamamı ücretsiz, çevrimdışı ve ilk ekranda yazılı.',
-      'welcomeB1': 'Günde üç yönlendirilmiş seans ve hatırlatma',
-      'welcomeB2': 'Ses, titreşim ve ekran işaretleri: telefona bakmadan kullanın',
-      'welcomeB3': 'Pelvik sağlık fizyoterapistine gösterebileceğiniz 12 haftalık rapor',
+      'welcomeB1': 'Günde üç seans ve hatırlatma',
+      'welcomeB2': 'Ses, titreşim ve ekran: bakmadan kullanın',
+      'welcomeB3': 'Fizyoterapistiniz için 12 haftalık rapor',
       'choosePath': 'Hangi yol size uygun?',
       'choosePathSub':
           'Kaslar aynı, uyarılar ve ilerleme farklı. Bunu sonra değiştirebilirsiniz.',
