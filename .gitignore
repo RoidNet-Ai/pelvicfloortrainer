@@ -5,3 +5,5 @@ android/.gradle/
 android/key.properties
 android/app/upload-key.jks
 *.iml
+__pycache__/
+*.pyc
