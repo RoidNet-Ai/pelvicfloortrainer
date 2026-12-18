@@ -50,21 +50,29 @@ class ProgrammePage extends ConsumerWidget {
                     Expanded(
                       child: StatTile(
                         value: context.d('${current.contractions}'),
+                        count: current.contractions.toDouble(),
+                        format: (v) => context.d('${v.round()}'),
                         label: context.tr('contractionsLabel'),
                       ),
                     ),
                     Expanded(
                       child: StatTile(
-                        value: Strings.of(context)
-                            .quantity('${current.holdSeconds}', context.tr('secShort')),
+                        value: Strings.of(context).quantity(
+                            '${current.holdSeconds}', context.tr('secShort')),
+                        count: current.holdSeconds.toDouble(),
+                        format: (v) => Strings.of(context)
+                            .quantity('${v.round()}', context.tr('secShort')),
                         label: context.tr('holdLabel'),
                         accent: p.sand,
                       ),
                     ),
                     Expanded(
                       child: StatTile(
-                        value: Strings.of(context)
-                            .quantity('${current.restSeconds}', context.tr('secShort')),
+                        value: Strings.of(context).quantity(
+                            '${current.restSeconds}', context.tr('secShort')),
+                        count: current.restSeconds.toDouble(),
+                        format: (v) => Strings.of(context)
+                            .quantity('${v.round()}', context.tr('secShort')),
                         label: context.tr('restLabel'),
                         accent: p.sage,
                       ),

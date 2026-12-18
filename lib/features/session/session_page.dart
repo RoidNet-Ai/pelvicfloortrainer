@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/data/phases.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/motion/motion.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/cues.dart';
 import '../../core/theme/app_theme.dart';
@@ -27,7 +28,8 @@ class SessionPage extends ConsumerStatefulWidget {
   ConsumerState<SessionPage> createState() => _SessionPageState();
 }
 
-class _SessionPageState extends ConsumerState<SessionPage> {
+class _SessionPageState extends ConsumerState<SessionPage>
+    with TickerProviderStateMixin {
   late final AppState _state = ref.read(appProvider);
   late final WeekPlan _plan = _state.planOn(DateTime.now());
   late final List<Phase> _phases = buildPhases(_plan);
@@ -39,6 +41,19 @@ class _SessionPageState extends ConsumerState<SessionPage> {
   bool _paused = false;
   bool _finished = false;
 
+  /// The hold draining, continuously, not once a second. The timer still owns
+  /// the logic; this only owns what the eye sees.
+  late final AnimationController _drain = AnimationController(
+    vsync: this,
+    duration: Duration(seconds: _phases.first.seconds),
+  );
+
+  /// The ring opening on a squeeze and closing on a release.
+  late final AnimationController _breath = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+
   Phase get _phase => _phases[_index];
 
   @override
@@ -46,6 +61,7 @@ class _SessionPageState extends ConsumerState<SessionPage> {
     super.initState();
     _remaining = _phases.first.seconds;
     _start();
+    _drain.forward(from: 0);
   }
 
   void _start() {
@@ -71,7 +87,33 @@ class _SessionPageState extends ConsumerState<SessionPage> {
       _index += 1;
       _remaining = _phase.seconds;
     });
+    _drain.duration = Duration(seconds: _phase.seconds);
+    _drain.forward(from: 0);
+    _breathTo(_phase.kind);
     _cue();
+  }
+
+  void _breathTo(PhaseKind kind) {
+    switch (kind) {
+      case PhaseKind.squeeze:
+        _breath.forward();
+      case PhaseKind.rest:
+        _breath.reverse();
+      case PhaseKind.prepare:
+      case PhaseKind.done:
+        _breath.value = 0;
+    }
+  }
+
+  void _setPaused(bool paused) {
+    setState(() => _paused = paused);
+    if (paused) {
+      _drain.stop();
+      _breath.stop();
+    } else {
+      _drain.forward();
+      _breathTo(_phase.kind);
+    }
   }
 
   void _cue() {
@@ -90,6 +132,8 @@ class _SessionPageState extends ConsumerState<SessionPage> {
 
   Future<void> _complete() async {
     _timer?.cancel();
+    _drain.stop();
+    _breath.stop();
     setState(() {
       _finished = true;
       _remaining = 0;
@@ -132,6 +176,8 @@ class _SessionPageState extends ConsumerState<SessionPage> {
   @override
   void dispose() {
     _timer?.cancel();
+    _drain.dispose();
+    _breath.dispose();
     _cues.dispose();
     super.dispose();
   }
@@ -169,13 +215,19 @@ class _SessionPageState extends ConsumerState<SessionPage> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-          child: _finished ? _doneView(theme, p) : _runningView(theme, p, progress),
+          child: AnimatedSwitcher(
+            duration: Motion.d(context, Motion.base),
+            child: _finished
+                ? _doneView(theme, p)
+                : _runningView(theme, p, progress, Motion.reduced(context)),
+          ),
         ),
       ),
     );
   }
 
-  Widget _runningView(ThemeData theme, AppPalette p, double progress) {
+  Widget _runningView(
+      ThemeData theme, AppPalette p, double progress, bool reduced) {
     final phase = _phase;
     final label = switch (phase.kind) {
       PhaseKind.prepare => context.tr('prepare'),
@@ -184,8 +236,6 @@ class _SessionPageState extends ConsumerState<SessionPage> {
       PhaseKind.done => context.tr('done'),
     };
     final accent = phase.kind == PhaseKind.squeeze ? p.sea : p.sand;
-    final phaseProgress =
-        phase.seconds == 0 ? 0.0 : 1 - (_remaining / phase.seconds);
     final counter = phase.flick > 0
         ? context.tr('quickFlicks')
         : '${context.d('${phase.contraction}')} / ${context.d('${_plan.contractions}')}';
@@ -211,44 +261,73 @@ class _SessionPageState extends ConsumerState<SessionPage> {
         const SizedBox(height: 18),
         SizedBox(
           height: 320,
-          child: CustomPaint(
-            painter: _HoldRing(
-              session: progress.clamp(0, 1),
-              phase: phaseProgress.clamp(0, 1),
-              track: p.cardDeep,
-              sessionColor: p.sage,
-              phaseColor: accent,
-            ),
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    label,
-                    style: theme.textTheme.displayLarge?.copyWith(
-                      fontSize: 40,
-                      color: accent,
-                    ),
+          child: AnimatedBuilder(
+            animation: Listenable.merge([_drain, _breath]),
+            builder: (context, _) {
+              final elapsed = reduced
+                  ? (phase.seconds == 0
+                      ? 0.0
+                      : 1 - (_remaining / phase.seconds))
+                  : _drain.value;
+              return CustomPaint(
+                painter: _HoldRing(
+                  session: progress.clamp(0, 1),
+                  phase: elapsed.clamp(0, 1),
+                  breath: reduced ? 0 : _breath.value,
+                  track: p.cardDeep,
+                  sessionColor: p.sage,
+                  phaseColor: accent,
+                ),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedSwitcher(
+                        duration: Motion.d(context, Motion.quick),
+                        child: Text(
+                          label,
+                          key: ValueKey(label),
+                          style: theme.textTheme.displayLarge?.copyWith(
+                            fontSize: 40,
+                            color: accent,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      AnimatedSwitcher(
+                        duration: Motion.d(context, Motion.quick),
+                        transitionBuilder: (child, anim) => FadeTransition(
+                          opacity: anim,
+                          child: SlideTransition(
+                            position: Tween<Offset>(
+                              begin: const Offset(0, -0.12),
+                              end: Offset.zero,
+                            ).animate(anim),
+                            child: child,
+                          ),
+                        ),
+                        child: Text(
+                          context.d('$_remaining'),
+                          key: ValueKey(_remaining),
+                          style: theme.textTheme.displayLarge?.copyWith(
+                            fontSize: 64,
+                            height: 1.0,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        context.tr('seconds'),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: p.inkSoft,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    context.d('$_remaining'),
-                    style: theme.textTheme.displayLarge?.copyWith(
-                      fontSize: 64,
-                      height: 1.0,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    context.tr('seconds'),
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: p.inkSoft,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+                ),
+              );
+            },
           ),
         ),
         const Spacer(),
@@ -258,7 +337,7 @@ class _SessionPageState extends ConsumerState<SessionPage> {
           children: [
             Expanded(
               child: OutlinedButton(
-                onPressed: () => setState(() => _paused = !_paused),
+                onPressed: () => _setPaused(!_paused),
                 child: Text(
                   _paused ? context.tr('resumeLabel') : context.tr('pauseLabel'),
                 ),
@@ -281,7 +360,7 @@ class _SessionPageState extends ConsumerState<SessionPage> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(Icons.check_circle_rounded, size: 64, color: p.sage),
+        const _DoneFlourish(),
         const SizedBox(height: 18),
         Text(context.tr('sessionDoneTitle'),
             style: theme.textTheme.headlineMedium),
@@ -304,6 +383,82 @@ class _SessionPageState extends ConsumerState<SessionPage> {
   }
 }
 
+/// The reward: one ring opens out from the check and fades, once. No confetti.
+class _DoneFlourish extends StatefulWidget {
+  const _DoneFlourish();
+
+  @override
+  State<_DoneFlourish> createState() => _DoneFlourishState();
+}
+
+class _DoneFlourishState extends State<_DoneFlourish>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..forward();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (Motion.reduced(context)) _c.value = 1;
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, _) {
+        final t = _c.value;
+        // Two rings leave the check, the second a beat behind the first, and
+        // both fade as they open. One breath out, then still.
+        Widget ring(double phase) {
+          final open = Curves.easeOutCubic.transform(
+            ((t - phase) / (1 - phase)).clamp(0.0, 1.0),
+          );
+          if (open <= 0 || open >= 1) return const SizedBox.shrink();
+          return Opacity(
+            opacity: (1 - open) * 0.8,
+            child: Container(
+              width: 66 + 78 * open,
+              height: 66 + 78 * open,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: p.sage.withValues(alpha: 0.06),
+                border: Border.all(color: p.sage, width: 3),
+              ),
+            ),
+          );
+        }
+
+        final settle = Curves.easeOutBack.transform(t).clamp(0.0, 1.15);
+        return SizedBox(
+          width: 140,
+          height: 140,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              ring(0),
+              ring(0.22),
+              Transform.scale(
+                scale: 0.4 + 0.6 * settle,
+                child: Icon(Icons.check_circle_rounded, size: 64, color: p.sage),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// Two rings: the session as it fills, and the hold draining inside it.
 class _HoldRing extends CustomPainter {
   _HoldRing({
@@ -312,10 +467,12 @@ class _HoldRing extends CustomPainter {
     required this.track,
     required this.sessionColor,
     required this.phaseColor,
+    this.breath = 0,
   });
 
   final double session;
   final double phase;
+  final double breath;
   final Color track;
   final Color sessionColor;
   final Color phaseColor;
@@ -324,7 +481,9 @@ class _HoldRing extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final centre = Offset(size.width / 2, size.height / 2);
     final outer = size.width * 0.46;
-    final inner = size.width * 0.34;
+    // The hold ring opens on a squeeze and closes on a release: the shape of
+    // the thing the body is being asked to do.
+    final inner = size.width * 0.34 * (1 + 0.055 * breath);
 
     // The session as a thin ring outside; the hold as a thick one inside, so
     // the thing the body is doing right now is the thing the eye lands on.
@@ -358,7 +517,7 @@ class _HoldRing extends CustomPainter {
     canvas.drawArc(
       Rect.fromCircle(center: centre, radius: inner),
       -1.5708,
-      6.2832 * phase,
+      6.2832 * (1 - phase),
       false,
       Paint()
         ..color = phaseColor
@@ -370,7 +529,7 @@ class _HoldRing extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _HoldRing old) =>
-      old.session != session || old.phase != phase;
+      old.session != session || old.phase != phase || old.breath != breath;
 }
 
 /// The contractions of the session as small bars: done, current, to come.

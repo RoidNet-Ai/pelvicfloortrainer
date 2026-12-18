@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/art/art.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/motion/motion.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -55,6 +58,8 @@ class HomePage extends ConsumerWidget {
               Expanded(
                 child: StatTile(
                   value: '${(state.adherenceOn(now) * 100).round()}%',
+                  count: state.adherenceOn(now) * 100,
+                  format: (v) => '${v.round()}%',
                   label: context.tr('adherenceLabel'),
                   accent: p.sage,
                 ),
@@ -62,6 +67,8 @@ class HomePage extends ConsumerWidget {
               Expanded(
                 child: StatTile(
                   value: context.d('$done/$sessionsPerDay'),
+                  count: done.toDouble(),
+                  format: (v) => context.d('${v.round()}/$sessionsPerDay'),
                   label: context.tr('sessionsToday'),
                 ),
               ),
@@ -71,6 +78,11 @@ class HomePage extends ConsumerWidget {
                       ? '-'
                       : Strings.of(context).quantity(
                           '${state.bestHold}', context.tr('secShort')),
+                  count: state.bestHold.toDouble(),
+                  format: (v) => v.round() == 0
+                      ? '-'
+                      : Strings.of(context).quantity(
+                          '${v.round()}', context.tr('secShort')),
                   label: context.tr('holdsBest'),
                   accent: p.sand,
                 ),
@@ -89,11 +101,71 @@ class HomePage extends ConsumerWidget {
 
 /// The first screen: the lift, the day's count, one button.
 /// Three dots: the day's three sessions, filled as they are done.
+/// The day finishing is worth one small movement, once: the three marks settle
+/// together, then stay still.
+class _DayPulse extends StatefulWidget {
+  const _DayPulse({required this.active, required this.child});
+
+  final bool active;
+  final Widget child;
+
+  @override
+  State<_DayPulse> createState() => _DayPulseState();
+}
+
+class _DayPulseState extends State<_DayPulse>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.active) _c.forward();
+  }
+
+  @override
+  void didUpdateWidget(covariant _DayPulse old) {
+    super.didUpdateWidget(old);
+    if (widget.active && !old.active) _c.forward(from: 0);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (Motion.reduced(context)) _c.value = 1;
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.active) return widget.child;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, child) {
+        // A single soft swell: up to 1.06 and back, no bounce loop.
+        final swell = math.sin(Curves.easeOut.transform(_c.value) * math.pi);
+        return Transform.scale(scale: 1 + 0.06 * swell, child: child);
+      },
+      child: widget.child,
+    );
+  }
+}
+
 class _SessionDots extends StatelessWidget {
   const _SessionDots({required this.done, required this.rest});
 
   final int done;
   final bool rest;
+
+  bool get allDone => done >= sessionsPerDay;
 
   @override
   Widget build(BuildContext context) {
@@ -103,8 +175,10 @@ class _SessionDots extends StatelessWidget {
       children: [
         for (var i = 0; i < sessionsPerDay; i++) ...[
           if (i > 0) const SizedBox(width: 8),
-          Container(
-            width: 30,
+          AnimatedContainer(
+            duration: Motion.d(context, Motion.base),
+            curve: Motion.enter,
+            width: i == done && !rest && !allDone ? 38 : 30,
             height: 6,
             decoration: BoxDecoration(
               color: rest
@@ -189,9 +263,9 @@ class _Hero extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 4),
-          LiftArt(height: 140),
+          LiftArt(height: 140, breathe: !rest),
           const SizedBox(height: 2),
-          _SessionDots(done: done, rest: rest),
+          _DayPulse(active: allDone && !rest, child: _SessionDots(done: done, rest: rest)),
           const SizedBox(height: 14),
           Text(
             title,
@@ -202,7 +276,10 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 16),
           FilledButton(
             onPressed: onStart,
-            child: Text(cta),
+            child: AnimatedSwitcher(
+              duration: Motion.d(context, Motion.quick),
+              child: Text(cta, key: ValueKey(cta)),
+            ),
           ),
         ],
       ),

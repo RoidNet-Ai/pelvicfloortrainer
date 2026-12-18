@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/l10n/strings.dart';
+import 'core/motion/motion.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
 import 'features/about/disclaimer_page.dart';
@@ -24,11 +25,19 @@ final _router = GoRouter(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
         StatefulShellBranch(
-          routes: [GoRoute(path: '/today', builder: (_, _) => const HomePage())],
+          routes: [
+            GoRoute(
+              path: '/today',
+              pageBuilder: (_, _) => appPage(const HomePage()),
+            )
+          ],
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(path: '/programme', builder: (_, _) => const ProgrammePage())
+            GoRoute(
+              path: '/programme',
+              pageBuilder: (_, _) => appPage(const ProgrammePage()),
+            )
           ],
         ),
         StatefulShellBranch(
@@ -36,17 +45,23 @@ final _router = GoRouter(
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(path: '/settings', builder: (_, _) => const SettingsPage())
+            GoRoute(
+              path: '/settings',
+              pageBuilder: (_, _) => appPage(const SettingsPage()),
+            )
           ],
         ),
       ],
     ),
-    GoRoute(path: '/sources', builder: (_, _) => const SourcesPage()),
-    GoRoute(path: '/disclaimer', builder: (_, _) => const DisclaimerPage()),
-    GoRoute(path: '/report', builder: (_, _) => const ReportPage()),
+    GoRoute(path: '/sources', pageBuilder: (_, _) => appPage(const SourcesPage())),
+    GoRoute(
+        path: '/disclaimer',
+        pageBuilder: (_, _) => appPage(const DisclaimerPage())),
+    GoRoute(path: '/report', pageBuilder: (_, _) => appPage(const ReportPage())),
     GoRoute(
       path: '/session',
-      builder: (_, state) => SessionPage(slot: state.extra as int? ?? 0),
+      pageBuilder: (_, state) =>
+          appPage(SessionPage(slot: state.extra as int? ?? 0)),
     ),
   ],
 );
@@ -82,7 +97,8 @@ class PelvicFloorApp extends ConsumerWidget {
       builder: (context, child) {
         final dark = Theme.of(context).brightness == Brightness.dark;
         final surface = Theme.of(context).scaffoldBackgroundColor;
-        return AnnotatedRegion<SystemUiOverlayStyle>(
+        return MotionGate(
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle(
             statusBarColor: surface,
             statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
@@ -91,7 +107,8 @@ class PelvicFloorApp extends ConsumerWidget {
             systemNavigationBarIconBrightness:
                 dark ? Brightness.light : Brightness.dark,
           ),
-          child: _FirstRunGate(child: child!),
+            child: _FirstRunGate(child: child!),
+          ),
         );
       },
     );

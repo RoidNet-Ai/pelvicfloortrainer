@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
+import '../motion/motion.dart';
 import '../theme/app_theme.dart';
 
 /// Shared page pieces, so every screen keeps the same rhythm: a small label,
@@ -89,11 +90,18 @@ class StatTile extends StatelessWidget {
     required this.value,
     required this.label,
     this.accent,
+    this.count,
+    this.format,
   });
 
   final String value;
   final String label;
   final Color? accent;
+
+  /// When both are given the number counts up to its new value instead of
+  /// jumping; [value] stays as the plain fallback.
+  final double? count;
+  final String Function(double)? format;
 
   @override
   Widget build(BuildContext context) {
@@ -102,13 +110,23 @@ class StatTile extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          value,
-          style: theme.textTheme.headlineMedium?.copyWith(
-            color: accent ?? p.sea,
-            fontSize: 30,
+        if (count != null && format != null)
+          AnimatedCount(
+            value: count!,
+            format: format!,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: accent ?? p.sea,
+              fontSize: 30,
+            ),
+          )
+        else
+          Text(
+            value,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: accent ?? p.sea,
+              fontSize: 30,
+            ),
           ),
-        ),
         const SizedBox(height: 2),
         Text(label, style: theme.textTheme.bodySmall),
       ],

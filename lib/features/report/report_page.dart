@@ -103,6 +103,8 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                     Expanded(
                       child: StatTile(
                         value: '${(numbers.adherence * 100).round()}%',
+                        count: numbers.adherence * 100,
+                        format: (v) => '${v.round()}%',
                         label: context.tr('adherence'),
                         accent: p.sage,
                       ),
@@ -110,6 +112,8 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                     Expanded(
                       child: StatTile(
                         value: context.d('${numbers.sessionsDone}'),
+                        count: numbers.sessionsDone.toDouble(),
+                        format: (v) => context.d('${v.round()}'),
                         label: context.tr('sessionsDone'),
                       ),
                     ),
@@ -121,6 +125,8 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                     Expanded(
                       child: StatTile(
                         value: context.d('${numbers.sessionsPlanned}'),
+                        count: numbers.sessionsPlanned.toDouble(),
+                        format: (v) => context.d('${v.round()}'),
                         label: context.tr('sessionsPlanned'),
                         accent: p.inkSoft,
                       ),
@@ -130,6 +136,10 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                         value: numbers.bestHold == 0
                             ? '-'
                             : context.d('${numbers.bestHold} s'),
+                        count: numbers.bestHold.toDouble(),
+                        format: (v) => v.round() == 0
+                            ? '-'
+                            : context.d('${v.round()} s'),
                         label: context.tr('bestHold'),
                         accent: p.sand,
                       ),
@@ -142,12 +152,16 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                     Expanded(
                       child: StatTile(
                         value: context.d('${numbers.weeksDone}/12'),
+                        count: numbers.weeksDone.toDouble(),
+                        format: (v) => context.d('${v.round()}/12'),
                         label: context.tr('weeksCompleted'),
                       ),
                     ),
                     Expanded(
                       child: StatTile(
                         value: context.d('${numbers.logDays}'),
+                        count: numbers.logDays.toDouble(),
+                        format: (v) => context.d('${v.round()}'),
                         label: context.tr('daysLogged'),
                         accent: p.sage,
                       ),
