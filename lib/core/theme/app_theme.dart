@@ -114,7 +114,6 @@ class AppTheme {
   static ThemeData build(Brightness brightness, {bool arabic = false}) {
     final dark = brightness == Brightness.dark;
     final p = dark ? AppPalette.dark : AppPalette.light;
-    final family = AppType.bodyFamily(arabic);
     final fallback = AppType.fallbackFor(arabic);
 
     final scheme = ColorScheme(
@@ -154,8 +153,7 @@ class AppTheme {
       Color? color,
     }) =>
         TextStyle(
-          fontFamily: family,
-          fontFamilyFallback: fallback,
+              fontFamilyFallback: fallback,
           fontSize: size,
           fontWeight: weight,
           height: height,
@@ -167,7 +165,12 @@ class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      fontFamily: family,
+      // Written as literals, not through `family`: the coverage guard reads the
+      // theme's source to learn which families the app draws with. Baloo
+      // Bhaijaan 2 is the fallback that carries the Turkish letters neither
+      // Almarai nor Noto Sans has.
+      fontFamily: arabic ? 'Almarai' : 'Noto Sans',
+      fontFamilyFallback: arabic ? const ['Noto Sans', 'BalooBhaijaan2'] : const ['Almarai', 'BalooBhaijaan2'],
       scaffoldBackgroundColor: p.paper,
       splashFactory: InkSparkle.splashFactory,
       cardTheme: CardThemeData(
