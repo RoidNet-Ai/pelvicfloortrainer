@@ -2,20 +2,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/art.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 
-/// Today: the dose in the open, the three sessions, adherence, and the two
-/// things a person needs beside the reps: the symptom log and the report.
+/// Today. One picture, one number, one action. Everything else is below the
+/// fold on purpose: a person opens this with a phone in one hand.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     final p = AppPalette.of(context);
     final state = ref.watch(appProvider);
     final now = DateTime.now();
@@ -23,7 +23,8 @@ class HomePage extends ConsumerWidget {
     final week = state.weekOn(now);
     final rest = state.restToday(now);
     final done = state.sessionsOn(now).length;
-    final adherence = state.adherenceOn(now);
+    final next = rest ? 0 : (done < sessionsPerDay ? done : sessionsPerDay);
+    final allDone = !rest && done >= sessionsPerDay;
     final log = state.logFor(dayKey(now));
 
     return Scaffold(
@@ -32,146 +33,183 @@ class HomePage extends ConsumerWidget {
         actions: [
           IconButton(
             tooltip: context.tr('sourcesLink'),
-            icon: const Icon(Icons.menu_book_rounded),
+            icon: const Icon(Icons.menu_book_outlined),
             onPressed: () => context.push('/sources'),
           ),
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
         children: [
-          PageHeader(
-            kicker: context.tr('homeKicker'),
-            title: context.tr('homeTitle'),
+          _Hero(
+            week: week,
+            done: done,
+            rest: rest,
+            allDone: allDone,
+            plan: plan,
+            onStart: () => context.push('/session', extra: next),
           ),
-          const SizedBox(height: 14),
-          const _DoseCard(),
-          const SizedBox(height: 14),
-          if (rest) _RestCard(week: week) else const SizedBox.shrink(),
-          if (rest) const SizedBox(height: 14),
-          SectionCard(
-            title: context.tr('sessionsToday'),
-            trailing: Pill(context.tr('weekOf', {'w': '$week'})),
-            child: Column(
-              children: [
-                for (var i = 0; i < sessionsPerDay; i++)
-                  _SessionRow(
-                    slot: i,
-                    time: state.sessionTimes.length > i
-                        ? state.sessionTimes[i]
-                        : '',
-                    done: state.doneSlot(now, i),
-                    plan: plan,
-                  ),
-              ],
-            ),
+          const SizedBox(height: 22),
+          Row(
+            children: [
+              Expanded(
+                child: StatTile(
+                  value: '${(state.adherenceOn(now) * 100).round()}%',
+                  label: context.tr('adherenceLabel'),
+                  accent: p.sage,
+                ),
+              ),
+              Expanded(
+                child: StatTile(
+                  value: context.d('$done/$sessionsPerDay'),
+                  label: context.tr('sessionsToday'),
+                ),
+              ),
+              Expanded(
+                child: StatTile(
+                  value: state.bestHold == 0
+                      ? '-'
+                      : '${context.d('${state.bestHold}')} ${context.tr('secShort')}',
+                  label: context.tr('holdsBest'),
+                  accent: p.sand,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 14),
-          SectionCard(
-            child: Row(
-              children: [
-                Expanded(
-                  child: StatTile(
-                    value: '${(adherence * 100).round()}%',
-                    label: context.tr('adherenceLabel'),
-                    accent: p.sage,
-                  ),
-                ),
-                Expanded(
-                  child: StatTile(
-                    value: context.d('$done'),
-                    label: context.tr('sessionsToday'),
-                  ),
-                ),
-                Expanded(
-                  child: StatTile(
-                    value: state.bestHold == 0
-                        ? '-'
-                        : context.d('${state.bestHold} s'),
-                    label: context.tr('holdsBest'),
-                    accent: p.sand,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 6),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(
-              context.tr('adherenceSub', {
-                'a': '$done',
-                'b': '${state.plannedOn(now)}',
-              }),
-              style: theme.textTheme.bodySmall,
-            ),
-          ),
-          const SizedBox(height: 16),
-          SectionCard(
-            title: context.tr('quickLog'),
-            trailing: TextButton(
-              onPressed: () => context.go('/log'),
-              child: Text(context.tr('edit')),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(context.tr('quickLogSub'),
-                    style: theme.textTheme.bodyMedium),
-                if (log != null) ...[
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      Pill('${context.tr('leaks')}: ${context.d('${log.leaks}')}'),
-                      Pill('${context.tr('pads')}: ${context.d('${log.pads}')}'),
-                      Pill('${context.tr('urgency')}: ${context.d('${log.urgency}')}'),
-                    ],
-                  ),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          SectionCard(
-            child: Column(
-              children: [
-                NavRow(
-                  icon: Icons.insights_rounded,
-                  label: context.tr('reportLink'),
-                  onTap: () => context.push('/report'),
-                ),
-                Divider(color: p.line),
-                NavRow(
-                  icon: Icons.calendar_view_week_rounded,
-                  label: context.tr('seeProgramme'),
-                  onTap: () => context.go('/programme'),
-                ),
-                Divider(color: p.line),
-                NavRow(
-                  icon: Icons.menu_book_rounded,
-                  label: context.tr('sourcesLink'),
-                  onTap: () => context.push('/sources'),
-                ),
-                Divider(color: p.line),
-                NavRow(
-                  icon: Icons.health_and_safety_outlined,
-                  label: context.tr('limitsLink'),
-                  onTap: () => context.push('/disclaimer'),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          NoteLine(context.tr('offlineNote')),
+          const SizedBox(height: 24),
+          _DoseCard(),
+          const SizedBox(height: 20),
+          _Rows(logToday: log != null),
         ],
       ),
     );
   }
 }
 
-/// The first screen carries the clinical dose, because no competitor does.
+/// The first screen: the lift, the day's count, one button.
+/// Three dots: the day's three sessions, filled as they are done.
+class _SessionDots extends StatelessWidget {
+  const _SessionDots({required this.done, required this.rest});
+
+  final int done;
+  final bool rest;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < sessionsPerDay; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Container(
+            width: 30,
+            height: 6,
+            decoration: BoxDecoration(
+              color: rest
+                  ? p.line
+                  : i < done
+                      ? p.sea
+                      : (i == done ? p.sand : p.cardDeep),
+              borderRadius: BorderRadius.circular(3),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _Hero extends StatelessWidget {
+  const _Hero({
+    required this.week,
+    required this.done,
+    required this.rest,
+    required this.allDone,
+    required this.plan,
+    required this.onStart,
+  });
+
+  final int week;
+  final int done;
+  final bool rest;
+  final bool allDone;
+  final WeekPlan plan;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = AppPalette.of(context);
+
+    final title = rest
+        ? context.tr('restDay')
+        : allDone
+            ? context.tr('sessionDone')
+            : context.tr('sessionCount', {
+                'a': '${done + 1}',
+                'b': '$sessionsPerDay',
+              });
+    final sub = rest
+        ? context.tr('restDaySub')
+        : '${context.d('${plan.contractions}')} × '
+            '${Strings.of(context).seconds(plan.holdSeconds)}'
+            ' · ${context.tr('restLabel')} '
+            '${Strings.of(context).seconds(plan.restSeconds)}';
+    final cta = rest
+        ? context.tr('trainAnyway')
+        : allDone
+            ? context.tr('openLog')
+            : context.tr('startSession');
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [p.seaSoft.withValues(alpha: 0.55), p.card],
+        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: p.line),
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Pill(context.tr('weekOf', {'w': '$week'})),
+              const Spacer(),
+              Text(
+                context.tr('today'),
+                style: theme.textTheme.labelMedium?.copyWith(color: p.inkSoft),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          LiftArt(height: 140),
+          const SizedBox(height: 2),
+          _SessionDots(done: done, rest: rest),
+          const SizedBox(height: 14),
+          Text(
+            title,
+            style: theme.textTheme.displayLarge?.copyWith(fontSize: 36),
+          ),
+          const SizedBox(height: 6),
+          Text(sub, style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: onStart,
+            child: Text(cta),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The dose, kept quiet but always on the first screen: this is the thing no
+/// competitor says.
 class _DoseCard extends StatelessWidget {
   const _DoseCard();
 
@@ -181,21 +219,20 @@ class _DoseCard extends StatelessWidget {
     final p = AppPalette.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: p.seaSoft,
+        color: p.seaSoft.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: p.sea.withValues(alpha: 0.25)),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(context.tr('doseTitle'),
-              style: theme.textTheme.titleMedium?.copyWith(color: p.sea)),
-          const SizedBox(height: 10),
+          Text(
+            context.tr('doseTitle'),
+            style: theme.textTheme.labelMedium?.copyWith(color: p.sea),
+          ),
+          const SizedBox(height: 8),
           Text(context.tr('dose45'), style: theme.textTheme.bodyLarge),
-          const SizedBox(height: 8),
-          Text(context.tr('dose44'), style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(
@@ -210,110 +247,46 @@ class _DoseCard extends StatelessWidget {
   }
 }
 
-class _RestCard extends ConsumerWidget {
-  const _RestCard({required this.week});
-  final int week;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final p = AppPalette.of(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: p.sandSoft,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.spa_outlined, size: 20, color: p.sand),
-              const SizedBox(width: 8),
-              Text(context.tr('restDay'),
-                  style: theme.textTheme.titleMedium),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(context.tr('restDaySub'), style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton(
-              onPressed: () => context.push('/session', extra: 0),
-              child: Text(context.tr('trainAnyway')),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SessionRow extends StatelessWidget {
-  const _SessionRow({
-    required this.slot,
-    required this.time,
-    required this.done,
-    required this.plan,
-  });
-
-  final int slot;
-  final String time;
-  final bool done;
-  final WeekPlan plan;
+class _Rows extends StatelessWidget {
+  const _Rows({required this.logToday});
+  final bool logToday;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final p = AppPalette.of(context);
-    final label = [
-      context.tr('sessionOne'),
-      context.tr('sessionTwo'),
-      context.tr('sessionThree'),
-    ][slot];
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
+    return Container(
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: p.line),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+      child: Column(
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: done ? p.sage.withValues(alpha: 0.18) : p.cardDeep,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              done ? Icons.check_rounded : Icons.circle_outlined,
-              size: 18,
-              color: done ? p.sage : p.inkSoft,
-            ),
+          NavRow(
+            icon: Icons.edit_note_rounded,
+            label: context.tr('logTitle'),
+            value: logToday ? context.tr('logSaved') : null,
+            onTap: () => context.go('/log'),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: theme.textTheme.titleMedium),
-                Text(
-                  '${context.d(time)} · ${context.d('${plan.contractions}')} × ${context.d('${plan.holdSeconds} s')}',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
-            ),
+          Divider(color: p.line),
+          NavRow(
+            icon: Icons.calendar_view_week_rounded,
+            label: context.tr('seeProgramme'),
+            onTap: () => context.go('/programme'),
           ),
-          if (!done)
-            FilledButton(
-              onPressed: () => context.push('/session', extra: slot),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(84, 40),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-              ),
-              child: Text(context.tr('startSession')),
-            )
-          else
-            Pill(context.tr('sessionDone'), color: p.sage),
+          Divider(color: p.line),
+          NavRow(
+            icon: Icons.insights_rounded,
+            label: context.tr('reportLink'),
+            onTap: () => context.push('/report'),
+          ),
+          Divider(color: p.line),
+          NavRow(
+            icon: Icons.health_and_safety_outlined,
+            label: context.tr('limitsLink'),
+            onTap: () => context.push('/disclaimer'),
+          ),
         ],
       ),
     );

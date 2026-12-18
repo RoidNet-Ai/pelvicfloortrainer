@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/art/art.dart';
 import '../../core/data/sources.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/theme/app_theme.dart';
@@ -21,11 +22,13 @@ class SourcesPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
-          PageHeader(
-            kicker: context.tr('sourcesSub'),
-            title: context.tr('sourcesTitle'),
+          Text(
+            context.tr('sourcesSub'),
+            style: theme.textTheme.bodyLarge,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 4),
+          const BookArt(height: 88),
+          const SizedBox(height: 8),
           Text(context.tr('sourcesIntro'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
           for (final source in sources)

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/art.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
@@ -26,12 +27,17 @@ class ProgrammePage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
-          PageHeader(
-            kicker: context.tr('weekOf', {'w': '$week'}),
-            title: context.tr('programmeTitle'),
+          Text(
+            context.tr('weekOf', {'w': '$week'}),
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: p.sea,
+              letterSpacing: 1.1,
+            ),
           ),
           const SizedBox(height: 8),
           Text(context.tr('programmeSub'), style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 14),
+          WeeksArt(currentWeek: week),
           const SizedBox(height: 16),
           SectionCard(
             title: context.tr('thisWeek'),
@@ -49,14 +55,14 @@ class ProgrammePage extends ConsumerWidget {
                     ),
                     Expanded(
                       child: StatTile(
-                        value: context.d('${current.holdSeconds} s'),
+                        value: '${context.d('${current.holdSeconds}')} ${context.tr('secShort')}',
                         label: context.tr('holdLabel'),
                         accent: p.sand,
                       ),
                     ),
                     Expanded(
                       child: StatTile(
-                        value: context.d('${current.restSeconds} s'),
+                        value: '${context.d('${current.restSeconds}')} ${context.tr('secShort')}',
                         label: context.tr('restLabel'),
                         accent: p.sage,
                       ),

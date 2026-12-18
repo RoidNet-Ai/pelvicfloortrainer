@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/art.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
@@ -57,12 +58,19 @@ class _LogPageState extends ConsumerState<LogPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
-          PageHeader(
-            kicker: context.tr('todayLabel'),
-            title: context.tr('logTitle'),
+          Text(
+            context.tr('todayLabel').toUpperCase(),
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: p.sea,
+              letterSpacing: 1.1,
+            ),
           ),
           const SizedBox(height: 8),
           Text(context.tr('logSub'), style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 12),
+          TrendArt(
+            values: logs.reversed.map((e) => e.leaks).toList(),
+          ),
           const SizedBox(height: 16),
           SectionCard(
             child: Column(
@@ -197,21 +205,42 @@ class _LogPageState extends ConsumerState<LogPage> {
     required ValueChanged<int> onPick,
   }) {
     final theme = Theme.of(context);
+    final p = AppPalette.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        Row(
           children: [
-            for (var i = 0; i < values.length; i++)
-              ChoiceChip(
-                label: Text(values[i]),
-                selected: selected == i,
-                onSelected: (_) => onPick(i),
+            for (var i = 0; i < values.length; i++) ...[
+              if (i > 0) const SizedBox(width: 6),
+              Expanded(
+                child: InkWell(
+                  onTap: () => onPick(i),
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    height: 44,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: selected == i ? p.sea : p.cardDeep,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: selected == i ? p.sea : p.line,
+                      ),
+                    ),
+                    child: Text(
+                      values[i],
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: selected == i ? p.onSeaLight : p.ink,
+                        fontSize: 11.5,
+                      ),
+                    ),
+                  ),
+                ),
               ),
+            ],
           ],
         ),
       ],

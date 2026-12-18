@@ -54,6 +54,9 @@ class AppPalette {
   /// The lightest tone.
   final Color bright;
 
+  /// Text drawn on a filled sea surface.
+  Color get onSeaLight => const Color(0xFFF7FBF7);
+
   static const AppPalette light = AppPalette(
     paper: Color(0xFFF4F6F1),
     card: Color(0xFFFCFDFA),

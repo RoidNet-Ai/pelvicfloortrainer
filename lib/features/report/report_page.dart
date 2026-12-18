@@ -88,11 +88,11 @@ class _ReportPageState extends ConsumerState<ReportPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
-          PageHeader(
-            kicker: context.tr('reportSub'),
-            title: context.tr('reportTitle'),
+          Text(
+            context.tr('reportSub'),
+            style: theme.textTheme.bodyLarge,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           Text(context.tr('reportIntro'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
           SectionCard(

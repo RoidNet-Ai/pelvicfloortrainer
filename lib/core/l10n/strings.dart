@@ -45,6 +45,9 @@ class Strings {
 
   static const Map<String, Map<String, String>> _table = {
     'en': {
+      'secShort': 's',
+      'sessionCount': 'Session {a} of {b}',
+      'openLog': 'Open the log',
       'seconds': 'seconds',
       'daysLogged': 'Days logged',
       'generatedOn': 'Generated',
@@ -252,6 +255,9 @@ class Strings {
       'offlineNote': 'No account, no ads, no cloud. Everything stays on this phone.',
     },
     'ar': {
+      'secShort': 'ث',
+      'sessionCount': 'الجلسة {a} من {b}',
+      'openLog': 'افتح سجل اليوم',
       'seconds': 'ثانية',
       'daysLogged': 'أيام مسجّلة',
       'generatedOn': 'أُنشئ في',
@@ -448,6 +454,9 @@ class Strings {
       'offlineNote': 'لا حساب، لا إعلانات، لا سحابة. كل شيء يبقى على هذا الهاتف.',
     },
     'tr': {
+      'secShort': 'sn',
+      'sessionCount': 'Seans {a} / {b}',
+      'openLog': 'Bugünün günlüğünü aç',
       'seconds': 'saniye',
       'daysLogged': 'Kayıtlı gün',
       'generatedOn': 'Oluşturma',
