@@ -16,8 +16,12 @@ import '../../core/widgets/app_widgets.dart';
 /// same phase list, so they cannot drift apart. The phone can stay in a
 /// pocket: the tone and the buzz carry the cue.
 class SessionPage extends ConsumerStatefulWidget {
-  const SessionPage({super.key, required this.slot});
+  const SessionPage({super.key, required this.slot, this.cues});
+
   final int slot;
+
+  /// Injected only by tests and previews, where there is no audio platform.
+  final Cues? cues;
 
   @override
   ConsumerState<SessionPage> createState() => _SessionPageState();
@@ -27,7 +31,7 @@ class _SessionPageState extends ConsumerState<SessionPage> {
   late final AppState _state = ref.read(appProvider);
   late final WeekPlan _plan = _state.planOn(DateTime.now());
   late final List<Phase> _phases = buildPhases(_plan);
-  late final Cues _cues = Cues();
+  late final Cues _cues = widget.cues ?? Cues();
 
   Timer? _timer;
   int _index = 0;
@@ -141,7 +145,11 @@ class _SessionPageState extends ConsumerState<SessionPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('sessionTitle')),
+        title: Text([
+          context.tr('sessionOne'),
+          context.tr('sessionTwo'),
+          context.tr('sessionThree'),
+        ][widget.slot.clamp(0, 2)]),
         actions: [
           IconButton(
             tooltip: _state.audioCues ? context.tr('cueOn') : context.tr('cueOff'),
@@ -176,67 +184,76 @@ class _SessionPageState extends ConsumerState<SessionPage> {
       PhaseKind.done => context.tr('done'),
     };
     final accent = phase.kind == PhaseKind.squeeze ? p.sea : p.sand;
+    final phaseProgress =
+        phase.seconds == 0 ? 0.0 : 1 - (_remaining / phase.seconds);
     final counter = phase.flick > 0
-        ? '${context.tr('quickFlicks')} ${context.d('${phase.flick}/${_plan.quickFlicks}')}'
+        ? context.tr('quickFlicks')
         : '${context.d('${phase.contraction}')} / ${context.d('${_plan.contractions}')}';
 
     return Column(
       children: [
-        const SizedBox(height: 8),
-        Text(counter, style: theme.textTheme.titleMedium),
-        const Spacer(),
+        const SizedBox(height: 6),
+        Text(
+          counter,
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: p.inkSoft,
+            letterSpacing: 1.2,
+          ),
+        ),
+        const SizedBox(height: 10),
+        _ContractionDots(
+          total: _plan.contractions,
+          done: phase.contraction - (phase.kind == PhaseKind.squeeze ? 1 : 0),
+          active: phase.kind == PhaseKind.squeeze || phase.kind == PhaseKind.rest
+              ? phase.contraction
+              : 0,
+        ),
+        const SizedBox(height: 18),
         SizedBox(
-          width: 260,
-          height: 260,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              SizedBox(
-                width: 260,
-                height: 260,
-                child: CircularProgressIndicator(
-                  value: progress.clamp(0, 1),
-                  strokeWidth: 10,
-                  backgroundColor: p.cardDeep,
-                  valueColor: AlwaysStoppedAnimation<Color>(accent),
-                ),
-              ),
-              Column(
+          height: 320,
+          child: CustomPaint(
+            painter: _HoldRing(
+              session: progress.clamp(0, 1),
+              phase: phaseProgress.clamp(0, 1),
+              track: p.cardDeep,
+              sessionColor: p.sage,
+              phaseColor: accent,
+            ),
+            child: Center(
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     label,
-                    style: theme.textTheme.headlineMedium?.copyWith(
+                    style: theme.textTheme.displayLarge?.copyWith(
+                      fontSize: 40,
                       color: accent,
-                      fontSize: 34,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 4),
                   Text(
                     context.d('$_remaining'),
-                    style: theme.textTheme.displayLarge?.copyWith(fontSize: 56),
+                    style: theme.textTheme.displayLarge?.copyWith(
+                      fontSize: 64,
+                      height: 1.0,
+                    ),
                   ),
-                  Text(context.tr('seconds'),
-                      style: theme.textTheme.bodySmall),
+                  const SizedBox(height: 2),
+                  Text(
+                    context.tr('seconds'),
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: p.inkSoft,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
                 ],
               ),
-            ],
+            ),
           ),
         ),
         const Spacer(),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          alignment: WrapAlignment.center,
-          children: [
-            Pill('${context.tr('contractionsLabel')} ${context.d('${_plan.contractions}')}'),
-            Pill('${context.tr('holdLabel')} ${context.d('${_plan.holdSeconds} s')}'),
-            Pill('${context.tr('restLabel')} ${context.d('${_plan.restSeconds} s')}'),
-          ],
-        ),
-        const SizedBox(height: 14),
         NoteLine(context.tr('eyesFree')),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         Row(
           children: [
             Expanded(
@@ -282,6 +299,113 @@ class _SessionPageState extends ConsumerState<SessionPage> {
           onPressed: () => context.pop(),
           child: Text(context.tr('done')),
         ),
+      ],
+    );
+  }
+}
+
+/// Two rings: the session as it fills, and the hold draining inside it.
+class _HoldRing extends CustomPainter {
+  _HoldRing({
+    required this.session,
+    required this.phase,
+    required this.track,
+    required this.sessionColor,
+    required this.phaseColor,
+  });
+
+  final double session;
+  final double phase;
+  final Color track;
+  final Color sessionColor;
+  final Color phaseColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centre = Offset(size.width / 2, size.height / 2);
+    final outer = size.width * 0.46;
+    final inner = size.width * 0.34;
+
+    // The session as a thin ring outside; the hold as a thick one inside, so
+    // the thing the body is doing right now is the thing the eye lands on.
+    canvas.drawCircle(
+      centre,
+      outer,
+      Paint()
+        ..color = track
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5,
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: centre, radius: outer),
+      -1.5708,
+      6.2832 * session,
+      false,
+      Paint()
+        ..color = sessionColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawCircle(
+      centre,
+      inner,
+      Paint()
+        ..color = track
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 12,
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: centre, radius: inner),
+      -1.5708,
+      6.2832 * phase,
+      false,
+      Paint()
+        ..color = phaseColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 12
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _HoldRing old) =>
+      old.session != session || old.phase != phase;
+}
+
+/// The contractions of the session as small bars: done, current, to come.
+class _ContractionDots extends StatelessWidget {
+  const _ContractionDots({
+    required this.total,
+    required this.done,
+    required this.active,
+  });
+
+  final int total;
+  final int done;
+  final int active;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 1; i <= total; i++) ...[
+          if (i > 1) const SizedBox(width: 4),
+          Container(
+            width: 7,
+            height: i == active ? 14 : 7,
+            decoration: BoxDecoration(
+              color: i < active
+                  ? p.sea
+                  : i == active
+                      ? p.sand
+                      : p.cardDeep,
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ),
+        ],
       ],
     );
   }

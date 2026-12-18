@@ -17,7 +17,6 @@ class SettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     final p = AppPalette.of(context);
     final state = ref.watch(appProvider);
     final notifier = ref.read(appProvider.notifier);
@@ -27,11 +26,7 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
-          PageHeader(
-            kicker: context.tr('appName'),
-            title: context.tr('settingsTitle'),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 4),
           SectionCard(
             title: context.tr('language'),
             child: Wrap(
@@ -84,8 +79,8 @@ class SettingsPage extends ConsumerWidget {
                     value: context.d(state.sessionTimes[i]),
                     onTap: () => _pickTime(context, ref, i),
                   ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
+                _ToggleRow(
+                  label: context.tr('reminders'),
                   value: state.remindersOn,
                   onChanged: (on) async {
                     final title = context.tr('appName');
@@ -104,8 +99,6 @@ class SettingsPage extends ConsumerWidget {
                       await Reminders.cancelAll();
                     }
                   },
-                  title: Text(context.tr('reminders'),
-                      style: theme.textTheme.bodyLarge),
                 ),
               ],
             ),
@@ -114,19 +107,15 @@ class SettingsPage extends ConsumerWidget {
           SectionCard(
             child: Column(
               children: [
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
+                _ToggleRow(
+                  label: context.tr('audioCues'),
                   value: state.audioCues,
                   onChanged: notifier.setAudio,
-                  title: Text(context.tr('audioCues'),
-                      style: theme.textTheme.bodyLarge),
                 ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
+                _ToggleRow(
+                  label: context.tr('vibrationCues'),
                   value: state.vibrationCues,
                   onChanged: notifier.setVibration,
-                  title: Text(context.tr('vibrationCues'),
-                      style: theme.textTheme.bodyLarge),
                 ),
               ],
             ),
@@ -173,14 +162,12 @@ class SettingsPage extends ConsumerWidget {
                       mode: LaunchMode.externalApplication),
                 ),
                 Divider(color: p.line),
-                FutureBuilder<PackageInfo>(
-                  future: PackageInfo.fromPlatform(),
+                FutureBuilder<String>(
+                  future: _version(),
                   builder: (context, snap) => NavRow(
                     icon: Icons.info_outline_rounded,
                     label: context.tr('versionLabel'),
-                    value: snap.hasData
-                        ? context.d('${snap.data!.version}+${snap.data!.buildNumber}')
-                        : '',
+                    value: snap.data == null ? '' : context.d(snap.data!),
                   ),
                 ),
               ],
@@ -196,6 +183,17 @@ class SettingsPage extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// A version string, or nothing at all: a plugin that cannot answer must
+  /// not take the settings screen down with it.
+  Future<String> _version() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      return '${info.version}+${info.buildNumber}';
+    } catch (_) {
+      return '';
+    }
   }
 
   String _pathSubKey(TrainingPath path) => switch (path) {
@@ -255,5 +253,35 @@ class SettingsPage extends ConsumerWidget {
     if (ok != true) return;
     await Reminders.cancelAll();
     await ref.read(appProvider.notifier).resetAll();
+  }
+}
+
+/// A label and a switch, without ListTile: the card is a decorated surface, so
+/// a ListTile inside it cannot paint its own ink.
+class _ToggleRow extends StatelessWidget {
+  const _ToggleRow({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(label, style: theme.textTheme.bodyLarge),
+          ),
+          Switch(value: value, onChanged: onChanged),
+        ],
+      ),
+    );
   }
 }

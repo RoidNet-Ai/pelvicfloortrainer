@@ -45,6 +45,8 @@ class Strings {
 
   static const Map<String, Map<String, String>> _table = {
     'en': {
+      'leaksShort': 'Leaks',
+      'padsShort': 'Pads',
       'secShort': 's',
       'sessionCount': 'Session {a} of {b}',
       'openLog': 'Open the log',
@@ -78,7 +80,7 @@ class Strings {
       // onboarding
       'welcomeTitle': 'The dose, in the open',
       'welcomeSub':
-          'Pelvic floor training works when it is done at the right dose: at least 8 contractions, three times a day, for at least 12 weeks. Most apps hide that behind a subscription. Here the whole programme is free, offline, and stated on the first screen.',
+          'At least 8 contractions, three times a day, for twelve weeks. Most apps hide that behind a subscription. Here the whole programme is free, offline, and stated on the first screen.',
       'welcomeB1': 'Three guided sessions a day, with reminders',
       'welcomeB2': 'Audio, vibration and on-screen cues: use it without looking',
       'welcomeB3': 'A 12-week report you can hand to a pelvic health physio',
@@ -104,7 +106,8 @@ class Strings {
       'homeTitle': 'Three sessions, twelve weeks',
       'doseTitle': 'The dose this programme follows',
       'dose45':
-          'NICE NG123, 1.4.5: pelvic floor muscle training programmes should comprise at least 8 contractions performed 3 times per day.',
+          'At least 8 contractions, three times a day. That is what NICE NG123 says at 1.4.5.',
+      'sessionShape': '{c} contractions, {h} each, {r} rest',
       'dose44':
           'NICE NG123, 1.4.4: offer a trial of supervised pelvic floor muscle training of at least 3 months as first-line treatment for stress or mixed urinary incontinence.',
       'doseLink': 'Read the source',
@@ -255,6 +258,8 @@ class Strings {
       'offlineNote': 'No account, no ads, no cloud. Everything stays on this phone.',
     },
     'ar': {
+      'leaksShort': 'التسريب',
+      'padsShort': 'الفوطات',
       'secShort': 'ث',
       'sessionCount': 'الجلسة {a} من {b}',
       'openLog': 'افتح سجل اليوم',
@@ -287,7 +292,7 @@ class Strings {
       'no': 'لا',
       'welcomeTitle': 'الجرعة أمامك، لا خلف جدار',
       'welcomeSub':
-          'تمارين قاع الحوض تنفع عندما تُؤدى بالجرعة الصحيحة: 8 انقباضات على الأقل، ثلاث مرات يوميًا، لمدة 12 أسبوعًا على الأقل. معظم التطبيقات تخفي هذا خلف اشتراك. هنا البرنامج كامل مجانًا، ويعمل بدون إنترنت، ومكتوب على الشاشة الأولى.',
+          '8 انقباضات على الأقل، ثلاث مرات يوميًا، لمدة 12 أسبوعًا. معظم التطبيقات تخفي هذا خلف اشتراك. هنا البرنامج كامل مجانًا، وبلا إنترنت، ومكتوب على الشاشة الأولى.',
       'welcomeB1': 'ثلاث جلسات موجّهة يوميًا مع تذكيرات',
       'welcomeB2': 'إشارات صوتية واهتزاز وشاشة: تستطيع التمرين دون النظر إلى الهاتف',
       'welcomeB3': 'تقرير 12 أسبوعًا تقدّمه لأخصائي علاج طبيعي لقاع الحوض',
@@ -311,7 +316,8 @@ class Strings {
       'homeTitle': 'ثلاث جلسات، اثنا عشر أسبوعًا',
       'doseTitle': 'الجرعة التي يتبعها هذا البرنامج',
       'dose45':
-          'إرشاد NICE رقم NG123، الفقرة 1.4.5: يجب أن يتضمن برنامج تمارين قاع الحوض 8 انقباضات على الأقل تُؤدى 3 مرات يوميًا.',
+          '8 انقباضات على الأقل، ثلاث مرات يوميًا. هذا نص الفقرة 1.4.5 من إرشاد NICE NG123.',
+      'sessionShape': '{c} انقباضة، كل واحدة {h}، وبينها {r} للراحة',
       'dose44':
           'إرشاد NICE رقم NG123، الفقرة 1.4.4: يُعرض برنامج تدريب خاضع للإشراف لمدة 3 أشهر على الأقل كعلاج أول لسلس البول الإجهادي أو المختلط.',
       'doseLink': 'اقرأ المصدر',
@@ -454,6 +460,8 @@ class Strings {
       'offlineNote': 'لا حساب، لا إعلانات، لا سحابة. كل شيء يبقى على هذا الهاتف.',
     },
     'tr': {
+      'leaksShort': 'Kaçırma',
+      'padsShort': 'Ped',
       'secShort': 'sn',
       'sessionCount': 'Seans {a} / {b}',
       'openLog': 'Bugünün günlüğünü aç',
@@ -486,7 +494,7 @@ class Strings {
       'no': 'Hayır',
       'welcomeTitle': 'Doz açıkta',
       'welcomeSub':
-          'Pelvik taban egzersizi doğru dozda yapıldığında işe yarar: en az 8 kasılma, günde 3 kez, en az 12 hafta. Çoğu uygulama bunu aboneliğin arkasına saklar. Burada programın tamamı ücretsiz, çevrimdışı ve ilk ekranda yazılı.',
+          'Günde üç kez en az 8 kasılma, on iki hafta boyunca. Çoğu uygulama bunu aboneliğin arkasına saklar. Burada programın tamamı ücretsiz, çevrimdışı ve ilk ekranda yazılı.',
       'welcomeB1': 'Günde üç yönlendirilmiş seans ve hatırlatma',
       'welcomeB2': 'Ses, titreşim ve ekran işaretleri: telefona bakmadan kullanın',
       'welcomeB3': 'Pelvik sağlık fizyoterapistine gösterebileceğiniz 12 haftalık rapor',
@@ -511,7 +519,8 @@ class Strings {
       'homeTitle': 'Üç seans, on iki hafta',
       'doseTitle': 'Bu programın izlediği doz',
       'dose45':
-          'NICE NG123, 1.4.5: pelvik taban kas eğitimi programları günde 3 kez en az 8 kasılma içermelidir.',
+          'Günde üç kez, en az 8 kasılma. NICE NG123 bunu 1.4.5 maddesinde söylüyor.',
+      'sessionShape': '{c} kasılma, her biri {h}, aralarında {r}',
       'dose44':
           'NICE NG123, 1.4.4: stres veya karışık idrar kaçırmada ilk tedavi olarak en az 3 aylık denetimli pelvik taban kas eğitimi önerilir.',
       'doseLink': 'Kaynağı oku',

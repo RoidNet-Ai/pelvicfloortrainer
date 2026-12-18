@@ -205,8 +205,8 @@ class _ReportPageState extends ConsumerState<ReportPage> {
         ),
         Expanded(
           child: Text(
-            '${context.tr('leaks')} ${context.d(leaks.toStringAsFixed(1))}'
-            ' · ${context.tr('pads')} ${context.d(pads.toStringAsFixed(1))}',
+            '${context.tr('leaksShort')} ${context.d(leaks.toStringAsFixed(1))}'
+            ' · ${context.tr('padsShort')} ${context.d(pads.toStringAsFixed(1))}',
             style: theme.textTheme.titleMedium?.copyWith(color: color),
           ),
         ),

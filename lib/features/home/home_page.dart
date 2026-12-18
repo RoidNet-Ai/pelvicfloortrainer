@@ -152,10 +152,11 @@ class _Hero extends StatelessWidget {
               });
     final sub = rest
         ? context.tr('restDaySub')
-        : '${context.d('${plan.contractions}')} × '
-            '${Strings.of(context).seconds(plan.holdSeconds)}'
-            ' · ${context.tr('restLabel')} '
-            '${Strings.of(context).seconds(plan.restSeconds)}';
+        : context.tr('sessionShape', {
+            'c': '${plan.contractions}',
+            'h': Strings.of(context).seconds(plan.holdSeconds),
+            'r': Strings.of(context).seconds(plan.restSeconds),
+          });
     final cta = rest
         ? context.tr('trainAnyway')
         : allDone
