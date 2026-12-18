@@ -107,7 +107,7 @@ void main() {
 
   for (final (locale, arabic) in [('en-US', false), ('ar-SA', true)]) {
     testWidgets('capture report $locale', (tester) async {
-      SharedPreferences.setMockInitialValues({'pft_state_v1': _seed(arabic: arabic)});
+      SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed(arabic: arabic)});
       final prefs = await SharedPreferences.getInstance();
       final key = GlobalKey();
       tester.view.physicalSize = const Size(1080, 2290);
@@ -132,6 +132,8 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 600));
+      // The harness fails here, not on his phone, if anything overflowed.
+      expect(tester.takeException(), isNull);
       final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(key));
       final file = File('fastlane/screenshots/$locale/raw/05.png');
       await tester.runAsync(() async {

@@ -4,12 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/art.dart';
 import '../../core/data/phases.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/motion/motion.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/cues.dart';
+import '../../core/state/entitlements.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 
@@ -54,12 +56,17 @@ class _SessionPageState extends ConsumerState<SessionPage>
     duration: const Duration(milliseconds: 900),
   );
 
+  /// Weeks 3 to 12 are the subscription. A locked week never starts a timer.
+  late final bool _unlocked =
+      weekUnlocked(ref.read(entitlementsProvider), _plan.week);
+
   Phase get _phase => _phases[_index];
 
   @override
   void initState() {
     super.initState();
     _remaining = _phases.first.seconds;
+    if (!_unlocked) return;
     _start();
     _drain.forward(from: 0);
   }
@@ -217,7 +224,9 @@ class _SessionPageState extends ConsumerState<SessionPage>
           ),
         ],
       ),
-      body: SafeArea(
+      body: !_unlocked
+          ? _lockedView(theme, p)
+          : SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
           child: AnimatedSwitcher(
@@ -227,6 +236,32 @@ class _SessionPageState extends ConsumerState<SessionPage>
                 : _runningView(theme, p, progress, Motion.reduced(context)),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _lockedView(ThemeData theme, AppPalette p) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Live(child: WeeksGateArt(free: freeWeeks, currentWeek: 3)),
+          const SizedBox(height: 20),
+          Text(context.tr('payLockedWeek'),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: () => context.push('/paywall?reason=week'),
+            child: Text(context.tr('paySeeOptions')),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () => context.pop(),
+            child: Text(context.tr('payKeepFree')),
+          ),
+        ],
       ),
     );
   }

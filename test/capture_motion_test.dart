@@ -11,8 +11,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pelvicfloortrainer/core/state/app_state.dart';
 import 'package:pelvicfloortrainer/core/theme/app_theme.dart';
+import 'package:pelvicfloortrainer/features/about/disclaimer_page.dart';
 import 'package:pelvicfloortrainer/features/home/home_page.dart';
-import 'package:pelvicfloortrainer/features/onboarding/onboarding_page.dart';
+import 'package:pelvicfloortrainer/features/log/log_page.dart';
+import 'package:pelvicfloortrainer/features/paywall/paywall_page.dart';
+import 'package:pelvicfloortrainer/features/settings/settings_page.dart';
 import 'package:pelvicfloortrainer/features/programme/programme_page.dart';
 import 'package:pelvicfloortrainer/features/session/session_page.dart';
 import 'package:pelvicfloortrainer/core/state/cues.dart';
@@ -124,7 +127,7 @@ void main() {
   });
 
   testWidgets('home breath frames', (tester) async {
-    SharedPreferences.setMockInitialValues({'pft_state_v1': _seed()});
+    SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
     final prefs = await SharedPreferences.getInstance();
     final key = GlobalKey();
     tester.view.physicalSize = const Size(1080, 2290);
@@ -152,7 +155,7 @@ void main() {
   });
 
   testWidgets('session phase frames', (tester) async {
-    SharedPreferences.setMockInitialValues({'pft_state_v1': _seed()});
+    SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
     final prefs = await SharedPreferences.getInstance();
     final key = GlobalKey();
     tester.view.physicalSize = const Size(1080, 2290);
@@ -194,7 +197,7 @@ void main() {
   });
 
   testWidgets('entrance frames', (tester) async {
-    SharedPreferences.setMockInitialValues({'pft_state_v1': _seed()});
+    SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
     final prefs = await SharedPreferences.getInstance();
     final key = GlobalKey();
     tester.view.physicalSize = const Size(1080, 2290);
@@ -221,8 +224,44 @@ void main() {
     await _shoot(tester, key, 'programme_settled');
   });
 
+  testWidgets('imagery frames', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'pft_tier_v1': 'free',
+      'pft_state_v1': _seed(),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    tester.view.physicalSize = const Size(1080, 2290);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+
+    for (final (name, page) in [
+      ('img_paywall', const PaywallPage(reason: 'week')),
+      ('img_settings', const SettingsPage()),
+      ('img_log', const LogPage()),
+      ('img_disclaimer', const DisclaimerPage()),
+    ]) {
+      final key = GlobalKey();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [prefsProvider.overrideWithValue(prefs)],
+          child: RepaintBoundary(
+            key: key,
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.build(Brightness.light, arabic: false),
+              home: page,
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      expect(tester.takeException(), isNull);
+      await _shoot(tester, key, name);
+    }
+  });
+
   testWidgets('reduce motion holds still', (tester) async {
-    SharedPreferences.setMockInitialValues({'pft_state_v1': _seed()});
+    SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
     final prefs = await SharedPreferences.getInstance();
     final key = GlobalKey();
     tester.view.physicalSize = const Size(1080, 2290);

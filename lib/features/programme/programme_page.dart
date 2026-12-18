@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/art/art.dart';
@@ -6,6 +7,7 @@ import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/motion/motion.dart';
 import '../../core/state/app_state.dart';
+import '../../core/state/entitlements.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 
@@ -106,6 +108,9 @@ class ProgrammePage extends ConsumerWidget {
               plan: planFor(state.path, plan.week),
               current: plan.week == week,
               rest: plan.week == week && isRestDay(state.startDate, now),
+              locked: !weekUnlocked(
+                  ref.watch(entitlementsProvider), plan.week),
+              onTap: () => context.push('/paywall?reason=week'),
             ),
           const SizedBox(height: 16),
           OutlinedButton(
@@ -156,17 +161,24 @@ class _WeekRow extends StatelessWidget {
     required this.plan,
     required this.current,
     required this.rest,
+    this.locked = false,
+    this.onTap,
   });
 
   final WeekPlan plan;
   final bool current;
   final bool rest;
+  final bool locked;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final p = AppPalette.of(context);
-    return Container(
+    return InkWell(
+      onTap: locked ? onTap : null,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
@@ -195,11 +207,16 @@ class _WeekRow extends StatelessWidget {
             ),
           ),
           if (current) Pill(context.tr('currentWeekPill')),
+          if (locked) ...[
+            const SizedBox(width: 6),
+            Icon(Icons.lock_outline_rounded, size: 16, color: p.inkSoft),
+          ],
           if (rest) ...[
             const SizedBox(width: 6),
             Pill(context.tr('restDayPill'), color: p.sand),
           ],
         ],
+      ),
       ),
     );
   }

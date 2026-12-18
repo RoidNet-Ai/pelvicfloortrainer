@@ -7,15 +7,15 @@ The clinical claims are the ones verified in `docs/country-sources.md`.
 ## English
 
 - **Name (27):** Pelvic Floor Trainer: Kegel
-- **Subtitle, Apple (27):** The dose, stated. Free.
-- **Short description, Play (72):** Three pelvic floor sessions a day, twelve weeks. Free, offline.
+- **Subtitle, Apple (29):** The dose, stated. Two weeks free.
+- **Short description, Play (78):** Pelvic floor sessions, three a day. Two weeks free, then subscribe.
 - **Keywords, Apple (99):** kegel,pelvic floor,pelvic floor exercises,kegel exercises,incontinence,bladder,postpartum,prenatal
 
 **Full description**
 
 Pelvic floor training that states its dose on the first screen.
 
-NICE guideline NG123 (1.4.5) says a pelvic floor muscle training programme should comprise at least 8 contractions performed 3 times per day, and (1.4.4) that a trial of supervised training of at least 3 months is the first-line treatment for stress or mixed urinary incontinence. Most apps hide the plan behind a subscription and never say what dose they follow. This one gives you the whole programme, free, with the source a tap away.
+NICE guideline NG123 (1.4.5) says a pelvic floor muscle training programme should comprise at least 8 contractions performed 3 times per day, and (1.4.4) that a trial of supervised training of at least 3 months is the first-line treatment for stress or mixed urinary incontinence. Most apps never say what dose they follow. This one states it on the first screen, with the source a tap away, and the first two weeks are free.
 
 WHAT YOU GET
 
@@ -24,20 +24,24 @@ WHAT YOU GET
 - Separate paths for men, women, prenatal and postpartum. The gentle paths cap the hold and drop the quick flicks.
 - Reminders at the times you choose, on your phone only.
 - A symptom log beside the reps: leaks, pads, urgency and pain.
-- A 12-week report, as a PDF you can hand to a pelvic health physiotherapist: adherence, the longest hold you reached, and how your symptoms changed.
+- A 12-week report, as a PDF you can hand to a pelvic health physiotherapist: adherence, the longest hold you reached, and how your symptoms changed. Part of the subscription.
 - English, Arabic and Turkish, with proper right-to-left layout and Latin digits.
 
 WHAT IT DOES NOT DO
 
 This app is not a medical device. It does not diagnose, treat, cure or prevent any condition. Supervised training with a pelvic health physiotherapist is the first-line treatment in the guideline this app follows, and the app says so inside. Stop if an exercise hurts, and speak to a clinician about pain, heaviness, pressure, bleeding, or leaking that gets worse.
 
-No account. No ads. No cloud. Everything stays on your phone.
+FREE AND PAID, STATED PLAINLY
+
+The first two weeks of the programme, the symptom log and the stop-if-it-hurts screen are free, and they stay free. One subscription carries weeks 3 to 12, the 12-week report, and no ads anywhere in the app. A one-off lifetime purchase does the same and never expires. There is never an ad during a session, on any plan.
+
+No account. No cloud. Your entries stay on your phone.
 
 ## Arabic
 
 - **Name (22):** تمارين كيجل: قاع الحوض
-- **Subtitle, Apple (24):** الجرعة مكتوبة. مجانًا.
-- **Short description, Play (63):** ثلاث جلسات قاع حوض يوميًا، اثنا عشر أسبوعًا. مجانًا وبدون إنترنت.
+- **Subtitle, Apple (28):** الجرعة مكتوبة. أسبوعان مجانًا.
+- **Short description, Play (72):** ثلاث جلسات قاع حوض يوميًا. أسبوعان مجانًا ثم اشتراك.
 - **Keywords, Apple:** تمارين كيجل,قاع الحوض,تمارين الحوض,سلس البول,بعد الولادة,الحمل,المثانة
 
 **Full description**
@@ -65,15 +69,15 @@ No account. No ads. No cloud. Everything stays on your phone.
 ## Turkish
 
 - **Name (25):** Pelvik Taban Egzersizleri
-- **Subtitle, Apple (22):** Doz açık. Ücretsiz.
-- **Short description, Play (61):** Günde üç pelvik taban seansı, on iki hafta. Ücretsiz, çevrimdışı.
+- **Subtitle, Apple (28):** Doz açık. İlk iki hafta ücretsiz.
+- **Short description, Play (74):** Günde üç pelvik taban seansı. İki hafta ücretsiz, sonra abonelik.
 - **Keywords, Apple:** kegel,pelvik taban,pelvik taban egzersizleri,idrar kaçırma,doğum sonrası,hamilelik,mesane
 
 **Full description**
 
 Dozunu ilk ekranda yazan pelvik taban eğitimi.
 
-NICE NG123 kılavuzu 1.4.5'te pelvik taban kas eğitimi programının günde 3 kez en az 8 kasılma içermesi gerektiğini, 1.4.4'te ise en az 3 aylık denetimli eğitimin stres veya karışık idrar kaçırmada ilk tedavi olduğunu söyler. Çoğu uygulama planı abonelik arkasına saklar ve hangi dozu izlediğini hiç yazmaz. Bu uygulama programın tamamını ücretsiz verir ve kaynağı bir dokunuş uzağa koyar.
+NICE NG123 kılavuzu 1.4.5'te pelvik taban kas eğitimi programının günde 3 kez en az 8 kasılma içermesi gerektiğini, 1.4.4'te ise en az 3 aylık denetimli eğitimin stres veya karışık idrar kaçırmada ilk tedavi olduğunu söyler. Çoğu uygulama hangi dozu izlediğini hiç yazmaz. Bu uygulama dozu ilk ekranda yazar, kaynağı bir dokunuş uzağa koyar ve ilk iki hafta ücretsizdir.
 
 Neler var
 
@@ -89,7 +93,11 @@ Neleri yapmaz
 
 Bu uygulama tıbbi bir cihaz değildir. Hiçbir durumu teşhis etmez, tedavi etmez, iyileştirmez veya önlemez. Bu uygulamanın izlediği kılavuzda ilk tedavi, pelvik sağlık fizyoterapistiyle denetimli eğitimdir ve uygulama bunu içinde söyler. Egzersiz ağrıtıyorsa durun; ağrı, ağırlık, baskı, kanama veya artan kaçırma için bir hekime danışın.
 
-Hesap yok. Reklam yok. Bulut yok. Her şey telefonunuzda kalır.
+ÜCRETSİZ VE ÜCRETLİ, AÇIKÇA
+
+Programın ilk iki haftası, belirti günlüğü ve ağrıda dur ekranı ücretsizdir ve ücretsiz kalır. Tek bir abonelik 3. haftadan 12. haftaya, 12 haftalık rapora ve uygulamada reklamsızlığa açılır. Tek ödemeli ömür boyu seçenek aynısını yapar ve süresi dolmaz. Hangi planda olursanız olun, seans sırasında asla reklam yoktur.
+
+Hesap yok. Bulut yok. Kayıtlarınız telefonunuzda kalır.
 
 ## Not for the listing, for us
 - Play category: Health & Fitness. Tags must come from the official Play tags list in the skills repo, which this sandbox cannot reach; not invented here.

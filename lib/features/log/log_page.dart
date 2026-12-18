@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/art/art.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/motion/motion.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -45,6 +46,15 @@ class _LogPageState extends ConsumerState<LogPage> {
     _loaded = true;
   }
 
+  /// The last fourteen days, oldest first, true where a day has an entry.
+  List<bool> _lastFourteen(AppState state) {
+    final today = DateTime.now();
+    return [
+      for (var i = 13; i >= 0; i--)
+        state.logFor(dayKey(today.subtract(Duration(days: i)))) != null,
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -58,6 +68,10 @@ class _LogPageState extends ConsumerState<LogPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
+          Live(
+            child: DayStripArt(logged: _lastFourteen(ref.watch(appProvider))),
+          ),
+          const SizedBox(height: 10),
           Text(
             context.tr('todayLabel').toUpperCase(),
             style: theme.textTheme.labelMedium?.copyWith(

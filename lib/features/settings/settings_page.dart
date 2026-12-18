@@ -6,9 +6,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/data/programme.dart';
+import '../../core/art/art.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/motion/motion.dart';
 import '../../core/notifications/reminders.dart';
 import '../../core/state/app_state.dart';
+import '../../core/state/entitlements.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 
@@ -26,7 +29,8 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
-          const SizedBox(height: 4),
+          const Live(child: DialArt(height: 74)),
+          const SizedBox(height: 6),
           SectionCard(
             title: context.tr('language'),
             child: Wrap(
@@ -137,6 +141,17 @@ class SettingsPage extends ConsumerWidget {
                   label: context.tr('terms'),
                   onTap: () => launchUrl(Uri.parse(AppConfig.termsOfUseUrl),
                       mode: LaunchMode.externalApplication),
+                ),
+                Divider(color: p.line),
+                NavRow(
+                  icon: Icons.workspace_premium_outlined,
+                  label: context.tr('payManage'),
+                  value: switch (ref.watch(entitlementsProvider)) {
+                    Tier.free => context.tr('payFree'),
+                    Tier.subscriber => context.tr('payActiveSub'),
+                    Tier.lifetime => context.tr('payActiveLife'),
+                  },
+                  onTap: () => context.push('/paywall'),
                 ),
                 Divider(color: p.line),
                 NavRow(

@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/art.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/motion/motion.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -24,7 +26,7 @@ class DisclaimerPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
         children: [
-          Icon(Icons.health_and_safety_outlined, size: 44, color: p.sea),
+          const Live(child: GuardArt(height: 96)),
           const SizedBox(height: 16),
           Text(context.tr('disclaimerBody'), style: theme.textTheme.bodyLarge),
           const SizedBox(height: 18),

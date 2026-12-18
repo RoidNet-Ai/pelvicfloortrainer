@@ -236,3 +236,22 @@ class _EnterFadeState extends State<EnterFade>
     );
   }
 }
+
+/// Art that is alive without costing frames: the picture is painted once,
+/// isolated in its own layer, and the movement is a transform on that layer.
+/// No repaint per frame, no layout, nothing that competes with a scroll or a
+/// session timer. Reduce motion parks it.
+class Live extends StatelessWidget {
+  const Live({super.key, required this.child, this.amplitude = 0.012});
+
+  final Widget child;
+  final double amplitude;
+
+  @override
+  Widget build(BuildContext context) {
+    return Breathing(
+      amplitude: amplitude,
+      child: RepaintBoundary(child: child),
+    );
+  }
+}

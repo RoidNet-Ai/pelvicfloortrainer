@@ -12,7 +12,7 @@ import '../theme/app_theme.dart';
 
 /// The hero: a bowl, and the lift coming out of it. The three arcs are the
 /// three sessions of the day; the dot is the cue.
-class LiftArt extends StatefulWidget {
+class LiftArt extends StatelessWidget {
   const LiftArt({
     super.key,
     this.height = 168,
@@ -23,68 +23,29 @@ class LiftArt extends StatefulWidget {
   final double height;
   final bool dim;
 
-  /// When true the rings breathe: in for one slow count, out for another. It
-  /// is the same movement the session asks for, shown before you start.
+  /// When true the rings breathe: one slow scale on an isolated layer, so the
+  /// picture is painted once and only the transform moves.
   final bool breathe;
-
-  @override
-  State<LiftArt> createState() => _LiftArtState();
-}
-
-class _LiftArtState extends State<LiftArt>
-    with SingleTickerProviderStateMixin {
-  AnimationController? _breath;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.breathe) {
-      _breath = AnimationController(vsync: this, duration: Motion.breath)
-        ..repeat(reverse: true);
-    }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final c = _breath;
-    if (c == null) return;
-    if (Motion.reduced(context)) {
-      if (c.isAnimating) c.stop();
-      c.value = 0;
-    } else if (!c.isAnimating) {
-      c.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _breath?.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final p = AppPalette.of(context);
-    Widget paint(double breath) => CustomPaint(
-          painter: _LiftPainter(
-            bowl: p.sea,
-            arcs: [p.seaSoft, p.sandSoft, p.sand],
-            cue: widget.dim ? p.inkSoft : p.sand,
-            ground: p.cardDeep,
-            breath: breath,
-          ),
-        );
-    final c = _breath;
+    final painted = RepaintBoundary(
+      child: CustomPaint(
+        painter: _LiftPainter(
+          bowl: p.sea,
+          arcs: [p.seaSoft, p.sandSoft, p.sand],
+          cue: dim ? p.inkSoft : p.sand,
+          ground: p.cardDeep,
+        ),
+      ),
+    );
     return SizedBox(
-      height: widget.height,
+      height: height,
       width: double.infinity,
-      child: c == null
-          ? paint(0)
-          : AnimatedBuilder(
-              animation: c,
-              builder: (_, _) => paint(c.value),
-            ),
+      child: breathe
+          ? Breathing(amplitude: 0.085, child: painted)
+          : painted,
     );
   }
 }
@@ -95,14 +56,12 @@ class _LiftPainter extends CustomPainter {
     required this.arcs,
     required this.cue,
     required this.ground,
-    this.breath = 0,
   });
 
   final Color bowl;
   final List<Color> arcs;
   final Color cue;
   final Color ground;
-  final double breath;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -113,12 +72,9 @@ class _LiftPainter extends CustomPainter {
 
     // Three nested rings: the levels the programme climbs, and the hold at
     // the centre. A ring is the shape of a contraction held still.
-    // The breath: the rings open a little and the hold at the centre opens a
-    // little more, the way the muscle does.
-    final lift = 1 + 0.09 * breath;
-    final outer = h * 0.40 * lift;
-    final middle = h * 0.27 * lift;
-    final inner = h * 0.13 * (1 + 0.18 * breath);
+    final outer = h * 0.40;
+    final middle = h * 0.27;
+    final inner = h * 0.13;
 
     canvas.drawCircle(
       Offset(cx, cy),
@@ -126,7 +82,7 @@ class _LiftPainter extends CustomPainter {
       Paint()
         ..color = arcs.first.withValues(alpha: 0.55)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = h * 0.045 * (1 + 0.25 * breath),
+        ..strokeWidth = h * 0.045,
     );
     canvas.drawCircle(
       Offset(cx, cy),
@@ -134,7 +90,7 @@ class _LiftPainter extends CustomPainter {
       Paint()
         ..color = arcs[1].withValues(alpha: 0.75)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = h * 0.05 * (1 + 0.18 * breath),
+        ..strokeWidth = h * 0.05,
     );
     canvas.drawCircle(Offset(cx, cy), inner, Paint()..color = bowl);
 
@@ -144,8 +100,7 @@ class _LiftPainter extends CustomPainter {
   bool shouldRepaint(covariant _LiftPainter old) =>
       old.bowl != bowl ||
       old.cue != cue ||
-      old.ground != ground ||
-      old.breath != breath;
+      old.ground != ground;
 }
 
 /// The twelve weeks as rising bars, with the current week marked. Real
@@ -442,4 +397,317 @@ class _BookPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _BookPainter old) => old.line != line;
+}
+
+
+/// The symptom log as the fortnight it is: one mark per day, filled where
+/// something was written down. Drawn from the real entries, not decoration.
+class DayStripArt extends StatelessWidget {
+  const DayStripArt({super.key, required this.logged, this.height = 54});
+
+  /// Oldest first. True where that day has an entry.
+  final List<bool> logged;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: CustomPaint(
+        painter: _DayStripPainter(
+          logged: logged,
+          filled: p.sea,
+          empty: p.cardDeep,
+          today: p.sand,
+        ),
+      ),
+    );
+  }
+}
+
+class _DayStripPainter extends CustomPainter {
+  _DayStripPainter({
+    required this.logged,
+    required this.filled,
+    required this.empty,
+    required this.today,
+  });
+
+  final List<bool> logged;
+  final Color filled;
+  final Color empty;
+  final Color today;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final n = logged.isEmpty ? 14 : logged.length;
+    final gap = size.width * 0.02;
+    final w = (size.width - gap * (n - 1)) / n;
+    for (var i = 0; i < n; i++) {
+      final isToday = i == n - 1;
+      final h = isToday ? size.height : size.height * 0.62;
+      final rect = RRect.fromRectAndRadius(
+        Rect.fromLTWH(i * (w + gap), size.height - h, w, h),
+        Radius.circular(w * 0.42),
+      );
+      canvas.drawRRect(
+        rect,
+        Paint()..color = logged[i] ? filled : empty,
+      );
+      if (isToday) {
+        canvas.drawCircle(
+          Offset(i * (w + gap) + w / 2, size.height * 0.22),
+          w * 0.22,
+          Paint()..color = today,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DayStripPainter old) =>
+      old.logged != logged || old.filled != filled;
+}
+
+/// Settings as a dial: the app adjusted, not a wall of switches.
+class DialArt extends StatelessWidget {
+  const DialArt({super.key, this.height = 78});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: CustomPaint(
+        painter: _DialPainter(sea: p.sea, sand: p.sand, sage: p.sage, track: p.cardDeep),
+      ),
+    );
+  }
+}
+
+class _DialPainter extends CustomPainter {
+  _DialPainter({
+    required this.sea,
+    required this.sand,
+    required this.sage,
+    required this.track,
+  });
+
+  final Color sea;
+  final Color sand;
+  final Color sage;
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centre = Offset(size.width / 2, size.height * 0.86);
+    final radius = size.height * 0.70;
+    final rect = Rect.fromCircle(center: centre, radius: radius);
+    // Three arcs, each shorter than the one outside it: the same three-level
+    // shape as the home rings, seen from the side.
+    final arcs = [
+      (radius, 0.62, sea, 7.0),
+      (radius * 0.72, 0.78, sand, 7.0),
+      (radius * 0.44, 0.92, sage, 7.0),
+    ];
+    for (final (r, sweep, color, width) in arcs) {
+      final arcRect = Rect.fromCircle(center: centre, radius: r);
+      canvas.drawArc(
+        arcRect,
+        3.14159 + (3.14159 - 3.14159 * sweep) / 2,
+        3.14159 * sweep,
+        false,
+        Paint()
+          ..color = track
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawArc(
+        arcRect,
+        3.14159 + (3.14159 - 3.14159 * sweep) / 2,
+        3.14159 * sweep * 0.72,
+        false,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+    canvas.drawCircle(
+      centre,
+      radius * 0.10,
+      Paint()..color = sea,
+    );
+    // Keeps the rect variable meaningful for the analyser.
+    assert(rect.left <= rect.right);
+  }
+
+  @override
+  bool shouldRepaint(covariant _DialPainter old) => old.sea != sea;
+}
+
+/// The health note as a guard: two arcs meeting at a point, closed and calm.
+class GuardArt extends StatelessWidget {
+  const GuardArt({super.key, this.height = 92});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: CustomPaint(
+        painter: _GuardPainter(sea: p.sea, sage: p.sage, track: p.cardDeep),
+      ),
+    );
+  }
+}
+
+class _GuardPainter extends CustomPainter {
+  _GuardPainter({required this.sea, required this.sage, required this.track});
+
+  final Color sea;
+  final Color sage;
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final top = size.height * 0.06;
+    final bottom = size.height * 0.94;
+    final half = size.height * 0.40;
+
+    final outer = Path()
+      ..moveTo(cx - half, top + size.height * 0.10)
+      ..quadraticBezierTo(cx - half, bottom - size.height * 0.10, cx, bottom)
+      ..quadraticBezierTo(cx + half, bottom - size.height * 0.10, cx + half,
+          top + size.height * 0.10);
+    canvas.drawPath(
+      outer,
+      Paint()
+        ..color = track
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 10
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawPath(
+      outer,
+      Paint()
+        ..color = sage
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round,
+    );
+    // The line across: the boundary the app will not cross.
+    canvas.drawLine(
+      Offset(cx - half * 0.62, size.height * 0.46),
+      Offset(cx + half * 0.62, size.height * 0.46),
+      Paint()
+        ..color = sea
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _GuardPainter old) => old.sea != sea;
+}
+
+/// The twelve weeks, with the free ones filled: what you have and what a
+/// subscription opens, in one picture.
+class WeeksGateArt extends StatelessWidget {
+  const WeeksGateArt({
+    super.key,
+    required this.free,
+    required this.currentWeek,
+    this.height = 76,
+  });
+
+  final int free;
+  final int currentWeek;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: CustomPaint(
+        painter: _WeeksGatePainter(
+          free: free,
+          current: currentWeek,
+          filled: p.sea,
+          open: p.cardDeep,
+          line: p.line,
+          marker: p.sand,
+        ),
+      ),
+    );
+  }
+}
+
+class _WeeksGatePainter extends CustomPainter {
+  _WeeksGatePainter({
+    required this.free,
+    required this.current,
+    required this.filled,
+    required this.open,
+    required this.line,
+    required this.marker,
+  });
+
+  final int free;
+  final int current;
+  final Color filled;
+  final Color open;
+  final Color line;
+  final Color marker;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const n = 12;
+    final gap = size.width * 0.014;
+    final w = (size.width - gap * (n - 1)) / n;
+    for (var i = 0; i < n; i++) {
+      final h = size.height * (0.55 + 0.45 * (i / (n - 1)));
+      final rect = RRect.fromRectAndRadius(
+        Rect.fromLTWH(i * (w + gap), size.height - h, w, h),
+        Radius.circular(w * 0.36),
+      );
+      if (i < free) {
+        canvas.drawRRect(rect, Paint()..color = filled);
+      } else {
+        canvas.drawRRect(rect, Paint()..color = open);
+        canvas.drawRRect(
+          rect,
+          Paint()
+            ..color = line
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.2,
+        );
+      }
+    }
+    // Where the person is now.
+    final idx = (current - 1).clamp(0, n - 1);
+    canvas.drawCircle(
+      Offset(idx * (w + gap) + w / 2, size.height * 0.16),
+      w * 0.22,
+      Paint()..color = marker,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _WeeksGatePainter old) =>
+      old.free != free || old.current != current;
 }

@@ -1,14 +1,17 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/art/art.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/motion/motion.dart';
 import '../../core/report/report_pdf.dart';
 import '../../core/state/app_state.dart';
+import '../../core/state/entitlements.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 
@@ -83,6 +86,30 @@ class _ReportPageState extends ConsumerState<ReportPage> {
     final state = ref.watch(appProvider);
     final now = DateTime.now();
     final numbers = numbersFor(state, now);
+
+    if (!reportUnlocked(ref.watch(entitlementsProvider))) {
+      return Scaffold(
+        appBar: AppBar(title: Text(context.tr('reportTitle'))),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+          children: [
+            const Live(
+              child: WeeksGateArt(free: freeWeeks, currentWeek: 3),
+            ),
+            const SizedBox(height: 18),
+            Text(context.tr('payLockedReport'),
+                style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Text(context.tr('reportSub'), style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 18),
+            FilledButton(
+              onPressed: () => context.push('/paywall?reason=report'),
+              child: Text(context.tr('paySeeOptions')),
+            ),
+          ],
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('reportTitle'))),

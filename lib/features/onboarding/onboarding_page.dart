@@ -63,10 +63,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final p = AppPalette.of(context);
-    final state = ref.watch(appProvider);
-
     final pages = <Widget>[
-      _welcome(theme, p, state),
+      _welcome(theme, p),
       _pathStep(theme),
       _timesStep(theme),
     ];
@@ -121,7 +119,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     );
   }
 
-  Widget _welcome(ThemeData theme, AppPalette p, AppState state) {
+  Widget _welcome(ThemeData theme, AppPalette p) {
     return ListView(
       children: [
         const SizedBox(height: 2),
@@ -152,40 +150,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           child: Text(context.tr('welcomeSub'), style: theme.textTheme.bodyLarge),
         ),
         const SizedBox(height: 22),
-        for (final (i, key) in ['welcomeB1', 'welcomeB2', 'welcomeB3'].indexed)
-          EnterFade(
-            index: 2 + i,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.check_circle_rounded, size: 20, color: p.sea),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(context.tr(key),
-                        style: theme.textTheme.bodyLarge),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        const SizedBox(height: 10),
-        Text(context.tr('languageLabel'),
-            style: theme.textTheme.titleMedium),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final (code, label) in _languages)
-              ChoiceChip(
-                label: Text(label),
-                selected: state.localeCode == code,
-                onSelected: (_) =>
-                    ref.read(appProvider.notifier).setLocale(code),
-              ),
-          ],
-        ),
       ],
     );
   }
@@ -218,6 +182,21 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         Text(context.tr('chooseTimes'), style: theme.textTheme.headlineMedium),
         const SizedBox(height: 8),
         Text(context.tr('chooseTimesSub'), style: theme.textTheme.bodyMedium),
+        const SizedBox(height: 12),
+        Text(context.tr('languageLabel'), style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final (code, label) in _languages)
+              ChoiceChip(
+                label: Text(label),
+                selected: ref.watch(appProvider).localeCode == code,
+                onSelected: (_) =>
+                    ref.read(appProvider.notifier).setLocale(code),
+              ),
+          ],
+        ),
         const SizedBox(height: 18),
         for (var i = 0; i < _times.length; i++)
           Padding(

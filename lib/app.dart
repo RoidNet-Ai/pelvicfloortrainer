@@ -12,6 +12,7 @@ import 'features/about/disclaimer_page.dart';
 import 'features/home/home_page.dart';
 import 'features/log/log_page.dart';
 import 'features/onboarding/onboarding_page.dart';
+import 'features/paywall/paywall_page.dart';
 import 'features/programme/programme_page.dart';
 import 'features/report/report_page.dart';
 import 'features/session/session_page.dart';
@@ -58,6 +59,11 @@ final _router = GoRouter(
         path: '/disclaimer',
         pageBuilder: (_, _) => appPage(const DisclaimerPage())),
     GoRoute(path: '/report', pageBuilder: (_, _) => appPage(const ReportPage())),
+    GoRoute(
+      path: '/paywall',
+      pageBuilder: (_, state) =>
+          appPage(PaywallPage(reason: state.uri.queryParameters['reason'])),
+    ),
     GoRoute(
       path: '/session',
       pageBuilder: (_, state) =>
