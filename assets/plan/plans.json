@@ -1,0 +1,1016 @@
+{
+ "version": 1,
+ "levels": [
+  {
+   "id": "zero",
+   "nameEn": "Starting from zero",
+   "nameAr": "أبدأ من الصفر",
+   "summaryEn": "8 weeks · 3 walks a week · 5 to 25 minutes. For anyone who does not walk much right now.",
+   "summaryAr": "٨ أسابيع · ٣ مشيات أسبوعيًا · من ٥ إلى ٢٥ دقيقة. لمن لا يمشي كثيرًا حاليًا.",
+   "weeks": [
+    {
+     "n": 1,
+     "focusEn": "The first week is only about showing up. Three short walks, no distance goal.",
+     "focusAr": "الأسبوع الأول عن الحضور فقط. ثلاث مشيات قصيرة، بلا هدف مسافة.",
+     "days": [
+      {
+       "i": 1,
+       "min": 5,
+       "pace": "easy",
+       "titleEn": "First steps",
+       "titleAr": "أول خطوة",
+       "whyEn": "Five minutes is the whole job today. Starting small is what makes week two possible.",
+       "whyAr": "خمس دقائق فقط اليوم. البداية الصغيرة هي التي تجعل الأسبوع الثاني ممكنًا.",
+       "outdoorEn": "Walk out of your door and back, at a pace where you can still talk.",
+       "outdoorAr": "اخرج من بابك وارجع على نفس الطريق، بسرعة تسمح لك بالكلام.",
+       "indoorEn": "Stand at the door, walk to the far wall and back, until five minutes are gone.",
+       "indoorAr": "قف عند الباب، وامشِ إلى آخر الغرفة وارجع، حتى تنقضي خمس دقائق."
+      },
+      {
+       "i": 2,
+       "min": 5,
+       "pace": "easy",
+       "titleEn": "Same again",
+       "titleAr": "مثل المرة الأولى",
+       "whyEn": "Repeating the same short walk teaches your legs the rhythm before anything gets longer.",
+       "whyAr": "تكرار المشي القصير نفسه يعلّم ساقيك الإيقاع قبل أن يطول أي شيء.",
+       "outdoorEn": "Take the same route as day one, same easy pace.",
+       "outdoorAr": "خذ الطريق نفسه من اليوم الأول، بالسرعة نفسها.",
+       "indoorEn": "March on the spot in the room with the most daylight.",
+       "indoorAr": "امشِ في مكانك في أكثر غرف البيت ضوءًا."
+      },
+      {
+       "i": 3,
+       "min": 5,
+       "pace": "easy",
+       "titleEn": "Third time",
+       "titleAr": "المرة الثالثة",
+       "whyEn": "Three short walks in one week is the pattern the rest of the plan repeats.",
+       "whyAr": "ثلاث نزهات قصيرة في الأسبوع هي النمط الذي تتكرر عليه بقية الخطة.",
+       "outdoorEn": "Choose any flat way out and back; five minutes each way.",
+       "outdoorAr": "اختر أي طريق مستوٍ للخروج والعودة، خمس دقائق لكل اتجاه.",
+       "indoorEn": "Walk in place through one song you like, and stop when it ends.",
+       "indoorAr": "امشِ في مكانك مع أغنية تحبّها، وتوقّف عند نهايتها."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "focusEn": "Two minutes more per walk. Small enough that you cannot talk yourself out of it.",
+     "focusAr": "دقيقتان أكثر في كل مشية. صغيرة بما يكفي فلا تقنع نفسك بالتخطي.",
+     "days": [
+      {
+       "i": 1,
+       "min": 7,
+       "pace": "easy",
+       "titleEn": "Two minutes more than week one",
+       "titleAr": "دقيقتان أكثر من الأسبوع الأول",
+       "whyEn": "Two extra minutes feels like nothing, and that is the point: small steps add up.",
+       "whyAr": "دقيقتان إضافيتان لا تُحسّان، وهذا هو المقصود: الخطوات الصغيرة تتراكم.",
+       "outdoorEn": "Add two minutes to the same walk, no faster.",
+       "outdoorAr": "أضف دقيقتين إلى المشي نفسه، بلا زيادة في السرعة.",
+       "indoorEn": "One lap of every room, then sit for a moment and do it once more.",
+       "indoorAr": "لفّة في كل غرفة، ثم اجلس لحظة، وأعدها مرّة أخرى."
+      },
+      {
+       "i": 2,
+       "min": 7,
+       "pace": "easy",
+       "titleEn": "Notice the pace",
+       "titleAr": "انتبه للسرعة",
+       "whyEn": "Today is about finding the pace you could keep for a conversation.",
+       "whyAr": "اليوم عن إيجاد السرعة التي تستطيع الكلام معها دون لهاث.",
+       "outdoorEn": "Say a sentence out loud while you walk; if you gasp, slow down.",
+       "outdoorAr": "قل جملة بصوت عالٍ أثناء المشي؛ إن لهثت، أبطئ.",
+       "indoorEn": "Walk your longest hallway and say a sentence out loud each time you turn around.",
+       "indoorAr": "امشِ أطول ممرّ في بيتك، وقُل جملة بصوت مسموع كلّما استدرت."
+      },
+      {
+       "i": 3,
+       "min": 7,
+       "pace": "easy",
+       "titleEn": "Short and done",
+       "titleAr": "قصير ومنتهٍ",
+       "whyEn": "A short walk you actually do beats a long one you skip.",
+       "whyAr": "المشي القصير الذي تفعله فعلًا أفضل من الطويل الذي تتخطاه.",
+       "outdoorEn": "Pick the shortest loop near you and finish it.",
+       "outdoorAr": "اختر أقصر مسار قريب منك وأكمله.",
+       "indoorEn": "Walk around the kitchen table, one way and then the other, for seven minutes.",
+       "indoorAr": "امشِ حول طاولة المطبخ في اتجاه، ثم في الاتجاه الآخر، سبع دقائق."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "focusEn": "Nine minutes, still easy. The walk should feel the same as week one.",
+     "focusAr": "تسع دقائق، وما زالت سهلة. يجب أن تشعر كأسبوعك الأول.",
+     "days": [
+      {
+       "i": 1,
+       "min": 9,
+       "pace": "easy",
+       "titleEn": "A little longer than week two",
+       "titleAr": "أطول قليلًا من الأسبوع الثاني",
+       "whyEn": "Nine minutes is still easy, and your body now knows the pattern.",
+       "whyAr": "تسع دقائق ما زالت سهلة، وجسمك يعرف النمط الآن.",
+       "outdoorEn": "Same route, add four minutes somewhere flat.",
+       "outdoorAr": "الطريق نفسه، أضف أربع دقائق في مكان مستوٍ.",
+       "indoorEn": "Walk the length of your home and back until nine minutes pass, counting the trips if it helps.",
+       "indoorAr": "امشِ طول بيتك وارجع حتى تنقضي تسع دقائق، وعُدّ المرّات إن أراحك ذلك."
+      },
+      {
+       "i": 2,
+       "min": 9,
+       "pace": "easy",
+       "titleEn": "Keep it boring",
+       "titleAr": "اجعله مملًا",
+       "whyEn": "Boring and repeatable is exactly what builds a habit in the first month.",
+       "whyAr": "الممل والقابل للتكرار هو ما يبني العادة في الشهر الأول.",
+       "outdoorEn": "Walk the same way again; no new hills yet.",
+       "outdoorAr": "امشِ الطريق نفسه مرة أخرى؛ لا تلال جديدة بعد.",
+       "indoorEn": "Same hallway, same pace, nine minutes, and add nothing to it.",
+       "indoorAr": "الممرّ نفسه، والسرعة نفسها، تسع دقائق، ولا تُضف إليها شيئًا."
+      },
+      {
+       "i": 3,
+       "min": 9,
+       "pace": "easy",
+       "titleEn": "Halfway through week three",
+       "titleAr": "منتصف الأسبوع الثالث",
+       "whyEn": "You are halfway through the first block, which is where most people stop.",
+       "whyAr": "أنت في منتصف الكتلة الأولى، وهي النقطة التي يتوقف عندها أكثر الناس.",
+       "outdoorEn": "Do the walk in the morning if you can; it is easier to keep.",
+       "outdoorAr": "امشِ في الصباح إن أمكن؛ الالتزام أسهل.",
+       "indoorEn": "Nine minutes indoors before breakfast: out along the hallway, then back.",
+       "indoorAr": "تسع دقائق في البيت قبل الفطور: ذهابًا في الممرّ ثم عودة."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "focusEn": "Ten minutes, and the first time the walk feels like a walk.",
+     "focusAr": "عشر دقائق، وأول مرة يشعر المشي بأنه مشي حقيقي.",
+     "days": [
+      {
+       "i": 1,
+       "min": 10,
+       "pace": "easy",
+       "titleEn": "A real walk now",
+       "titleAr": "مشية حقيقية الآن",
+       "whyEn": "Ten minutes is a real walk now, and you built it from five.",
+       "whyAr": "عشر دقائق صارت مشية حقيقية، وقد بنيتها من خمس.",
+       "outdoorEn": "Ten minutes out and back on the same flat way.",
+       "outdoorAr": "عشر دقائق ذهابًا وعودة على الطريق المستوي نفسه.",
+       "indoorEn": "Ten minutes of laps around your home, turning the same way the whole time.",
+       "indoorAr": "عشر دقائق لفّات حول بيتك، بالاتجاه نفسه طوال الوقت."
+      },
+      {
+       "i": 2,
+       "min": 10,
+       "pace": "easy",
+       "titleEn": "Steady morning",
+       "titleAr": "صباح ثابت",
+       "whyEn": "Doing it at the same time of day removes one decision from your day.",
+       "whyAr": "فعلها في الوقت نفسه من اليوم يزيل قرارًا من يومك.",
+       "outdoorEn": "Walk at the same hour as yesterday, same route.",
+       "outdoorAr": "امشِ في الساعة نفسها كأمس، والطريق نفسه.",
+       "indoorEn": "Walk in place at the window while you drink your morning water.",
+       "indoorAr": "امشِ في مكانك عند النافذة وأنت تشرب ماء الصباح."
+      },
+      {
+       "i": 3,
+       "min": 10,
+       "pace": "easy",
+       "titleEn": "End of week four",
+       "titleAr": "نهاية الأسبوع الرابع",
+       "whyEn": "Four weeks in, the walk is part of your week instead of an event.",
+       "whyAr": "بعد أربعة أسابيع، صار المشي جزءًا من أسبوعك لا حدثًا منفصلًا.",
+       "outdoorEn": "Ten minutes, easy pace, and stop while you still feel good.",
+       "outdoorAr": "عشر دقائق، بسرعة سهلة، وتوقف وأنت ما زلت مرتاحًا.",
+       "indoorEn": "Ten minutes: four laps of the main room, then walk in place for the rest.",
+       "indoorAr": "عشر دقائق: أربع لفّات في الغرفة الكبرى، ثم امشِ في مكانك للباقي."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "focusEn": "Twelve minutes and one gentle slope. Strength starts here.",
+     "focusAr": "اثنتا عشرة دقيقة ومنحدر لطيف. القوة تبدأ هنا.",
+     "days": [
+      {
+       "i": 1,
+       "min": 12,
+       "pace": "easy",
+       "titleEn": "A small jump on purpose",
+       "titleAr": "قفزة صغيرة عن قصد",
+       "whyEn": "The jump from ten to twelve is small on purpose; the plan avoids big leaps.",
+       "whyAr": "الانتقال من عشر إلى اثنتي عشرة صغير عن قصد؛ الخطة تتجنب القفزات الكبيرة.",
+       "outdoorEn": "Add two minutes to the middle of the walk, not the end.",
+       "outdoorAr": "أضف دقيقتين في وسط المشي، لا في نهايته.",
+       "indoorEn": "Twelve minutes indoors, and the two extra minutes go in the middle rather than the end.",
+       "indoorAr": "اثنتا عشرة دقيقة في البيت، والدقيقتان الزائدتان في الوسط لا في النهاية."
+      },
+      {
+       "i": 2,
+       "min": 12,
+       "pace": "easy",
+       "titleEn": "Breath check",
+       "titleAr": "فحص النفس",
+       "whyEn": "If you cannot talk, you are walking too fast for this plan.",
+       "whyAr": "إن لم تستطع الكلام، فأنت تمشي أسرع من اللازم لهذه الخطة.",
+       "outdoorEn": "Talk to yourself or hum for one minute mid-walk.",
+       "outdoorAr": "كلّم نفسك أو دندن دقيقة في منتصف المشي.",
+       "indoorEn": "Walk in place and hum a line of a song every few minutes; if you cannot, slow down.",
+       "indoorAr": "امشِ في مكانك ودَندِن سطرًا من أغنية كلّ بضع دقائق، وإن لم تستطع فأبطئ."
+      },
+      {
+       "i": 3,
+       "min": 12,
+       "pace": "easy",
+       "titleEn": "Rain plan",
+       "titleAr": "خطة المطر",
+       "whyEn": "A walk you can do indoors is a walk you will not skip.",
+       "whyAr": "المشي الذي تستطيع فعله في الداخل هو مشي لن تتخطاه.",
+       "outdoorEn": "If it rains, use the indoor version and keep the same minutes.",
+       "outdoorAr": "إن أمطرت، استخدم النسخة الداخلية واحتفظ بالدقائق نفسها.",
+       "indoorEn": "The rain version: twelve minutes of laps between the two furthest rooms.",
+       "indoorAr": "نسخة المطر: اثنتا عشرة دقيقة لفّات بين أبعد غرفتين."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "focusEn": "Fifteen minutes, with one easy hill. This is the middle of the plan.",
+     "focusAr": "خمس عشرة دقيقة، مع تل سهل. هذا منتصف الخطة.",
+     "days": [
+      {
+       "i": 1,
+       "min": 15,
+       "pace": "easy",
+       "titleEn": "Three times the start",
+       "titleAr": "ثلاثة أضعاف البداية",
+       "whyEn": "Fifteen minutes is three times your first walk, built without a single hard day.",
+       "whyAr": "خمس عشرة دقيقة ثلاثة أضعاف مشيتك الأولى، بُنيت دون يوم شاق واحد.",
+       "outdoorEn": "Fifteen minutes on a flat loop; turn back at half the time.",
+       "outdoorAr": "خمس عشرة دقيقة على مسار مستوٍ؛ ارجع عند نصف الوقت.",
+       "indoorEn": "Fifteen minutes indoors: three blocks of five minutes, one lap in each, nothing fast.",
+       "indoorAr": "خمس عشرة دقيقة في البيت: ثلاث دفعات من خمس دقائق، لفّة في كل دفعة، وبلا عجلة."
+      },
+      {
+       "i": 2,
+       "min": 15,
+       "pace": "easy",
+       "titleEn": "One hill",
+       "titleAr": "تل واحد",
+       "whyEn": "One gentle slope teaches your legs something flat ground cannot.",
+       "whyAr": "منحدر لطيف واحد يعلّم ساقيك ما لا يعلمه الأرض المستوي.",
+       "outdoorEn": "Pick the mildest slope you know and walk up it once.",
+       "outdoorAr": "اختر أخف منحدر تعرفه واصعده مرة واحدة.",
+       "indoorEn": "Stairs, if you have them: up and down once every five minutes, walking flat in between.",
+       "indoorAr": "السلّم إن كان عندك: اصعد وانزل مرّة كلّ خمس دقائق، وامشِ على المستوي بينهما."
+      },
+      {
+       "i": 3,
+       "min": 15,
+       "pace": "easy",
+       "titleEn": "Halfway marker",
+       "titleAr": "علامة المنتصف",
+       "whyEn": "You are halfway through eight weeks, which is further than most starters get.",
+       "whyAr": "أنت في منتصف الثمانية أسابيع، وهو أبعد مما يصل إليه معظم المبتدئين.",
+       "outdoorEn": "Keep today flat and easy; no hill after yesterday.",
+       "outdoorAr": "اجعل اليوم مستويًا وسهلًا؛ لا منحدر بعد الأمس.",
+       "indoorEn": "Fifteen minutes on the flat: from hallway to hallway, no stairs today.",
+       "indoorAr": "خمس عشرة دقيقة على المستوي: من ممرّ إلى ممرّ، وبلا سلّم اليوم."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "focusEn": "Eighteen minutes. Longer, but never faster than talking pace.",
+     "focusAr": "ثماني عشرة دقيقة. أطول، لكن ليس أسرع من سرعة الكلام.",
+     "days": [
+      {
+       "i": 1,
+       "min": 18,
+       "pace": "easy",
+       "titleEn": "At talking pace",
+       "titleAr": "بسرعة الكلام",
+       "whyEn": "Longer walks now, still at talking pace, so nothing feels like training.",
+       "whyAr": "مشي أطول الآن، وما زال بسرعة الكلام، فلا شيء يبدو كتدريب شاق.",
+       "outdoorEn": "Eighteen minutes; take the route you like most.",
+       "outdoorAr": "ثماني عشرة دقيقة؛ خذ الطريق الذي تحبه أكثر.",
+       "indoorEn": "Eighteen minutes around the flat, and say something out loud on every lap.",
+       "indoorAr": "ثماني عشرة دقيقة حول البيت، وقُل شيئًا بصوت مسموع في كل لفّة."
+      },
+      {
+       "i": 2,
+       "min": 18,
+       "pace": "easy",
+       "titleEn": "Even pace",
+       "titleAr": "سرعة متساوية",
+       "whyEn": "Even pace beats fast starts; you finish the same walk less tired.",
+       "whyAr": "السرعة المتساوية أفضل من البداية السريعة؛ تنهي المشي نفسه بتعب أقل.",
+       "outdoorEn": "Start slower than you want to, then keep that speed.",
+       "outdoorAr": "ابدأ أبطأ مما تريد، ثم حافظ على تلك السرعة.",
+       "indoorEn": "Start slower than you want to and keep exactly that pace for eighteen minutes.",
+       "indoorAr": "ابدأ أبطأ مما تريد، واحفظ تلك السرعة ثماني عشرة دقيقة."
+      },
+      {
+       "i": 3,
+       "min": 18,
+       "pace": "easy",
+       "titleEn": "Weekend walk",
+       "titleAr": "مشية نهاية الأسبوع",
+       "whyEn": "A walk with someone else is easier to keep than a walk alone.",
+       "whyAr": "المشي مع شخص آخر أسهل في الالتزام من المشي وحدك.",
+       "outdoorEn": "Ask someone to join for the same eighteen minutes.",
+       "outdoorAr": "اطلب من أحدهم المشاركة في الدقائق الثماني عشرة نفسها.",
+       "indoorEn": "Ask someone to walk the rooms with you for eighteen minutes and talk.",
+       "indoorAr": "اطلب من أحد أن يمشي معك في الغرف ثماني عشرة دقيقة، وتحدّثا."
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "focusEn": "Twenty to twenty-five minutes. The last week is the goal you built toward.",
+     "focusAr": "من عشرين إلى خمس وعشرين دقيقة. الأسبوع الأخير هو الهدف الذي بنيته.",
+     "days": [
+      {
+       "i": 1,
+       "min": 20,
+       "pace": "easy",
+       "titleEn": "The usual goal",
+       "titleAr": "الهدف المعتاد",
+       "whyEn": "Twenty minutes is the goal most health guidance points to for a daily walk.",
+       "whyAr": "عشرون دقيقة هي الهدف الذي تشير إليه معظم الإرشادات الصحية للمشي اليومي.",
+       "outdoorEn": "Twenty minutes out and back, easy the whole way.",
+       "outdoorAr": "عشرون دقيقة ذهابًا وعودة، بسهولة طوال الطريق.",
+       "indoorEn": "Twenty minutes: ten along the longest line in your home, ten back.",
+       "indoorAr": "عشرون دقيقة: عشر على أطول خطّ في بيتك، وعشر عودة."
+      },
+      {
+       "i": 2,
+       "min": 20,
+       "pace": "easy",
+       "titleEn": "Almost there",
+       "titleAr": "أوشكنا",
+       "whyEn": "Two walks left, and both are shorter than what you did last week.",
+       "whyAr": "بقيت مشيتان، وكلتاهما أقصر مما فعلته الأسبوع الماضي.",
+       "outdoorEn": "Keep it flat and comfortable today.",
+       "outdoorAr": "اجعله مستويًا ومريحًا اليوم.",
+       "indoorEn": "Twenty minutes indoors at an easy pace, and stop early if it stops feeling easy.",
+       "indoorAr": "عشرون دقيقة في البيت بسرعة مريحة، وتوقّف قبل الوقت إن لم تبقَ مريحة."
+      },
+      {
+       "i": 3,
+       "min": 25,
+       "pace": "easy",
+       "titleEn": "Last walk of the plan",
+       "titleAr": "آخر مشية في الخطة",
+       "whyEn": "You started at five minutes. Today is twenty-five, and none of it was hard.",
+       "whyAr": "بدأت بخمس دقائق. اليوم خمس وعشرون، ولم يكن أي منها شاقًا.",
+       "outdoorEn": "Twenty-five minutes at talking pace, then stop.",
+       "outdoorAr": "خمس وعشرون دقيقة بسرعة الكلام، ثم توقف.",
+       "indoorEn": "Twenty-five minutes indoors, and finish with one slow lap of the main room.",
+       "indoorAr": "خمس وعشرون دقيقة في البيت، واختم بلفّة بطيئة في الغرفة الكبرى."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "little",
+   "nameEn": "I walk a little",
+   "nameAr": "أمشي قليلًا",
+   "summaryEn": "6 weeks · 4 to 5 walks a week · 10 to 35 minutes. For anyone already walking now and then.",
+   "summaryAr": "٦ أسابيع · من ٤ إلى ٥ مشيات أسبوعيًا · من ١٠ إلى ٣٥ دقيقة. لمن يمشي أحيانًا بالفعل.",
+   "weeks": [
+    {
+     "n": 1,
+     "focusEn": "Ten to twelve minutes. The plan starts where you already are.",
+     "focusAr": "من عشر إلى اثنتي عشرة دقيقة. الخطة تبدأ من مستواك الحالي.",
+     "days": [
+      {
+       "i": 1,
+       "min": 10,
+       "pace": "easy",
+       "titleEn": "Ten to start",
+       "titleAr": "عشر دقائق للبداية",
+       "whyEn": "You already walk a little, so the plan starts where you are instead of at zero.",
+       "whyAr": "أنت تمشي قليلًا بالفعل، لذا تبدأ الخطة من مستواك لا من الصفر.",
+       "outdoorEn": "Ten minutes out and back at talking pace.",
+       "outdoorAr": "عشر دقائق ذهابًا وعودة بسرعة الكلام.",
+       "indoorEn": "Ten minutes: walk the whole home once, then again, and stop.",
+       "indoorAr": "عشر دقائق: امشِ البيت كلّه مرّة، ثم مرّة أخرى، وتوقّف."
+      },
+      {
+       "i": 2,
+       "min": 10,
+       "pace": "easy",
+       "titleEn": "Second day",
+       "titleAr": "اليوم الثاني",
+       "whyEn": "Two days in a row is how the week gets its shape.",
+       "whyAr": "يومان متتاليان هما كيف يتشكل أسبوعك.",
+       "outdoorEn": "Same route as yesterday, same easy pace.",
+       "outdoorAr": "الطريق نفسه كأمس، والسرعة السهلة نفسها.",
+       "indoorEn": "Walk in place by an open window for ten minutes.",
+       "indoorAr": "امشِ في مكانك عند نافذة مفتوحة عشر دقائق."
+      },
+      {
+       "i": 3,
+       "min": 10,
+       "pace": "easy",
+       "titleEn": "Third walk",
+       "titleAr": "المشية الثالثة",
+       "whyEn": "Three short walks beat one long one for building the habit.",
+       "whyAr": "ثلاث مشيات قصيرة أفضل من مشية طويلة واحدة لبناء العادة.",
+       "outdoorEn": "Pick a flat way out and back, no timer stress.",
+       "outdoorAr": "اختر طريقًا مستويًا للخروج والعودة، بلا توتر من الوقت.",
+       "indoorEn": "Ten minutes of laps while a radio programme or a podcast plays.",
+       "indoorAr": "عشر دقائق لفّات وأنت تسمع برنامجًا في الراديو."
+      },
+      {
+       "i": 4,
+       "min": 12,
+       "pace": "easy",
+       "titleEn": "Two more than the third walk",
+       "titleAr": "دقيقتان إضافيتان على المشية الثالثة",
+       "whyEn": "Two extra minutes this week keeps the step small enough to keep.",
+       "whyAr": "دقيقتان إضافيتان هذا الأسبوع تُبقي الخطوة صغيرة بما يكفي للاستمرار.",
+       "outdoorEn": "Add two minutes in the middle of the walk.",
+       "outdoorAr": "أضف دقيقتين في وسط المشي.",
+       "indoorEn": "Twelve minutes: three laps, then one minute marching in place, and repeat.",
+       "indoorAr": "اثنتا عشرة دقيقة: ثلاث لفّات، ثم دقيقة مشي في المكان، وأعد."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "focusEn": "Fifteen minutes. Still a talking pace, just a little longer.",
+     "focusAr": "خمس عشرة دقيقة. ما زالت سرعة الكلام، فقط أطول قليلًا.",
+     "days": [
+      {
+       "i": 1,
+       "min": 12,
+       "pace": "easy",
+       "titleEn": "Talk test",
+       "titleAr": "اختبار الكلام",
+       "whyEn": "If a sentence is hard, the pace is too fast for this week.",
+       "whyAr": "إن كانت الجملة صعبة، فالسرعة عالية أكثر من اللازم لهذا الأسبوع.",
+       "outdoorEn": "Say one full sentence every few minutes.",
+       "outdoorAr": "قل جملة كاملة كل بضع دقائق.",
+       "indoorEn": "Walk and read a page of a book out loud to yourself for twelve minutes.",
+       "indoorAr": "امشِ واقرأ صفحة من كتاب بصوت مسموع اثنتي عشرة دقيقة."
+      },
+      {
+       "i": 2,
+       "min": 12,
+       "pace": "easy",
+       "titleEn": "Same time tomorrow",
+       "titleAr": "الوقت نفسه غدًا",
+       "whyEn": "A fixed hour makes the walk automatic.",
+       "whyAr": "ساعة ثابتة تجعل المشي تلقائيًا.",
+       "outdoorEn": "Walk at the same hour as today.",
+       "outdoorAr": "امشِ في الساعة نفسها كاليوم.",
+       "indoorEn": "The same hour as yesterday, the same hallway, twelve minutes.",
+       "indoorAr": "الساعة نفسها كأمس، والممرّ نفسه، اثنتا عشرة دقيقة."
+      },
+      {
+       "i": 3,
+       "min": 12,
+       "pace": "easy",
+       "titleEn": "Week one done",
+       "titleAr": "انتهى الأسبوع الأول",
+       "whyEn": "Four walks, none of them hard, is exactly the start this plan wants.",
+       "whyAr": "أربع مشيات، لا واحدة منها شاقة، هي البداية التي تريدها الخطة.",
+       "outdoorEn": "Twelve easy minutes, then stop.",
+       "outdoorAr": "اثنتا عشرة دقيقة سهلة، ثم توقف.",
+       "indoorEn": "Twelve easy minutes walking between the kitchen and the front door.",
+       "indoorAr": "اثنتا عشرة دقيقة مريحة بين المطبخ والباب."
+      },
+      {
+       "i": 4,
+       "min": 15,
+       "pace": "easy",
+       "titleEn": "A comfortable middle",
+       "titleAr": "منتصف مريح",
+       "whyEn": "Fifteen minutes is a comfortable middle, not a test.",
+       "whyAr": "خمس عشرة دقيقة منتصف مريح، وليست اختبارًا.",
+       "outdoorEn": "Fifteen minutes on a route you know well.",
+       "outdoorAr": "خمس عشرة دقيقة على طريق تعرفه جيدًا.",
+       "indoorEn": "Fifteen minutes of indoor laps at the pace of a slow conversation.",
+       "indoorAr": "خمس عشرة دقيقة لفّات في البيت بسرعة حديث هادئ."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "focusEn": "Eighteen minutes and one slope. The habit is forming.",
+     "focusAr": "ثماني عشرة دقيقة ومنحدر واحد. العادة تتشكل.",
+     "days": [
+      {
+       "i": 1,
+       "min": 15,
+       "pace": "easy",
+       "titleEn": "Steady, not fast",
+       "titleAr": "ثابت لا سريع",
+       "whyEn": "Even speed finishes the walk with less effort than a fast start.",
+       "whyAr": "السرعة المتساوية تُنهي المشي بجهد أقل من البداية السريعة.",
+       "outdoorEn": "Start slower than you feel like, then hold it.",
+       "outdoorAr": "ابدأ أبطأ مما تشعر به، ثم حافظ عليه.",
+       "indoorEn": "Fifteen minutes, and the first lap is the slowest of them all.",
+       "indoorAr": "خمس عشرة دقيقة، واللفّة الأولى هي أبطأ اللفّات."
+      },
+      {
+       "i": 2,
+       "min": 15,
+       "pace": "easy",
+       "titleEn": "One gentle slope",
+       "titleAr": "منحدر لطيف واحد",
+       "whyEn": "A small slope adds strength without adding minutes.",
+       "whyAr": "منحدر صغير يضيف قوة دون إضافة دقائق.",
+       "outdoorEn": "Walk up the mildest hill you know, once.",
+       "outdoorAr": "اصعد أخف تل تعرفه، مرة واحدة.",
+       "indoorEn": "Stairs once at the start, then fifteen minutes flat around the home.",
+       "indoorAr": "السلّم مرّة في البداية، ثم خمس عشرة دقيقة على المستوي في البيت."
+      },
+      {
+       "i": 3,
+       "min": 15,
+       "pace": "easy",
+       "titleEn": "Indoor day",
+       "titleAr": "يوم داخلي",
+       "whyEn": "A backup version is what keeps a missed day from becoming a missed week.",
+       "whyAr": "النسخة البديلة هي ما يمنع تحول اليوم الفائت إلى أسبوع فائت.",
+       "outdoorEn": "Use the indoor version and keep the fifteen minutes.",
+       "outdoorAr": "استخدم النسخة الداخلية واحتفظ بالخمس عشرة دقيقة.",
+       "indoorEn": "The indoor day: fifteen minutes from room to room, in the same order every lap.",
+       "indoorAr": "يوم البيت: خمس عشرة دقيقة من غرفة إلى غرفة، بالترتيب نفسه في كل لفّة."
+      },
+      {
+       "i": 4,
+       "min": 18,
+       "pace": "easy",
+       "titleEn": "Still easy",
+       "titleAr": "ما زال سهلًا",
+       "whyEn": "Three minutes more, still at talking pace.",
+       "whyAr": "ثلاث دقائق أكثر، وما زال بسرعة الكلام.",
+       "outdoorEn": "Eighteen minutes; turn back at nine.",
+       "outdoorAr": "ثماني عشرة دقيقة؛ ارجع عند التاسعة.",
+       "indoorEn": "Eighteen minutes: nine around the main room, nine walking in place.",
+       "indoorAr": "ثماني عشرة دقيقة: تسع حول الغرفة الكبرى، وتسع مشيًا في المكان."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "focusEn": "Twenty to twenty-five. This is the week the walk becomes normal.",
+     "focusAr": "من عشرين إلى خمس وعشرين. هذا الأسبوع يصبح المشي عاديًا.",
+     "days": [
+      {
+       "i": 1,
+       "min": 18,
+       "pace": "easy",
+       "titleEn": "Morning air",
+       "titleAr": "هواء الصباح",
+       "whyEn": "Morning walks are easier to keep than evening ones for most people.",
+       "whyAr": "مشي الصباح أسهل في الالتزام من المسائي عند أكثر الناس.",
+       "outdoorEn": "Walk before breakfast if you can.",
+       "outdoorAr": "امشِ قبل الفطور إن أمكن.",
+       "indoorEn": "Before breakfast: eighteen minutes of hallway laps with the window open.",
+       "indoorAr": "قبل الفطور: ثماني عشرة دقيقة لفّات في الممرّ والنافذة مفتوحة."
+      },
+      {
+       "i": 2,
+       "min": 18,
+       "pace": "easy",
+       "titleEn": "With someone",
+       "titleAr": "مع أحدهم",
+       "whyEn": "A walk with company is a walk you show up for.",
+       "whyAr": "المشي بصحبة أحد هو مشي تحضر من أجله.",
+       "outdoorEn": "Invite someone for the same eighteen minutes.",
+       "outdoorAr": "ادعُ أحدهم للدقائق الثماني عشرة نفسها.",
+       "indoorEn": "Eighteen minutes walking the flat with someone beside you, talking.",
+       "indoorAr": "ثماني عشرة دقيقة تمشي فيها البيت ومعك أحد إلى جانبك تتحدثان."
+      },
+      {
+       "i": 3,
+       "min": 18,
+       "pace": "easy",
+       "titleEn": "End of week three",
+       "titleAr": "نهاية الأسبوع الثالث",
+       "whyEn": "Halfway through, and nothing has felt like training.",
+       "whyAr": "بلغت المنتصف، ولم يشعر شيء بأنه تدريب.",
+       "outdoorEn": "Keep today flat and easy.",
+       "outdoorAr": "اجعل اليوم مستويًا وسهلًا.",
+       "indoorEn": "Eighteen minutes, flat and easy: no stairs and no counting today.",
+       "indoorAr": "ثماني عشرة دقيقة مستوية ومريحة: بلا سلّم وبلا عدّ اليوم."
+      },
+      {
+       "i": 4,
+       "min": 20,
+       "pace": "easy",
+       "titleEn": "The daily goal",
+       "titleAr": "الهدف اليومي",
+       "whyEn": "Twenty minutes is the daily target most walking guidance names.",
+       "whyAr": "عشرون دقيقة هي الهدف اليومي الذي تذكره معظم إرشادات المشي.",
+       "outdoorEn": "Twenty minutes at a comfortable pace.",
+       "outdoorAr": "عشرون دقيقة بسرعة مريحة.",
+       "indoorEn": "Twenty minutes: one lap of every room, ten times over.",
+       "indoorAr": "عشرون دقيقة: لفّة في كل غرفة، عشر مرّات."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "focusEn": "Twenty-five to thirty. Half an hour, kept.",
+     "focusAr": "من خمس وعشرين إلى ثلاثين. نصف ساعة تحافظ عليها.",
+     "days": [
+      {
+       "i": 1,
+       "min": 20,
+       "pace": "easy",
+       "titleEn": "Longer loop",
+       "titleAr": "مسار أطول",
+       "whyEn": "A new route adds interest without adding effort.",
+       "whyAr": "طريق جديد يضيف متعة دون إضافة جهد.",
+       "outdoorEn": "Take a loop you have not tried, flat if possible.",
+       "outdoorAr": "خذ مسارًا لم تجربه، مستويًا إن أمكن.",
+       "indoorEn": "Twenty minutes on a route through every room, in a new order today.",
+       "indoorAr": "عشرون دقيقة على مسار يمرّ بكل غرفة، بترتيب جديد اليوم."
+      },
+      {
+       "i": 2,
+       "min": 20,
+       "pace": "easy",
+       "titleEn": "Slow day",
+       "titleAr": "يوم بطيء",
+       "whyEn": "One deliberately slow walk stops the plan feeling like pressure.",
+       "whyAr": "مشية بطيئة عن قصد تمنع الخطة من أن تصبح ضغطًا.",
+       "outdoorEn": "Walk slower than usual for the same twenty minutes.",
+       "outdoorAr": "امشِ أبطأ من المعتاد للدقائق العشرين نفسها.",
+       "indoorEn": "Twenty minutes slower than usual, and the only aim today is to finish.",
+       "indoorAr": "عشرون دقيقة أبطأ من المعتاد، وهدف اليوم أن تُتمّ فقط."
+      },
+      {
+       "i": 3,
+       "min": 25,
+       "pace": "easy",
+       "titleEn": "The plan's biggest jump",
+       "titleAr": "أكبر قفزة في الخطة",
+       "whyEn": "This is the biggest jump in the plan, and it is only five minutes.",
+       "whyAr": "هذه أكبر قفزة في الخطة، وهي خمس دقائق فقط.",
+       "outdoorEn": "Twenty-five minutes; half out, half back.",
+       "outdoorAr": "خمس وعشرون دقيقة؛ نصفها ذهاب ونصفها عودة.",
+       "indoorEn": "Twenty-five minutes indoors: five laps, a short rest, then five more.",
+       "indoorAr": "خمس وعشرون دقيقة في البيت: خمس لفّات، وراحة قصيرة، ثم خمس أخرى."
+      },
+      {
+       "i": 4,
+       "min": 25,
+       "pace": "easy",
+       "titleEn": "Breath easy",
+       "titleAr": "نفس مرتاح",
+       "whyEn": "Breathing should stay calm enough for a conversation the whole way.",
+       "whyAr": "يجب أن يبقى النفس هادئًا بما يكفي للحديث طوال الطريق.",
+       "outdoorEn": "Check your breathing every five minutes.",
+       "outdoorAr": "افحص نفسك كل خمس دقائق.",
+       "indoorEn": "Twenty-five minutes with a hum every five, and stop if the humming gets hard.",
+       "indoorAr": "خمس وعشرون دقيقة ودَندِنة كلّ خمس، وتوقّف إن صعُبت الدندنة."
+      },
+      {
+       "i": 5,
+       "min": 25,
+       "pace": "easy",
+       "titleEn": "Weekend longer",
+       "titleAr": "نهاية أسبوع أطول",
+       "whyEn": "Weekends are when longer walks fit without changing your day.",
+       "whyAr": "عطلة نهاية الأسبوع هي حين تناسب المشيات الأطول دون تغيير يومك.",
+       "outdoorEn": "Walk somewhere you enjoy looking at.",
+       "outdoorAr": "امشِ في مكان تحب النظر إليه.",
+       "indoorEn": "Twenty-five minutes walking to each window in turn, in daylight.",
+       "indoorAr": "خمس وعشرون دقيقة تمشي إلى كل نافذة على الترتيب، في ضوء النهار."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "focusEn": "Thirty to thirty-five. The last step of this plan.",
+     "focusAr": "من ثلاثين إلى خمس وثلاثين. الخطوة الأخيرة في هذه الخطة.",
+     "days": [
+      {
+       "i": 1,
+       "min": 25,
+       "pace": "easy",
+       "titleEn": "Steady again",
+       "titleAr": "ثابتة مرة أخرى",
+       "whyEn": "Repeating a distance is how it becomes normal.",
+       "whyAr": "تكرار المسافة هو كيف تصبح عادية.",
+       "outdoorEn": "Same twenty-five minutes as day one of this week.",
+       "outdoorAr": "الدقائق الخمس والعشرون نفسها كأول يوم من هذا الأسبوع.",
+       "indoorEn": "The same twenty-five minutes as the first day of this week, in the same order of rooms.",
+       "indoorAr": "الدقائق الخمس والعشرون نفسها كأول يوم في هذا الأسبوع، وبالترتيب نفسه للغرف."
+      },
+      {
+       "i": 2,
+       "min": 30,
+       "pace": "easy",
+       "titleEn": "The guidance ceiling",
+       "titleAr": "سقف الإرشادات",
+       "whyEn": "Thirty minutes is the top of the guidance for adults, and you are close.",
+       "whyAr": "ثلاثون دقيقة هي أعلى ما تنصح به الإرشادات للبالغين، وأنت قريب.",
+       "outdoorEn": "Thirty minutes, easy the whole way.",
+       "outdoorAr": "ثلاثون دقيقة، بسهولة طوال الطريق.",
+       "indoorEn": "Thirty minutes indoors: six blocks of five minutes, one lap of the home in each.",
+       "indoorAr": "ثلاثون دقيقة في البيت: ستّ دفعات من خمس دقائق، لفّة في البيت في كل دفعة."
+      },
+      {
+       "i": 3,
+       "min": 30,
+       "pace": "easy",
+       "titleEn": "Half hour habit",
+       "titleAr": "عادة نصف الساعة",
+       "whyEn": "A half hour you keep beats an hour you do once.",
+       "whyAr": "نصف ساعة تحافظ عليها أفضل من ساعة تفعلها مرة.",
+       "outdoorEn": "Same route, same hour, same pace.",
+       "outdoorAr": "الطريق نفسه، والساعة نفسها، والسرعة نفسها.",
+       "indoorEn": "Thirty minutes at the same hour as yesterday, in the same hallway.",
+       "indoorAr": "ثلاثون دقيقة في الساعة نفسها كأمس، وفي الممرّ نفسه."
+      },
+      {
+       "i": 4,
+       "min": 30,
+       "pace": "easy",
+       "titleEn": "Rain or shine",
+       "titleAr": "مطر أو شمس",
+       "whyEn": "The indoor version exists so weather never decides for you.",
+       "whyAr": "النسخة الداخلية موجودة حتى لا يقرر الطقس عنك.",
+       "outdoorEn": "If it rains, walk indoors for the same thirty.",
+       "outdoorAr": "إن أمطرت، امشِ في الداخل للثلاثين نفسها.",
+       "indoorEn": "The rain version: thirty minutes with the window open and one lap every two minutes.",
+       "indoorAr": "نسخة المطر: ثلاثون دقيقة والنافذة مفتوحة، ولفّة كلّ دقيقتين."
+      },
+      {
+       "i": 5,
+       "min": 35,
+       "pace": "easy",
+       "titleEn": "Last walk",
+       "titleAr": "المشية الأخيرة",
+       "whyEn": "You began at ten minutes. This is thirty-five, and it still feels easy.",
+       "whyAr": "بدأت بعشر دقائق. هذه خمس وثلاثون، وما زالت سهلة.",
+       "outdoorEn": "Thirty-five minutes at talking pace, then stop and enjoy it.",
+       "outdoorAr": "خمس وثلاثون دقيقة بسرعة الكلام، ثم توقف واستمتع.",
+       "indoorEn": "Thirty-five minutes indoors, and the last five of them slow.",
+       "indoorAr": "خمس وثلاثون دقيقة في البيت، وآخر خمس منها بطيئة."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "most",
+   "nameEn": "I walk most days",
+   "nameAr": "أمشي معظم الأيام",
+   "summaryEn": "4 weeks · 4 walks a week · 20 to 45 minutes. For anyone with a walking habit already.",
+   "summaryAr": "٤ أسابيع · ٤ مشيات أسبوعيًا · من ٢٠ إلى ٤٥ دقيقة. لمن لديه عادة مشي بالفعل.",
+   "weeks": [
+    {
+     "n": 1,
+     "focusEn": "Twenty to twenty-five minutes. Real distance from day one.",
+     "focusAr": "من عشرين إلى خمس وعشرين دقيقة. مسافة حقيقية من اليوم الأول.",
+     "days": [
+      {
+       "i": 1,
+       "min": 20,
+       "pace": "steady",
+       "titleEn": "Twenty to open",
+       "titleAr": "عشرون للبداية",
+       "whyEn": "You already walk most days, so this plan starts at a real distance.",
+       "whyAr": "أنت تمشي معظم الأيام، لذا تبدأ الخطة من مسافة حقيقية.",
+       "outdoorEn": "Twenty minutes at a pace you can hold.",
+       "outdoorAr": "عشرون دقيقة بسرعة تستطيع الحفاظ عليها.",
+       "indoorEn": "Twenty minutes of laps at the pace you would keep outside.",
+       "indoorAr": "عشرون دقيقة لفّات بالسرعة التي تحفظها في الخارج."
+      },
+      {
+       "i": 2,
+       "min": 20,
+       "pace": "steady",
+       "titleEn": "Same route",
+       "titleAr": "الطريق نفسه",
+       "whyEn": "Repeating a route lets you notice pace instead of navigation.",
+       "whyAr": "تكرار الطريق يجعلك تلاحظ سرعتك بدل التنقل.",
+       "outdoorEn": "Walk the same way as yesterday and keep it even.",
+       "outdoorAr": "امشِ الطريق نفسه كأمس وحافظ على انتظامه.",
+       "indoorEn": "The same indoor route as yesterday, same order, same pace.",
+       "indoorAr": "المسار الداخلي نفسه كأمس، والترتيب نفسه، والسرعة نفسها."
+      },
+      {
+       "i": 3,
+       "min": 25,
+       "pace": "steady",
+       "titleEn": "Five more than the second walk",
+       "titleAr": "خمس دقائق أكثر من المشية الثانية",
+       "whyEn": "Five minutes is the weekly step, not ten.",
+       "whyAr": "خمس دقائق هي الخطوة الأسبوعية، لا عشر.",
+       "outdoorEn": "Add five minutes in the middle of the walk.",
+       "outdoorAr": "أضف خمس دقائق في وسط المشي.",
+       "indoorEn": "Twenty-five minutes, and the extra five go in the middle as a lap of the whole home.",
+       "indoorAr": "خمس وعشرون دقيقة، والخمس الزائدة في الوسط بلفّة في البيت كلّه."
+      },
+      {
+       "i": 4,
+       "min": 25,
+       "pace": "steady",
+       "titleEn": "Steady effort",
+       "titleAr": "جهد ثابت",
+       "whyEn": "Steady beats fast-and-stop for building endurance.",
+       "whyAr": "الجهد الثابت أفضل من سريع-ثم-توقف لبناء التحمل.",
+       "outdoorEn": "Start slower than you feel like, hold it to the end.",
+       "outdoorAr": "ابدأ أبطأ مما تشعر به، وحافظ عليه حتى النهاية.",
+       "indoorEn": "Twenty-five minutes steady from the first step, with no fast start indoors either.",
+       "indoorAr": "خمس وعشرون دقيقة بوتيرة ثابتة من أول خطوة، وبلا بداية سريعة هنا أيضًا."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "focusEn": "Thirty minutes. The adult daily target, reached in week two.",
+     "focusAr": "ثلاثون دقيقة. الهدف اليومي للبالغين، تصل إليه في الأسبوع الثاني.",
+     "days": [
+      {
+       "i": 1,
+       "min": 25,
+       "pace": "steady",
+       "titleEn": "A slope",
+       "titleAr": "منحدر",
+       "whyEn": "One slope a week adds strength without a gym.",
+       "whyAr": "منحدر واحد أسبوعيًا يضيف قوة دون صالة رياضية.",
+       "outdoorEn": "Take the mild hill you know, once, mid-walk.",
+       "outdoorAr": "خذ التل اللطيف الذي تعرفه، مرة، في وسط المشي.",
+       "indoorEn": "Stairs twice in the middle of twenty-five minutes, walking flat either side of them.",
+       "indoorAr": "السلّم مرّتين في وسط خمس وعشرين دقيقة، ومشيٌ مستوٍ قبلها وبعدها."
+      },
+      {
+       "i": 2,
+       "min": 30,
+       "pace": "steady",
+       "titleEn": "First day at the goal",
+       "titleAr": "أول يوم عند الهدف",
+       "whyEn": "Thirty minutes is the adult daily target; today is the first time.",
+       "whyAr": "ثلاثون دقيقة هي الهدف اليومي للبالغين؛ اليوم أول مرة.",
+       "outdoorEn": "Thirty minutes, half out and half back.",
+       "outdoorAr": "ثلاثون دقيقة، نصفها ذهاب ونصفها عودة.",
+       "indoorEn": "Thirty minutes: fifteen to the far window and fifteen back, on repeat.",
+       "indoorAr": "ثلاثون دقيقة: خمس عشرة إلى أبعد نافذة وخمس عشرة عودة، وأعد."
+      },
+      {
+       "i": 3,
+       "min": 30,
+       "pace": "steady",
+       "titleEn": "Talk test",
+       "titleAr": "اختبار الكلام",
+       "whyEn": "At this length, pace discipline matters more than speed.",
+       "whyAr": "في هذا الطول، يهم انتظام السرعة أكثر من زيادتها.",
+       "outdoorEn": "Say a full sentence every five minutes.",
+       "outdoorAr": "قل جملة كاملة كل خمس دقائق.",
+       "indoorEn": "Thirty minutes, and one full sentence out loud every five of them.",
+       "indoorAr": "ثلاثون دقيقة، وجملة كاملة بصوت مسموع كلّ خمس منها."
+      },
+      {
+       "i": 4,
+       "min": 30,
+       "pace": "steady",
+       "titleEn": "Indoor backup",
+       "titleAr": "بديل داخلي",
+       "whyEn": "The indoor version is what keeps a bad-weather day from breaking the week.",
+       "whyAr": "النسخة الداخلية هي ما يمنع يوم طقس سيئ من كسر الأسبوع.",
+       "outdoorEn": "If going out fails, walk indoors for the same thirty.",
+       "outdoorAr": "إن تعذر الخروج، امشِ في الداخل للثلاثين نفسها.",
+       "indoorEn": "If you cannot go out: thirty minutes, every room once every ten minutes.",
+       "indoorAr": "إن تعذّر الخروج: ثلاثون دقيقة، كلّ غرفة مرّة كلّ عشر دقائق."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "focusEn": "Thirty to thirty-five, with one slope and one longer weekend walk.",
+     "focusAr": "من ثلاثين إلى خمس وثلاثين، مع منحدر واحد ومشية عطلة أطول.",
+     "days": [
+      {
+       "i": 1,
+       "min": 30,
+       "pace": "steady",
+       "titleEn": "Morning",
+       "titleAr": "صباحًا",
+       "whyEn": "A fixed hour removes the daily decision.",
+       "whyAr": "ساعة ثابتة تزيل القرار اليومي.",
+       "outdoorEn": "Walk at the same time as yesterday.",
+       "outdoorAr": "امشِ في الوقت نفسه كأمس.",
+       "indoorEn": "The same hour as yesterday, thirty minutes, curtains open.",
+       "indoorAr": "الساعة نفسها كأمس، ثلاثون دقيقة، والستائر مفتوحة."
+      },
+      {
+       "i": 2,
+       "min": 35,
+       "pace": "steady",
+       "titleEn": "Above the goal",
+       "titleAr": "فوق الهدف",
+       "whyEn": "Another five, and still a talking pace.",
+       "whyAr": "خمس أخرى، وما زال بسرعة الكلام.",
+       "outdoorEn": "Thirty-five minutes; turn back at half.",
+       "outdoorAr": "خمس وثلاثون دقيقة؛ ارجع عند المنتصف.",
+       "indoorEn": "Thirty-five minutes indoors: eighteen minutes one way through the home, then back.",
+       "indoorAr": "خمس وثلاثون دقيقة في البيت: ثماني عشرة دقيقة في اتجاه، ثم عودة."
+      },
+      {
+       "i": 3,
+       "min": 35,
+       "pace": "steady",
+       "titleEn": "Longer loop",
+       "titleAr": "مسار أطول",
+       "whyEn": "A new loop keeps a longer walk interesting.",
+       "whyAr": "مسار جديد يُبقي المشي الأطول ممتعًا.",
+       "outdoorEn": "Try a route you have not walked, flat if possible.",
+       "outdoorAr": "جرّب طريقًا لم تمشِه، مستويًا إن أمكن.",
+       "indoorEn": "Thirty-five minutes on a new indoor loop, with the rooms in reverse order.",
+       "indoorAr": "خمس وثلاثون دقيقة على مسار داخلي جديد، والغرف بترتيب معكوس."
+      },
+      {
+       "i": 4,
+       "min": 35,
+       "pace": "steady",
+       "titleEn": "Company",
+       "titleAr": "صحبة",
+       "whyEn": "A walking partner makes the longer days pass faster.",
+       "whyAr": "رفيق المشي يجعل الأيام الأطول تمر أسرع.",
+       "outdoorEn": "Ask someone to join for the full thirty-five.",
+       "outdoorAr": "اطلب من أحدهم المشاركة في الخمس والثلاثين كاملة.",
+       "indoorEn": "Thirty-five minutes with someone walking the rooms beside you.",
+       "indoorAr": "خمس وثلاثون دقيقة ومعك أحد يمشي في الغرف إلى جانبك."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "focusEn": "Forty to forty-five. The finish, five minutes at a time.",
+     "focusAr": "من أربعين إلى خمس وأربعين. النهاية، خمس دقائق في كل مرة.",
+     "days": [
+      {
+       "i": 1,
+       "min": 40,
+       "pace": "steady",
+       "titleEn": "Time well spent",
+       "titleAr": "وقت مصروف جيدًا",
+       "whyEn": "Forty minutes is a solid hour of your week spent well.",
+       "whyAr": "أربعون دقيقة جزء جيد من أسبوعك يُصرف جيدًا.",
+       "outdoorEn": "Forty minutes at a pace you can speak at.",
+       "outdoorAr": "أربعون دقيقة بسرعة تسمح بالكلام.",
+       "indoorEn": "Forty minutes indoors: four blocks of ten minutes, one room for each block.",
+       "indoorAr": "أربعون دقيقة في البيت: أربع دفعات من عشر دقائق، وكلّ دفعة في غرفة."
+      },
+      {
+       "i": 2,
+       "min": 40,
+       "pace": "steady",
+       "titleEn": "Slow start",
+       "titleAr": "بداية بطيئة",
+       "whyEn": "The first five minutes set up the whole walk.",
+       "whyAr": "الدقائق الخمس الأولى تحدد المشي كله.",
+       "outdoorEn": "Walk the first five minutes slower than usual.",
+       "outdoorAr": "امشِ الدقائق الخمس الأولى أبطأ من المعتاد.",
+       "indoorEn": "Forty minutes, and the first five indoors slower than the rest.",
+       "indoorAr": "أربعون دقيقة، وأول خمس في البيت أبطأ من الباقي."
+      },
+      {
+       "i": 3,
+       "min": 40,
+       "pace": "steady",
+       "titleEn": "Weekend long",
+       "titleAr": "عطلة أطول",
+       "whyEn": "Weekends carry the longest walk because they have room.",
+       "whyAr": "عطلة نهاية الأسبوع تحمل أطول مشية لأنها تتسع لها.",
+       "outdoorEn": "Walk somewhere you like looking at.",
+       "outdoorAr": "امشِ في مكان تحب النظر إليه.",
+       "indoorEn": "Forty minutes walking to each window and back, watching the weather change.",
+       "indoorAr": "أربعون دقيقة تمشي إلى كل نافذة وترجع، وتشاهد الطقس يتغيّر."
+      },
+      {
+       "i": 4,
+       "min": 45,
+       "pace": "steady",
+       "titleEn": "Last walk",
+       "titleAr": "المشية الأخيرة",
+       "whyEn": "You started at twenty and finish at forty-five, five minutes at a time.",
+       "whyAr": "بدأت بعشرين وتنتهي بخمس وأربعين، خمس دقائق في كل مرة.",
+       "outdoorEn": "Forty-five minutes, easy start, steady middle, easy end.",
+       "outdoorAr": "خمس وأربعون دقيقة، بداية سهلة ووسط ثابت ونهاية سهلة.",
+       "indoorEn": "Forty-five minutes indoors: ten easy, a steady middle, five slow at the end.",
+       "indoorAr": "خمس وأربعون دقيقة في البيت: عشر سهلة، ووسط ثابت، وخمس بطيئة في النهاية."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
