@@ -14,6 +14,7 @@ import 'package:pelvicfloortrainer/core/theme/app_theme.dart';
 import 'package:pelvicfloortrainer/features/about/disclaimer_page.dart';
 import 'package:pelvicfloortrainer/features/home/home_page.dart';
 import 'package:pelvicfloortrainer/features/log/log_page.dart';
+import 'package:pelvicfloortrainer/features/onboarding/onboarding_page.dart';
 import 'package:pelvicfloortrainer/features/paywall/paywall_page.dart';
 import 'package:pelvicfloortrainer/features/settings/settings_page.dart';
 import 'package:pelvicfloortrainer/features/programme/programme_page.dart';
@@ -257,6 +258,47 @@ void main() {
       await tester.pump(const Duration(milliseconds: 700));
       expect(tester.takeException(), isNull);
       await _shoot(tester, key, name);
+    }
+  });
+
+  testWidgets('intro page frames', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'pft_tier_v1': 'free',
+      'pft_state_v1': _seed(),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final key = GlobalKey();
+    tester.view.physicalSize = const Size(1080, 2290);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [prefsProvider.overrideWithValue(prefs)],
+        child: RepaintBoundary(
+          key: key,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.build(Brightness.light, arabic: false),
+            home: const OnboardingPage(),
+          ),
+        ),
+      ),
+    );
+    await tester.runAsync(() async {
+      await precacheImage(
+        const AssetImage('assets/art/onboarding.png'),
+        tester.element(find.byType(OnboardingPage)),
+      );
+    });
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(tester.takeException(), isNull);
+    await _shoot(tester, key, 'intro_1');
+    for (final n in [2, 3]) {
+      await tester.tap(find.text('Next'));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 900));
+      expect(tester.takeException(), isNull);
+      await _shoot(tester, key, 'intro_$n');
     }
   });
 

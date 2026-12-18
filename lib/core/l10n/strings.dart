@@ -89,6 +89,12 @@ class Strings {
       'welcomeB1': 'Three sessions a day, with reminders',
       'welcomeB2': 'Sound, buzz and screen cues: no need to look',
       'welcomeB3': 'A 12-week report for your physio',
+      'intro2Title': 'Three a day, twelve weeks',
+      'intro2Body':
+          'Holds start at 3 seconds and grow to 10, with one rest day each week. Three sessions a day, spaced out, with reminders at the times you pick.',
+      'intro3Title': 'Two weeks free, then one subscription',
+      'intro3Body':
+          'Weeks 1 and 2, the symptom log and the stop-if-it-hurts screen stay free. One subscription opens weeks 3 to 12 and the report, and removes ads. Never an ad during a session, on any plan.',
       'choosePath': 'Which path fits you?',
       'choosePathSub':
           'The muscles are the same; the cautions and the progression are not. You can change this later.',
@@ -325,7 +331,8 @@ class Strings {
       'terms': 'Terms of use',
       'contactUs': 'Ask about a custom app',
       'ourApps': 'More apps',
-      'offlineNote': 'No account, no cloud. Your entries stay on this phone.',
+      'offlineNote':
+          'No account, no cloud. Your entries stay on this phone. Ads are for the free tier only, and never during a session.',
     },
     'ar': {
       'leaksShort': 'التسريب',
@@ -366,6 +373,12 @@ class Strings {
       'welcomeB1': 'ثلاث جلسات يوميًا مع تذكيرات',
       'welcomeB2': 'صوت واهتزاز وشاشة: بلا حاجة للنظر',
       'welcomeB3': 'تقرير 12 أسبوعًا لأخصائي العلاج',
+      'intro2Title': 'ثلاث مرات يوميًا، اثنا عشر أسبوعًا',
+      'intro2Body':
+          'تبدأ القبضة من 3 ثوانٍ وتطول إلى 10، مع يوم راحة كل أسبوع. ثلاث جلسات يوميًا متباعدة، وتذكيرات في الأوقات التي تختارها.',
+      'intro3Title': 'أسبوعان مجانًا، ثم اشتراك واحد',
+      'intro3Body':
+          'الأسبوعان الأول والثاني، وسجل الأعراض، وشاشة التوقف عند الألم تبقى مجانًا. اشتراك واحد يفتح الأسابيع من 3 إلى 12 والتقرير، ويزيل الإعلانات. ولا إعلان أبدًا داخل الجلسة، في أي خطة.',
       'choosePath': 'أي مسار يناسبك؟',
       'choosePathSub':
           'العضلات واحدة، لكن التحذيرات والتدرّج يختلفان. يمكنك تغيير المسار لاحقًا.',
@@ -588,7 +601,8 @@ class Strings {
       'terms': 'شروط الاستخدام',
       'contactUs': 'اسأل عن تطبيق مخصص',
       'ourApps': 'تطبيقات أخرى',
-      'offlineNote': 'لا حساب، ولا سحابة. مدخلاتك تبقى على هذا الهاتف.',
+      'offlineNote':
+          'لا حساب، ولا سحابة. مدخلاتك تبقى على هذا الهاتف. الإعلانات للمجاني فقط، ولا إعلان داخل الجلسة.',
     },
     'tr': {
       'leaksShort': 'Kaçırma',
@@ -629,6 +643,12 @@ class Strings {
       'welcomeB1': 'Günde üç seans ve hatırlatma',
       'welcomeB2': 'Ses, titreşim ve ekran: bakmadan kullanın',
       'welcomeB3': 'Fizyoterapistiniz için 12 haftalık rapor',
+      'intro2Title': 'Günde üç, on iki hafta',
+      'intro2Body':
+          'Tutuş 3 saniyeden başlar ve 10 saniyeye çıkar; her hafta bir dinlenme günü vardır. Günde üç seans, aralıklı, seçtiğiniz saatlerde hatırlatmayla.',
+      'intro3Title': 'İki hafta ücretsiz, sonra tek abonelik',
+      'intro3Body':
+          '1. ve 2. hafta, belirti günlüğü ve ağrıda dur ekranı ücretsiz kalır. Tek abonelik 3. haftadan 12. haftaya ve rapora açılır, reklamları kaldırır. Hangi planda olursanız olun seans sırasında asla reklam yok.',
       'choosePath': 'Hangi yol size uygun?',
       'choosePathSub':
           'Kaslar aynı, uyarılar ve ilerleme farklı. Bunu sonra değiştirebilirsiniz.',
@@ -854,7 +874,8 @@ class Strings {
       'terms': 'Kullanım koşulları',
       'contactUs': 'Özel uygulama sorun',
       'ourApps': 'Diğer uygulamalar',
-      'offlineNote': 'Hesap yok, bulut yok. Kayıtlarınız bu telefonda kalır.',
+      'offlineNote':
+          'Hesap yok, bulut yok. Kayıtlarınız bu telefonda kalır. Reklamlar yalnızca ücretsiz planda, asla seans sırasında.',
     },
   };
 }

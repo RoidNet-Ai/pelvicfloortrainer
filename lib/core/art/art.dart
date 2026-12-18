@@ -106,10 +106,19 @@ class _LiftPainter extends CustomPainter {
 /// The twelve weeks as rising bars, with the current week marked. Real
 /// numbers from the programme, not decoration.
 class WeeksArt extends StatefulWidget {
-  const WeeksArt({super.key, required this.currentWeek, this.height = 84});
+  const WeeksArt({
+    super.key,
+    required this.currentWeek,
+    this.height = 84,
+    this.restColor,
+  });
 
   final int currentWeek;
   final double height;
+
+  /// Somewhere the picture has to read on its own, the unlit weeks need more
+  /// weight than the quiet card tone.
+  final Color? restColor;
 
   @override
   State<WeeksArt> createState() => _WeeksArtState();
@@ -151,7 +160,7 @@ class _WeeksArtState extends State<WeeksArt>
             current: widget.currentWeek,
             done: p.sage,
             current_: p.sea,
-            rest: p.cardDeep,
+            rest: widget.restColor ?? p.cardDeep,
             reveal: Curves.easeOutCubic.transform(_reveal.value),
           ),
         ),

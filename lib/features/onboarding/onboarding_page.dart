@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/art/art.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/motion/motion.dart';
@@ -65,6 +66,24 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final p = AppPalette.of(context);
     final pages = <Widget>[
       _welcome(theme, p),
+      _introStep(
+        theme,
+        art: Live(
+          child: WeeksArt(
+            currentWeek: 1,
+            height: 120,
+            restColor: AppPalette.of(context).sea.withValues(alpha: 0.22),
+          ),
+        ),
+        title: context.tr('intro2Title'),
+        body: context.tr('intro2Body'),
+      ),
+      _introStep(
+        theme,
+        art: const Live(child: WeeksGateArt(free: 2, currentWeek: 1, height: 110)),
+        title: context.tr('intro3Title'),
+        body: context.tr('intro3Body'),
+      ),
       _pathStep(theme),
       _timesStep(theme),
     ];
@@ -79,7 +98,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               Text(
                 context.tr('onboardingStep', {
                   'a': '${_step + 1}',
-                  'b': '3',
+                  'b': '5',
                 }),
                 style: theme.textTheme.labelMedium?.copyWith(color: p.sea),
               ),
@@ -99,14 +118,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     flex: 2,
                     child: FilledButton(
                       onPressed: () {
-                        if (_step < 2) {
+                        if (_step < 4) {
                           setState(() => _step += 1);
                         } else {
                           _finish();
                         }
                       },
                       child: Text(
-                        _step < 2 ? context.tr('next') : context.tr('start'),
+                        _step < 4 ? context.tr('next') : context.tr('start'),
                       ),
                     ),
                   ),
@@ -150,6 +169,33 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           child: Text(context.tr('welcomeSub'), style: theme.textTheme.bodyLarge),
         ),
         const SizedBox(height: 22),
+      ],
+    );
+  }
+
+  /// One of the intro pages: a picture that carries the line, the line, and a
+  /// sentence that says what the app asks of you.
+  Widget _introStep(
+    ThemeData theme, {
+    required Widget art,
+    required String title,
+    required String body,
+  }) {
+    return ListView(
+      children: [
+        const SizedBox(height: 26),
+        art,
+        const SizedBox(height: 26),
+        EnterFade(
+          index: 0,
+          child: Text(title,
+              style: theme.textTheme.displayLarge?.copyWith(fontSize: 32)),
+        ),
+        const SizedBox(height: 14),
+        EnterFade(
+          index: 1,
+          child: Text(body, style: theme.textTheme.bodyLarge),
+        ),
       ],
     );
   }
