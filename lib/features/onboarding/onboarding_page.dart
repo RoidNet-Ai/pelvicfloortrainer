@@ -122,7 +122,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Widget _welcome(ThemeData theme, AppPalette p) {
     return ListView(
       children: [
-        const SizedBox(height: 2),
+        const SizedBox(height: 18),
         // The one picture in the app, and it breathes: the body at rest is the
         // first thing this app asks anyone to do.
         Breathing(
@@ -131,14 +131,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             borderRadius: BorderRadius.circular(20),
             child: Image.asset(
               'assets/art/onboarding.png',
-              height: 156,
+              height: 244,
               width: double.infinity,
               fit: BoxFit.cover,
               alignment: const Alignment(0, -0.30),
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 22),
         EnterFade(
           index: 0,
           child: Text(context.tr('welcomeTitle'),
