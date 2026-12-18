@@ -127,3 +127,112 @@ Page<void> appPage(Widget child) {
     },
   );
 }
+
+/// A slow breath on any widget: the same movement as the hero rings, for
+/// things that should feel alive rather than decorated.
+class Breathing extends StatefulWidget {
+  const Breathing({
+    super.key,
+    required this.child,
+    this.amplitude = 0.015,
+  });
+
+  final Widget child;
+  final double amplitude;
+
+  @override
+  State<Breathing> createState() => _BreathingState();
+}
+
+class _BreathingState extends State<Breathing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: Motion.breath,
+  )..repeat(reverse: true);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (Motion.reduced(context)) {
+      if (_c.isAnimating) _c.stop();
+      _c.value = 0;
+    } else if (!_c.isAnimating) {
+      _c.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, child) => Transform.scale(
+        scale: 1 + widget.amplitude * Curves.easeInOut.transform(_c.value),
+        child: child,
+      ),
+      child: widget.child,
+    );
+  }
+}
+
+/// A block that arrives instead of appearing: it fades up and lifts the last
+/// few pixels, 40 ms after the block before it.
+class EnterFade extends StatefulWidget {
+  const EnterFade({super.key, required this.child, this.index = 0});
+
+  final Widget child;
+  final int index;
+
+  @override
+  State<EnterFade> createState() => _EnterFadeState();
+}
+
+class _EnterFadeState extends State<EnterFade>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: Motion.reveal);
+
+  @override
+  void initState() {
+    super.initState();
+    _c.forward();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (Motion.reduced(context)) _c.value = 1;
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final start = (widget.index * 40).clamp(0, 320) / Motion.reveal.inMilliseconds;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, child) {
+        final t = ((_c.value - start) / (1 - start)).clamp(0.0, 1.0);
+        final curved = Curves.easeOutCubic.transform(t);
+        return Opacity(
+          opacity: curved,
+          child: Transform.translate(
+            offset: Offset(0, 10 * (1 - curved)),
+            child: child,
+          ),
+        );
+      },
+      child: widget.child,
+    );
+  }
+}

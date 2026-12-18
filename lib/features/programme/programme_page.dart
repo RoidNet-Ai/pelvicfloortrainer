@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/art/art.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/motion/motion.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -37,9 +38,11 @@ class ProgrammePage extends ConsumerWidget {
           const SizedBox(height: 8),
           Text(context.tr('programmeSub'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 14),
-          WeeksArt(currentWeek: week),
+          EnterFade(index: 1, child: WeeksArt(currentWeek: week)),
           const SizedBox(height: 16),
-          SectionCard(
+          EnterFade(
+            index: 2,
+            child: SectionCard(
             title: context.tr('thisWeek'),
             trailing: Pill(context.tr('currentWeekPill')),
             child: Column(
@@ -92,6 +95,7 @@ class ProgrammePage extends ConsumerWidget {
                   ' · ${context.tr('startedLabel')} ${context.d(_dateLabel(state.startDate))}',
                 ),
               ],
+            ),
             ),
           ),
           const SizedBox(height: 16),

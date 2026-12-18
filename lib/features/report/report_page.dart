@@ -6,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/motion/motion.dart';
 import '../../core/report/report_pdf.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
@@ -95,7 +96,9 @@ class _ReportPageState extends ConsumerState<ReportPage> {
           const SizedBox(height: 6),
           Text(context.tr('reportIntro'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
-          SectionCard(
+          EnterFade(
+            index: 1,
+            child: SectionCard(
             child: Column(
               children: [
                 Row(
@@ -170,9 +173,12 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                 ),
               ],
             ),
+            ),
           ),
           const SizedBox(height: 16),
-          SectionCard(
+          EnterFade(
+            index: 2,
+            child: SectionCard(
             title: context.tr('symptoms'),
             child: Column(
               children: [
@@ -182,6 +188,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                 _line(context, context.tr('lastTwoWeeks'), numbers.lastLeaks,
                     numbers.lastPads, p.sea),
               ],
+            ),
             ),
           ),
           const SizedBox(height: 16),

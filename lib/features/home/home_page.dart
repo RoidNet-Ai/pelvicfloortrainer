@@ -53,7 +53,9 @@ class HomePage extends ConsumerWidget {
             onStart: () => context.push('/session', extra: next),
           ),
           const SizedBox(height: 22),
-          Row(
+          EnterFade(
+            index: 1,
+            child: Row(
             children: [
               Expanded(
                 child: StatTile(
@@ -88,11 +90,12 @@ class HomePage extends ConsumerWidget {
                 ),
               ),
             ],
+            ),
           ),
           const SizedBox(height: 24),
-          _DoseCard(),
+          const EnterFade(index: 2, child: _DoseCard()),
           const SizedBox(height: 20),
-          _Rows(logToday: log != null),
+          EnterFade(index: 3, child: _Rows(logToday: log != null)),
         ],
       ),
     );
@@ -176,7 +179,8 @@ class _SessionDots extends StatelessWidget {
         for (var i = 0; i < sessionsPerDay; i++) ...[
           if (i > 0) const SizedBox(width: 8),
           AnimatedContainer(
-            duration: Motion.d(context, Motion.base),
+            // Each mark fills a beat after the one before it.
+            duration: Motion.d(context, Duration(milliseconds: 260 + i * 90)),
             curve: Motion.enter,
             width: i == done && !rest && !allDone ? 38 : 30,
             height: 6,

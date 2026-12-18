@@ -12,6 +12,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pelvicfloortrainer/core/state/app_state.dart';
 import 'package:pelvicfloortrainer/core/theme/app_theme.dart';
 import 'package:pelvicfloortrainer/features/home/home_page.dart';
+import 'package:pelvicfloortrainer/features/onboarding/onboarding_page.dart';
+import 'package:pelvicfloortrainer/features/programme/programme_page.dart';
 import 'package:pelvicfloortrainer/features/session/session_page.dart';
 import 'package:pelvicfloortrainer/core/state/cues.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -189,6 +191,34 @@ void main() {
     await _shoot(tester, key, 'session_done_mid');
     await tester.pump(const Duration(milliseconds: 800));
     await _shoot(tester, key, 'session_done_settled');
+  });
+
+  testWidgets('entrance frames', (tester) async {
+    SharedPreferences.setMockInitialValues({'pft_state_v1': _seed()});
+    final prefs = await SharedPreferences.getInstance();
+    final key = GlobalKey();
+    tester.view.physicalSize = const Size(1080, 2290);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [prefsProvider.overrideWithValue(prefs)],
+        child: RepaintBoundary(
+          key: key,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.build(Brightness.light, arabic: false),
+            home: const ProgrammePage(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 120));
+    await _shoot(tester, key, 'programme_early');
+    await tester.pump(const Duration(milliseconds: 260));
+    await _shoot(tester, key, 'programme_mid');
+    await tester.pump(const Duration(milliseconds: 700));
+    await _shoot(tester, key, 'programme_settled');
   });
 
   testWidgets('reduce motion holds still', (tester) async {

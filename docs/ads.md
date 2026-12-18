@@ -41,3 +41,15 @@ The programme stays free. The paid thing, if there is one, is the Clinician
 Pack: the 12-week report as a clean printable PDF, the symptom chart over time,
 and extra programme variants (postnatal progression, post-surgery ramp). One
 payment, no subscription, no account, nothing removed from the free app.
+
+## The purchase, prepared the same way
+
+`lib/core/config/purchase_config.dart` reads one product id at build time:
+`PELVIC_CLINICIAN_PACK_ID`. Empty means nothing is for sale, which is what ships
+today. The billing SDK is not in the app yet, for the same reason the ad SDK is
+not: the listing and the first screen promise a free programme with no ads, and
+that copy has to be settled before anything is sold or shown.
+
+What the pack contains, and what it must never contain: it may add the printable
+report, the symptom chart over time and the extra programme variants. It may not
+remove a session, a path, a cue or a source from the free app.

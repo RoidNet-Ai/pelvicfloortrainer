@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/motion/motion.dart';
 import '../../core/notifications/reminders.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
@@ -124,35 +125,49 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     return ListView(
       children: [
         const SizedBox(height: 2),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(20),
-          child: Image.asset(
-            'assets/art/onboarding.png',
-            height: 156,
-            width: double.infinity,
-            fit: BoxFit.cover,
-            alignment: const Alignment(0, -0.30),
+        // The one picture in the app, and it breathes: the body at rest is the
+        // first thing this app asks anyone to do.
+        Breathing(
+          amplitude: 0.02,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Image.asset(
+              'assets/art/onboarding.png',
+              height: 156,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              alignment: const Alignment(0, -0.30),
+            ),
           ),
         ),
         const SizedBox(height: 10),
-        Text(context.tr('welcomeTitle'),
-            style: theme.textTheme.displayLarge?.copyWith(fontSize: 34)),
+        EnterFade(
+          index: 0,
+          child: Text(context.tr('welcomeTitle'),
+              style: theme.textTheme.displayLarge?.copyWith(fontSize: 34)),
+        ),
         const SizedBox(height: 14),
-        Text(context.tr('welcomeSub'), style: theme.textTheme.bodyLarge),
+        EnterFade(
+          index: 1,
+          child: Text(context.tr('welcomeSub'), style: theme.textTheme.bodyLarge),
+        ),
         const SizedBox(height: 22),
-        for (final key in ['welcomeB1', 'welcomeB2', 'welcomeB3'])
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.check_circle_rounded, size: 20, color: p.sea),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(context.tr(key),
-                      style: theme.textTheme.bodyLarge),
-                ),
-              ],
+        for (final (i, key) in ['welcomeB1', 'welcomeB2', 'welcomeB3'].indexed)
+          EnterFade(
+            index: 2 + i,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.check_circle_rounded, size: 20, color: p.sea),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(context.tr(key),
+                        style: theme.textTheme.bodyLarge),
+                  ),
+                ],
+              ),
             ),
           ),
         const SizedBox(height: 10),

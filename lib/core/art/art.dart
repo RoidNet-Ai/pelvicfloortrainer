@@ -115,10 +115,10 @@ class _LiftPainter extends CustomPainter {
     // the centre. A ring is the shape of a contraction held still.
     // The breath: the rings open a little and the hold at the centre opens a
     // little more, the way the muscle does.
-    final lift = 1 + 0.045 * breath;
+    final lift = 1 + 0.09 * breath;
     final outer = h * 0.40 * lift;
     final middle = h * 0.27 * lift;
-    final inner = h * 0.13 * (1 + 0.10 * breath);
+    final inner = h * 0.13 * (1 + 0.18 * breath);
 
     canvas.drawCircle(
       Offset(cx, cy),
@@ -126,7 +126,7 @@ class _LiftPainter extends CustomPainter {
       Paint()
         ..color = arcs.first.withValues(alpha: 0.55)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = h * 0.045,
+        ..strokeWidth = h * 0.045 * (1 + 0.25 * breath),
     );
     canvas.drawCircle(
       Offset(cx, cy),
@@ -134,7 +134,7 @@ class _LiftPainter extends CustomPainter {
       Paint()
         ..color = arcs[1].withValues(alpha: 0.75)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = h * 0.05,
+        ..strokeWidth = h * 0.05 * (1 + 0.18 * breath),
     );
     canvas.drawCircle(Offset(cx, cy), inner, Paint()..color = bowl);
 

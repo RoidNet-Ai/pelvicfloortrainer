@@ -73,6 +73,11 @@ class _SessionPageState extends ConsumerState<SessionPage>
     if (_paused || _finished) return;
     if (_remaining > 1) {
       setState(() => _remaining -= 1);
+      // The last three seconds of a rest nudge the ring open once a second, so
+      // the next squeeze can be felt coming without looking at the phone.
+      if (_phase.kind == PhaseKind.rest && _remaining <= 3) {
+        _breath.forward(from: 0.55);
+      }
       return;
     }
     _advance();
@@ -552,7 +557,9 @@ class _ContractionDots extends StatelessWidget {
       children: [
         for (var i = 1; i <= total; i++) ...[
           if (i > 1) const SizedBox(width: 4),
-          Container(
+          AnimatedContainer(
+            duration: Motion.d(context, Motion.base),
+            curve: Motion.enter,
             width: 7,
             height: i == active ? 14 : 7,
             decoration: BoxDecoration(
