@@ -13,6 +13,7 @@ he decided, not what anyone inferred.
 | 2026-12-18 | Generated images are allowed where they serve the subject: one style per app, no text inside an image, assets ship in the repo so the app stays offline. | `assets/art/onboarding.png`, the only generated image in the app. |
 | 2026-12-18 | "Almarai is the only Arabic face in his apps" - at every weight, headings included; no second Arabic font bundled. | `assets/fonts/almarai` only; Amiri deleted from the repo and the PDF writer. |
 | 2026-12-18 | "حول بابلك حبيبي لحتى تبني" - make the repository public so the build can run, then put it back. He said this is the rule we already had. | A real build: GitHub Actions cannot run on a private repo on this plan. The repo goes public only for the length of a run and is flipped back private the moment it finishes, success or failure. |
+| 2026-12-18 | Relayed by main at 19:24: build a release APK for arm64 only, publish it as a GitHub release asset so he can take it on Telegram, keep the repo public until he confirms the download, then private. | A file he can hand over. The release is signed with the debug key; his keystore is untouched and no store is involved. |
 | 2026-12-18 | The country table is APPROVED. Build the country-aware sources screen now. | `lib/core/data/sources.dart` country profiles, `countryProvider`, and the sources screen that shows the authority of the country the user is in. |
 
 ## Standing, from the original brief
