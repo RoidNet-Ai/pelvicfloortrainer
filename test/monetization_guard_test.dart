@@ -6,10 +6,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pelvicfloortrainer/core/ads/ad_config.dart';
-import 'package:pelvicfloortrainer/core/billing/billing.dart';
 import 'package:pelvicfloortrainer/core/config/app_config.dart';
 import 'package:pelvicfloortrainer/core/review_prompt.dart';
 import 'package:pelvicfloortrainer/core/state/entitlements.dart';
+import 'package:pelvicfloortrainer/core/billing/billing.dart';
 
 String read(String path) => File(path).readAsStringSync();
 

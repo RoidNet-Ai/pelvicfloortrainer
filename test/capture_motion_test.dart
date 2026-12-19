@@ -20,6 +20,7 @@ import 'package:pelvicfloortrainer/features/settings/settings_page.dart';
 import 'package:pelvicfloortrainer/features/programme/programme_page.dart';
 import 'package:pelvicfloortrainer/features/session/session_page.dart';
 import 'package:pelvicfloortrainer/core/state/cues.dart';
+import 'support/pro_billing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 String _seed() {
@@ -143,7 +144,7 @@ void main() {
   });
 
   testWidgets('home breath frames', (tester) async {
-    SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
+    SharedPreferences.setMockInitialValues({'pft_state_v1': _seed()});
     final prefs = await SharedPreferences.getInstance();
     final key = GlobalKey();
     tester.view.physicalSize = const Size(1080, 2290);
@@ -151,7 +152,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [prefsProvider.overrideWithValue(prefs)],
+        overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
         child: RepaintBoundary(
           key: key,
           child: MaterialApp(
@@ -171,7 +175,7 @@ void main() {
   });
 
   testWidgets('session phase frames', (tester) async {
-    SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
+    SharedPreferences.setMockInitialValues({'pft_state_v1': _seed()});
     final prefs = await SharedPreferences.getInstance();
     final key = GlobalKey();
     tester.view.physicalSize = const Size(1080, 2290);
@@ -179,7 +183,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [prefsProvider.overrideWithValue(prefs)],
+        overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
         child: RepaintBoundary(
           key: key,
           child: MaterialApp(
@@ -213,7 +220,7 @@ void main() {
   });
 
   testWidgets('entrance frames', (tester) async {
-    SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
+    SharedPreferences.setMockInitialValues({'pft_state_v1': _seed()});
     final prefs = await SharedPreferences.getInstance();
     final key = GlobalKey();
     tester.view.physicalSize = const Size(1080, 2290);
@@ -221,7 +228,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [prefsProvider.overrideWithValue(prefs)],
+        overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
         child: RepaintBoundary(
           key: key,
           child: MaterialApp(
@@ -242,7 +252,6 @@ void main() {
 
   testWidgets('imagery frames', (tester) async {
     SharedPreferences.setMockInitialValues({
-      'pft_tier_v1': 'free',
       'pft_state_v1': _seed(),
     });
     final prefs = await SharedPreferences.getInstance();
@@ -259,7 +268,10 @@ void main() {
       final key = GlobalKey();
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [prefsProvider.overrideWithValue(prefs)],
+          overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
           child: RepaintBoundary(
             key: key,
             child: MaterialApp(
@@ -278,7 +290,6 @@ void main() {
 
   testWidgets('intro page frames', (tester) async {
     SharedPreferences.setMockInitialValues({
-      'pft_tier_v1': 'free',
       'pft_state_v1': _seed(),
     });
     final prefs = await SharedPreferences.getInstance();
@@ -288,7 +299,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [prefsProvider.overrideWithValue(prefs)],
+        overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
         child: RepaintBoundary(
           key: key,
           child: MaterialApp(
@@ -318,7 +332,7 @@ void main() {
   });
 
   testWidgets('reduce motion holds still', (tester) async {
-    SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
+    SharedPreferences.setMockInitialValues({'pft_state_v1': _seed()});
     final prefs = await SharedPreferences.getInstance();
     final key = GlobalKey();
     tester.view.physicalSize = const Size(1080, 2290);
@@ -326,7 +340,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [prefsProvider.overrideWithValue(prefs)],
+        overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
         child: RepaintBoundary(
           key: key,
           child: MaterialApp(

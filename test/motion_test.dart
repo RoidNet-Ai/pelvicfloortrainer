@@ -20,6 +20,7 @@ import 'package:pelvicfloortrainer/features/log/log_page.dart';
 import 'package:pelvicfloortrainer/features/programme/programme_page.dart';
 import 'package:pelvicfloortrainer/features/report/report_page.dart';
 import 'package:pelvicfloortrainer/features/settings/settings_page.dart';
+import 'support/pro_billing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 String _seed() {
@@ -72,7 +73,10 @@ Widget _app(Widget child, {bool reduced = false}) {
 
 Widget _seeded(Widget child, SharedPreferences prefs, {bool reduced = false}) {
   return ProviderScope(
-    overrides: [prefsProvider.overrideWithValue(prefs)],
+    overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
     child: _app(child, reduced: reduced),
   );
 }
@@ -440,7 +444,7 @@ void main() {
   ]) {
     testWidgets('$name comes to rest: nothing loops', (tester) async {
       SharedPreferences.setMockInitialValues(
-          {'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
+          {'pft_state_v1': _seed()});
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(_seeded(page, prefs));
       await _pumpSeconds(tester, 8);
@@ -452,7 +456,7 @@ void main() {
     testWidgets('reduce motion: $name is still from the first frame',
         (tester) async {
       SharedPreferences.setMockInitialValues(
-          {'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed()});
+          {'pft_state_v1': _seed()});
       final prefs = await SharedPreferences.getInstance();
       final key = GlobalKey();
       await tester.pumpWidget(_seeded(

@@ -9,9 +9,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pelvicfloortrainer/core/l10n/strings.dart';
+import 'package:pelvicfloortrainer/core/report/report_pdf.dart';
 import 'package:pelvicfloortrainer/core/state/app_state.dart';
 import 'package:pelvicfloortrainer/core/theme/app_theme.dart';
 import 'package:pelvicfloortrainer/features/report/report_page.dart';
+import 'support/pro_billing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 String _seed({required bool arabic}) {
@@ -107,7 +110,7 @@ void main() {
 
   for (final (locale, arabic) in [('en-US', false), ('ar-SA', true)]) {
     testWidgets('capture report $locale', (tester) async {
-      SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed(arabic: arabic)});
+      SharedPreferences.setMockInitialValues({'pft_state_v1': _seed(arabic: arabic)});
       final prefs = await SharedPreferences.getInstance();
       final key = GlobalKey();
       tester.view.physicalSize = const Size(1080, 2290);
@@ -116,7 +119,10 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [prefsProvider.overrideWithValue(prefs)],
+          overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
           child: RepaintBoundary(
             key: key,
             child: MaterialApp(
@@ -144,6 +150,24 @@ void main() {
         image.dispose();
       });
       expect(file.lengthSync(), greaterThan(20000));
+
+      // A store screenshot of a paid screen shows the screen, never the
+      // paywall that sells it - and its figures have to agree with each
+      // other. This is what goes red when the fixture stops forcing Pro.
+      final ctx = tester.element(find.byType(ReportPage));
+      expect(find.text(ctx.tr('exportPdf')), findsOneWidget,
+          reason: 'the report screenshot rendered the locked view');
+      expect(find.text(ctx.tr('paySeeOptions')), findsNothing);
+      final numbers = numbersFor(
+          AppState.fromJson(jsonDecode(_seed(arabic: arabic)) as Map<String, dynamic>),
+          DateTime.now());
+      expect(numbers.logDays, greaterThan(0),
+          reason: 'a report with sessions and no logged days is not a life');
+      expect((numbers.adherence * 100).round(),
+          (numbers.sessionsDone / numbers.sessionsPlanned * 100).round(),
+          reason: 'adherence must be the ratio of the two figures beside it');
+      expect(find.text(ctx.d('${numbers.logDays}')), findsOneWidget,
+          reason: 'the days-logged figure must be the one on screen');
     });
   }
 }

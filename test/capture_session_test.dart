@@ -13,6 +13,7 @@ import 'package:pelvicfloortrainer/core/state/app_state.dart';
 import 'package:pelvicfloortrainer/core/state/cues.dart';
 import 'package:pelvicfloortrainer/core/theme/app_theme.dart';
 import 'package:pelvicfloortrainer/features/session/session_page.dart';
+import 'support/pro_billing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 String _seed({required bool arabic}) {
@@ -127,7 +128,7 @@ void main() {
 
   for (final (locale, arabic) in [('en-US', false), ('ar-SA', true)]) {
     testWidgets('capture session $locale', (tester) async {
-      SharedPreferences.setMockInitialValues({'pft_tier_v1': 'subscriber', 'pft_state_v1': _seed(arabic: arabic)});
+      SharedPreferences.setMockInitialValues({'pft_state_v1': _seed(arabic: arabic)});
       final prefs = await SharedPreferences.getInstance();
       final key = GlobalKey();
       tester.view.physicalSize = const Size(1080, 2290);
@@ -136,7 +137,10 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [prefsProvider.overrideWithValue(prefs)],
+          overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
           child: RepaintBoundary(
             key: key,
             child: MaterialApp(

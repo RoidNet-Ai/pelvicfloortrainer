@@ -10,6 +10,7 @@ import 'package:pelvicfloortrainer/core/state/app_state.dart';
 import 'package:pelvicfloortrainer/core/state/cues.dart';
 import 'package:pelvicfloortrainer/core/theme/app_theme.dart';
 import 'package:pelvicfloortrainer/features/session/session_page.dart';
+import 'support/pro_billing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 String _seed() => jsonEncode({
@@ -62,7 +63,10 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [prefsProvider.overrideWithValue(prefs)],
+        overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            ...proBillingOverrides,
+          ],
         child: MaterialApp(
           theme: AppTheme.build(Brightness.light, arabic: false),
           home: SessionPage(slot: 0, cues: Cues.silent()),
