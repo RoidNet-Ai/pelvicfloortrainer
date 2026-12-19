@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/fullscreen_ads.dart';
 import '../../core/art/art.dart';
+import '../../core/review_prompt.dart';
 import '../../core/data/phases.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
@@ -33,7 +35,18 @@ class SessionPage extends ConsumerStatefulWidget {
 class _SessionPageState extends ConsumerState<SessionPage>
     with TickerProviderStateMixin {
   late final AppState _state = ref.read(appProvider);
-  late final WeekPlan _plan = _state.planOn(DateTime.now());
+
+  /// Free forever (2026-12-19): when the current week is locked, the
+  /// daily beginner session (week 1 plan) still runs. Pro and rewarded
+  /// weeks run their real plan. No ad ever appears inside a session.
+  late final bool _beginner = !weekUnlocked(
+    ref.read(entitlementsProvider),
+    _state.planOn(DateTime.now()).week,
+    rewarded: ref.read(rewardedWeekProvider),
+  );
+  late final WeekPlan _plan = _beginner
+      ? planFor(_state.path, 1)
+      : _state.planOn(DateTime.now());
   late final List<Phase> _phases = buildPhases(_plan);
   late final Cues _cues = widget.cues ?? Cues();
 
@@ -56,9 +69,6 @@ class _SessionPageState extends ConsumerState<SessionPage>
     duration: const Duration(milliseconds: 900),
   );
 
-  /// Weeks 3 to 12 are the subscription. A locked week never starts a timer.
-  late final bool _unlocked =
-      weekUnlocked(ref.read(entitlementsProvider), _plan.week);
 
   Phase get _phase => _phases[_index];
 
@@ -66,7 +76,6 @@ class _SessionPageState extends ConsumerState<SessionPage>
   void initState() {
     super.initState();
     _remaining = _phases.first.seconds;
-    if (!_unlocked) return;
     _start();
     _drain.forward(from: 0);
   }
@@ -224,9 +233,7 @@ class _SessionPageState extends ConsumerState<SessionPage>
           ),
         ],
       ),
-      body: !_unlocked
-          ? _lockedView(theme, p)
-          : SafeArea(
+      body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
           child: AnimatedSwitcher(
@@ -236,32 +243,6 @@ class _SessionPageState extends ConsumerState<SessionPage>
                 : _runningView(theme, p, progress, Motion.reduced(context)),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _lockedView(ThemeData theme, AppPalette p) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Live(child: WeeksGateArt(free: freeWeeks, currentWeek: 3)),
-          const SizedBox(height: 20),
-          Text(context.tr('payLockedWeek'),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: () => context.push('/paywall?reason=week'),
-            child: Text(context.tr('paySeeOptions')),
-          ),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: () => context.pop(),
-            child: Text(context.tr('payKeepFree')),
-          ),
-        ],
       ),
     );
   }
@@ -414,8 +395,29 @@ class _SessionPageState extends ConsumerState<SessionPage>
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: 24),
+        if (_beginner) ...[
+          NoteLine(context.tr('beginnerSessionNote')),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            onPressed: () => context.push('/paywall?reason=week'),
+            child: Text(context.tr('paySeeOptions')),
+          ),
+          const SizedBox(height: 12),
+        ],
         FilledButton(
-          onPressed: () => context.pop(),
+          onPressed: () {
+            // Natural break after a completed session: capped
+            // interstitial, then the value-moment rating ask. Never
+            // inside the session itself.
+            final finished =
+                ref.read(appProvider).sessions.length;
+            context.pop();
+            FullscreenAds.maybeShowInterstitial();
+            ReviewPrompt.maybeAskAfterValueMoment(
+              ref.read(prefsProvider),
+              finishedSessions: finished,
+            );
+          },
           child: Text(context.tr('done')),
         ),
       ],

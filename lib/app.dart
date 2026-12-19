@@ -4,6 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ads/ads_init.dart';
+import 'core/ads/banner_ad_bar.dart';
+import 'core/ads/fullscreen_ads.dart';
+import 'core/billing/billing.dart';
 import 'core/l10n/strings.dart';
 import 'core/motion/motion.dart';
 import 'core/state/app_state.dart';
@@ -78,6 +82,8 @@ class PelvicFloorApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(appProvider);
+    final billing = ref.watch(billingProvider); // starts billing
+    AdsInit.pro = billing.pro; // Pro removes every ad
     final systemLang =
         WidgetsBinding.instance.platformDispatcher.locale.languageCode;
     final lang = state.localeCode == 'system' ? systemLang : state.localeCode;
@@ -121,29 +127,95 @@ class PelvicFloorApp extends ConsumerWidget {
   }
 }
 
-/// Sends a first-time user through the introduction and the health note once.
-class _FirstRunGate extends ConsumerWidget {
+/// Sends a first-time user through the introduction and the health note
+/// once. Consent/ATT/ads start only after that, never for Pro, and
+/// app-open ads only on a warm resume outside the session, the symptom
+/// log and the paywall (health-safe placements, 2026-12-19).
+class _FirstRunGate extends ConsumerStatefulWidget {
   const _FirstRunGate({required this.child});
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_FirstRunGate> createState() => _FirstRunGateState();
+}
+
+class _FirstRunGateState extends ConsumerState<_FirstRunGate>
+    with WidgetsBindingObserver {
+  DateTime? _backgroundAt;
+  bool _adsStarted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _backgroundAt = DateTime.now();
+    } else if (state == AppLifecycleState.resumed) {
+      final since = _backgroundAt;
+      _backgroundAt = null;
+      final progress = ref.read(appProvider);
+      final pastFirstRun =
+          progress.onboarded && progress.disclaimerAccepted;
+      final loc = _router.routeInformationProvider.value.uri.path;
+      final blocked = const {
+        '/session',
+        '/log',
+        '/paywall',
+        '/disclaimer',
+        '/report',
+      }.contains(loc);
+      if (since != null && pastFirstRun && !blocked) {
+        FullscreenAds.maybeShowAppOpen(DateTime.now().difference(since));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(appProvider);
+    final pro = ref.watch(billingProvider).pro;
+    if (!_adsStarted &&
+        state.onboarded &&
+        state.disclaimerAccepted &&
+        !pro) {
+      _adsStarted = true;
+      AdsInit.start().then((_) {
+        if (AdsInit.adsReady.value) FullscreenAds.preload();
+      });
+    }
     if (!state.onboarded) return const OnboardingPage();
     if (!state.disclaimerAccepted) return const DisclaimerPage();
-    return child;
+    return widget.child;
   }
 }
 
-class _Shell extends StatelessWidget {
+class _Shell extends ConsumerWidget {
   const _Shell({required this.shell});
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       body: shell,
-      bottomNavigationBar: NavigationBar(
+      // Banner above the compact bottom bar, outside the session and
+      // never on the symptom-log tab; collapses when unfilled or Pro.
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (!ref.watch(billingProvider).pro && shell.currentIndex != 2)
+            const BannerAdBar(),
+          NavigationBar(
+            height: 60,
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
@@ -167,6 +239,8 @@ class _Shell extends StatelessWidget {
             icon: const Icon(Icons.settings_outlined),
             selectedIcon: const Icon(Icons.settings_rounded),
             label: context.tr('settingsTitle'),
+          ),
+            ],
           ),
         ],
       ),

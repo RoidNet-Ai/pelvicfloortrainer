@@ -1,55 +1,45 @@
-# Ads: prepared, not present
+# Ads: health-safe placements (owner decision 2026-12-19)
 
-The app ships with no ad SDK and no tracking. That is the owner's instruction for
-this app (18 Dec 2026, 16:50) and it is what the store copy says: "No account. No
-ads. No cloud. Everything stays on your phone."
+Supersedes the 2026-12-18 "no ads" note. The free tier carries all
+five AdMob formats; Pro removes every one.
 
-This file records what would have to be true for that to change, so the decision
-is one word rather than a rebuild.
+## Placements (never inside a session, never in the symptom log)
 
-## What exists now
+- Banner: above the compact (60dp) bottom bar on the shell tabs
+  except the log tab; collapses to nothing when unfilled, loading,
+  or Pro. The session and report screens are outside the shell and
+  carry no banner.
+- Interstitial: only after a completed session, at the Done tap,
+  at most once every 4 hours. Never on launch, never mid-session.
+- App open: warm resume only (15+ seconds in background), never on
+  cold start, never over session/log/paywall/report/disclaimer,
+  30-second cooldown after any fullscreen ad.
+- Native: labelled "Ad" in the programme week list after week 2,
+  rendered by the app's own factory with a real MediaView
+  (Android `ListTileNativeAdFactory`, iOS `ListTileNativeAdFactory`).
+- Rewarded: card on Today and Programme, visible before the free
+  weeks run out; one video opens the next locked week for 7 days.
 
-`lib/core/config/ad_config.dart` reads four values at build time and nothing else:
+## Consent and tracking
 
-| dart-define | What it is |
-|---|---|
-| `ADMOB_APP_ID_ANDROID` | the AdMob application id |
-| `ADMOB_REPORT_BANNER` | banner unit for the 12-week report screen |
-| `ADMOB_LOG_BANNER` | banner unit for the symptom log screen |
+ATT prompt on iOS after onboarding and the health note, before the
+ads SDK initialises; denied means non-personalised only. UMP consent
+where required, awaited, before any request. Pro users never start
+the ads path.
 
-`AdsConfig.enabled` is true only when the app id and at least one unit id are
-supplied. A build with no values is an ad-free build, which is what is built
-today. No id is ever written into the repo, and CI passes them from its own
-secrets.
+## Sensitive categories (console-only, no API)
 
-## What has to happen before an ad can be requested
+AdMob category blocking has no API. For both app records, in the
+AdMob console (Blocking controls), block at minimum: dating,
+gambling and betting, alcohol, tobacco, weight-loss and body-image
+products, cosmetic procedures, sexual and reproductive health
+products, and get-rich-quick / payday lending. Until that console
+step is done, this list is the prepared answer, not a claim.
 
-1. The SDK (`google_mobile_ads`) added to `pubspec.yaml`, plus the AdMob app id
-   in the Android manifest, both from the build values.
-2. Google's UMP consent flow, initialised before the first request, with a
-   "manage options" route that stays reachable from settings.
-3. A privacy policy URL that actually covers health data, in the app and in the
-   listing. This is the blocker: `https://roidnet.com/links/app-privacy.html`
-   resolves, but it is a general app policy and nobody has approved it for a
-   health app. An ad SDK shipping before that is a policy risk, not a product.
-4. Ads only on the report and the log. Never in a session, never on the first
-   screen, never between a contraction and its release.
+## Identifiers
 
-## The other half of the money question
-
-The programme stays free. The paid thing, if there is one, is the Clinician
-Pack: the 12-week report as a clean printable PDF, the symptom chart over time,
-and extra programme variants (postnatal progression, post-surgery ramp). One
-payment, no subscription, no account, nothing removed from the free app.
-
-## The purchase, prepared the same way
-
-`lib/core/config/purchase_config.dart` reads one product id at build time:
-`PELVIC_CLINICIAN_PACK_ID`. Empty means nothing is for sale, which is what ships
-today. The billing SDK is not in the app yet, for the same reason the ad SDK is
-not: the listing and the first screen promise a free programme with no ads, and
-that copy has to be settled before anything is sold or shown.
-
-What the pack contains, and what it must never contain: it may add the printable
-report, the symptom chart over time and the extra programme variants. It may not
-remove a session, a path, a cue or a source from the free app.
+Real app/unit ids live in `lib/core/ads/ad_config.dart` (committed,
+never the test publisher), the Android manifest placeholder from
+`android/gradle.properties`, and `ios/Flutter/AdMob.xcconfig`.
+`AdConfig.isConfigured` is false until every id is real, so a build
+without records runs ad-free instead of serving test ads.

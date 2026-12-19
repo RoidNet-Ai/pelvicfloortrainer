@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -160,14 +161,45 @@ class SettingsPage extends ConsumerWidget {
                   onTap: () => context.push('/sources'),
                 ),
                 Divider(color: p.line),
-                NavRow(
-                  icon: Icons.chat_bubble_outline_rounded,
-                  label: context.tr('contactUs'),
-                  onTap: () => launchUrl(
-                    Uri.parse(AppConfig.getWhatsappUrl(
-                        Localizations.localeOf(context).languageCode)),
-                    mode: LaunchMode.externalApplication,
+                // Contact by market: Arabic UI = WhatsApp first;
+                // English/Turkish = support email first, WhatsApp
+                // secondary. Number never shown as text.
+                if (Localizations.localeOf(context).languageCode ==
+                    'ar')
+                  NavRow(
+                    icon: Icons.chat_bubble_outline_rounded,
+                    label: context.tr('contactUs'),
+                    onTap: () => launchUrl(
+                      Uri.parse(AppConfig.getWhatsappUrl('ar')),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                  )
+                else ...[
+                  NavRow(
+                    icon: Icons.mail_outline_rounded,
+                    label: context.tr('emailSupport'),
+                    onTap: () => launchUrl(
+                      Uri.parse(AppConfig.supportEmailUrl),
+                      mode: LaunchMode.externalApplication,
+                    ),
                   ),
+                  Divider(color: p.line),
+                  NavRow(
+                    icon: Icons.chat_bubble_outline_rounded,
+                    label: context.tr('contactWhatsApp'),
+                    onTap: () => launchUrl(
+                      Uri.parse(AppConfig.getWhatsappUrl(
+                          Localizations.localeOf(context)
+                              .languageCode)),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                  ),
+                ],
+                Divider(color: p.line),
+                NavRow(
+                  icon: Icons.star_outline_rounded,
+                  label: context.tr('rateApp'),
+                  onTap: () => _rate(context),
                 ),
                 Divider(color: p.line),
                 NavRow(
@@ -202,6 +234,25 @@ class SettingsPage extends ConsumerWidget {
 
   /// A version string, or nothing at all: a plugin that cannot answer must
   /// not take the settings screen down with it.
+  /// Rate button responds on every tap: official rating UI once with
+  /// a short timeout, else the store page (owner rule 2026-12-18).
+  Future<void> _rate(BuildContext context) async {
+    try {
+      final review = InAppReview.instance;
+      final available = await review
+          .isAvailable()
+          .timeout(const Duration(seconds: 3));
+      if (available) {
+        await review.requestReview().timeout(const Duration(seconds: 3));
+        return;
+      }
+    } catch (_) {
+      // Fall through to the store page.
+    }
+    await launchUrl(Uri.parse(AppConfig.playStoreUrl),
+        mode: LaunchMode.externalApplication);
+  }
+
   Future<String> _version() async {
     try {
       final info = await PackageInfo.fromPlatform();

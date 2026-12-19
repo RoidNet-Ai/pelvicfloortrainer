@@ -1,0 +1,117 @@
+name: CI
+
+# Analyze + test + signed release APK (arm64) on every push/PR.
+# Signing uses the same org secrets as android_release.yml and is
+# fail-closed: tools/qa/build_release_apk.sh refuses to build (and refuses
+# a debug-signed result) when a secret is missing. Note: pull requests from
+# forks receive no secrets, so the build job fails there by design; the
+# analyze/test job still reports.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  FLUTTER_NO_INTERACTIVE: true
+  GRADLE_OPTS: >-
+    -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+    -Dorg.gradle.daemon=false
+    -Dorg.gradle.vfs.watch=false
+    -Dorg.gradle.parallel=true
+    -Dorg.gradle.caching=true
+  JAVA_OPTS: "-Xmx3g"
+
+jobs:
+  analyze-test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test (capture_screens_test excluded)
+        # capture_*_test.dart files render screens and write PNGs; they are
+        # store-art jobs, not unit tests, and must not gate CI.
+        run: |
+          TESTS="$(ls test/*_test.dart | grep -v 'test/capture_' || true)"
+          echo "Running tests:"
+          echo "$TESTS"
+          if [ -z "$TESTS" ]; then echo "::error::No tests found"; exit 1; fi
+          flutter test $TESTS
+
+  build-apk:
+    name: Signed release APK (arm64)
+    needs: analyze-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Accept Android licenses
+        run: yes | flutter doctor --android-licenses || true
+
+      - name: Read version from pubspec
+        id: version
+        run: |
+          VERSION="$(grep -E '^version:' pubspec.yaml | head -1 | awk '{print $2}')"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version: $VERSION"
+
+      - name: Build signed release APK (arm64, fail-closed)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+        run: |
+          bash tools/qa/build_release_apk.sh android-arm64 \
+            "dist/pelvicfloortrainer-${{ steps.version.outputs.version }}-arm64-release.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pelvicfloortrainer-${{ steps.version.outputs.version }}-arm64-release
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
