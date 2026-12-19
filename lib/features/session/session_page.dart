@@ -407,21 +407,22 @@ class _SessionPageState extends ConsumerState<SessionPage>
           ),
           const SizedBox(height: 12),
         ],
-        FilledButton(
-          onPressed: () {
-            // Natural break after a completed session: capped
-            // interstitial, then the value-moment rating ask. Never
-            // inside the session itself.
-            final finished =
-                ref.read(appProvider).sessions.length;
-            context.pop();
-            FullscreenAds.maybeShowInterstitial();
-            ReviewPrompt.maybeAskAfterValueMoment(
-              ref.read(prefsProvider),
-              finishedSessions: finished,
-            );
-          },
-          child: Text(context.tr('done')),
+        PressFeedback(
+          child: FilledButton(
+            onPressed: () {
+              // Natural break after a completed session: capped
+              // interstitial, then the value-moment rating ask. Never
+              // inside the session itself.
+              final finished = ref.read(appProvider).sessions.length;
+              context.pop();
+              FullscreenAds.maybeShowInterstitial();
+              ReviewPrompt.maybeAskAfterValueMoment(
+                ref.read(prefsProvider),
+                finishedSessions: finished,
+              );
+            },
+            child: Text(context.tr('done')),
+          ),
         ),
       ],
     );

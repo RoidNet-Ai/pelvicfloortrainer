@@ -219,17 +219,19 @@ class _ReportPageState extends ConsumerState<ReportPage> {
             ),
           ),
           const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _busy || numbers.sessionsDone == 0
-                ? null
-                : () => _export(state),
-            child: _busy
-                ? const SizedBox(
-                    height: 18,
-                    width: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(context.tr('exportPdf')),
+          PressFeedback(
+            child: FilledButton(
+              onPressed: _busy || numbers.sessionsDone == 0
+                  ? null
+                  : () => _export(state),
+              child: _busy
+                  ? const SizedBox(
+                      height: 18,
+                      width: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(context.tr('exportPdf')),
+            ),
           ),
           const SizedBox(height: 10),
           NoteLine(

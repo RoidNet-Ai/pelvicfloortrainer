@@ -26,10 +26,25 @@ String _seed() {
   final start = DateTime(2026, 10, 2);
   final today = DateTime(2026, 12, 18);
   final sessions = <Map<String, dynamic>>[];
+  final logs = <Map<String, dynamic>>[];
   for (var d = 0; d <= today.difference(start).inDays; d++) {
     final day = start.add(Duration(days: d));
     final key =
         '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+    // The log tells the same story as the sessions: a person who trained 199
+    // times kept a symptom diary too, and it improved.
+    if (d % 3 != 1 && d > 0) {
+      final t = d / 78.0;
+      final leaks = (2.0 * (1 - t)).round().clamp(0, 3);
+      logs.add({
+        'day': key,
+        'leaks': leaks,
+        'pads': (leaks * 0.6).round().clamp(0, 2),
+        'urgency': (leaks * 0.7).round().clamp(0, 2),
+        'pain': 0,
+        'note': '',
+      });
+    }
     if (d % 7 != 6) {
       final done = d == today.difference(start).inDays ? 1 : 3;
       for (var slot = 0; slot < done; slot++) {
@@ -54,7 +69,7 @@ String _seed() {
     'audioCues': true,
     'vibrationCues': true,
     'sessions': sessions,
-    'logs': [],
+    'logs': logs,
   });
 }
 
