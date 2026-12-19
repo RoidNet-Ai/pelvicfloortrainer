@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/fullscreen_ads.dart';
-import '../../core/art/art.dart';
 import '../../core/review_prompt.dart';
 import '../../core/data/phases.dart';
 import '../../core/data/programme.dart';
