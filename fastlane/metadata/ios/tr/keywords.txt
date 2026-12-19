@@ -1,0 +1,1 @@
+kegel,pelvik,mesane,doğum,hamilelik,idrar,egzersiz,taban

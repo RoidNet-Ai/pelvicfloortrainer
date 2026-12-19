@@ -124,6 +124,9 @@ def revenuecat():
     _, apps = rc("GET", f"/projects/{project}/apps?limit=100")
     for a in apps.get("items", []):
         print("RC_FINAL_APP", a.get("type"), a["id"], "api_key", a.get("api_key"))
+    for a in apps.get("items", []):
+        for suffix in ("public_api_keys", "api_keys"):
+            rc("GET", f"/projects/{project}/apps/{a['id']}/{suffix}")
     print("RC_PROJECT_ID", project)
 
 if __name__ == "__main__":

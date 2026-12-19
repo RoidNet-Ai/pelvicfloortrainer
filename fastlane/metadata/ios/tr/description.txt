@@ -1,0 +1,22 @@
+Dozunu ilk ekranda yazan pelvik taban eğitimi.
+
+NICE NG123 kılavuzu 1.4.5'te pelvik taban kas eğitimi programının günde 3 kez en az 8 kasılma içermesi gerektiğini, 1.4.4'te ise en az 3 aylık denetimli eğitimin stres veya karışık idrar kaçırmada ilk tedavi olduğunu söyler. Çoğu uygulama hangi dozu izlediğini hiç yazmaz. Bu uygulama dozu ilk ekranda yazar, kaynağı bir dokunuş uzağa koyar.
+
+NELER VAR
+- On iki hafta boyunca günde üç yönlendirilmiş seans; tutuşlar 3 saniyeden 10 saniyeye uzar.
+- Ses, titreşim ve ekran işaretleri: telefon cebinizdeyken de seans işler.
+- Erkekler, kadınlar, hamilelik ve doğum sonrası için ayrı yollar. Yumuşak yollar tutuşu sınırlar, hızlı kasılmaları çıkarır.
+- Seçtiğiniz saatlerde hatırlatmalar, yalnızca telefonunuzda.
+- Tekrarların yanında belirti günlüğü: kaçırma, ped, aciliyet, ağrı.
+- Pelvik sağlık fizyoterapistine verebileceğiniz 12 haftalık PDF rapor: bağlılık, ulaşılan en uzun tutuş, belirtilerin değişimi. Pro kapsamındadır.
+- Türkçe, İngilizce ve Arapça; doğru sağdan sola düzen ve Latin rakamlar.
+
+NELERİ YAPMAZ
+Bu uygulama tıbbi bir cihaz değildir. Hiçbir durumu teşhis etmez, tedavi etmez, iyileştirmez veya önlemez. Bu uygulamanın izlediği kılavuzda ilk tedavi, pelvik sağlık fizyoterapistiyle denetimli eğitimdir ve uygulama bunu içinde söyler. Egzersiz ağrıtıyorsa durun; ağrı, ağırlık, baskı, kanama veya artan kaçırma için bir hekime danışın.
+
+ÜCRETSİZ VE ÜCRETLİ, AÇIKÇA
+Her zaman ücretsiz: 1. ve 2. hafta, sonrasında günlük başlangıç seansı, hatırlatmalar, belirti günlüğü, ağrıda dur ekranı ve temel ilerleme. Ödüllü bir video bir haftayı daha 7 gün açabilir.
+Pro, 3-12. haftaları ve 12 haftalık raporu açar, reklamları kaldırır: haftalık 2.99 USD, aylık 6.99 USD, 7 ücretsiz günle yıllık 29.99 USD veya tek ödeme ömür boyu 59.99 USD. Fiyatlar satın almadan önce mağaza para biriminizle uygulamada gösterilir. Abonelikler mağaza hesabınızdan iptal edene kadar otomatik yenilenir.
+Ücretsiz sürüm reklamları yalnızca seansların dışında gösterir: asla seans sırasında, asla belirti günlüğünüzde.
+
+Hesap yok. Kayıtlarınızın bulut kopyası yok. Seanslarınız ve günlüğünüz telefonunuzda kalır.
