@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' as cu;
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' as l10n;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -102,9 +103,18 @@ class PelvicFloorApp extends ConsumerWidget {
       themeMode: mode,
       locale: state.localeCode == 'system' ? null : Locale(state.localeCode),
       supportedLocales: const [Locale('en'), Locale('ar'), Locale('tr')],
+      // The list named material and widgets only, so the framework threw
+      // "this application's locale, ar, is not supported by all of its
+      // localization delegates" on the Arabic boot and the app still drew -
+      // nothing showed it until a test booted the app.
+      //
+      // The cupertino delegate has to come from cupertino_ui, not from
+      // flutter_localizations: this MaterialApp is material_ui's, and it
+      // asserts against its own package family's classes.
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         l10n.GlobalWidgetsLocalizations.delegate,
+        cu.GlobalCupertinoLocalizations.delegate,
       ],
       builder: (context, child) {
         final dark = Theme.of(context).brightness == Brightness.dark;
