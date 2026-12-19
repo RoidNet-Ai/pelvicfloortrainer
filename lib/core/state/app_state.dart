@@ -231,6 +231,13 @@ class AppNotifier extends Notifier<AppState> {
     await ref.read(prefsProvider).setString(_storeKey, jsonEncode(state.toJson()));
   }
 
+  /// Replace everything with a restored backup. The caller reschedules the
+  /// reminders, because only the screen has the words for them.
+  Future<void> restoreFrom(AppState restored) async {
+    state = restored;
+    await _save();
+  }
+
   Future<void> finishOnboarding({
     required TrainingPath path,
     required List<String> times,

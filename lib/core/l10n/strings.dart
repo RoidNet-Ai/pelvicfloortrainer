@@ -340,6 +340,18 @@ class Strings {
           'If you cannot pass urine at all, have severe pain, heavy bleeding, or signs of infection with fever, get medical help now rather than training.',
       'stopIfPain': 'Stop if it hurts',
       // settings
+      'backupTitle': 'Back up my data',
+      'backupExport': 'Save a backup file',
+      'backupRestore': 'Restore from a backup',
+      'backupNote':
+          'The backup file holds your health information. Where you keep it or who you send it to is up to you.',
+      'backupPasteHint': 'Paste the backup text here',
+      'backupRestored': 'Restored. Your sessions and your log are back.',
+      'backupRefusedNewer':
+          'This backup was made by a newer version of the app ({v}). Update the app, then restore it.',
+      'backupRefusedBroken': 'That is not a backup file from this app.',
+      'backupRestoreConfirm':
+          'Restoring replaces everything in the app now with what is in the file.',
       'settingsTitle': 'Settings',
       'language': 'Language',
       'themeSystem': 'System',
@@ -638,6 +650,18 @@ class Strings {
       'careUrgent':
           'إذا لم تستطع التبول إطلاقًا، أو كان هناك ألم شديد أو نزيف غزير أو علامات التهاب مع حرارة، اطلب مساعدة طبية الآن بدل التمرين.',
       'stopIfPain': 'توقف إذا آلمك',
+      'backupTitle': 'نسخة احتياطية من بياناتي',
+      'backupExport': 'احفظ نسخة في ملف',
+      'backupRestore': 'استعادة من نسخة',
+      'backupNote':
+          'ملف النسخة يحتوي معلوماتك الصحية. مكان حفظه أو من ترسله إليه يعود لك.',
+      'backupPasteHint': 'الصق نص النسخة هنا',
+      'backupRestored': 'تمت الاستعادة: عادت جلساتك وسجلك.',
+      'backupRefusedNewer':
+          'هذه النسخة أُنشئت بإصدار أحدث من التطبيق ({v}). حدّث التطبيق ثم استعدها.',
+      'backupRefusedBroken': 'هذا ليس ملف نسخة احتياطية من هذا التطبيق.',
+      'backupRestoreConfirm':
+          'الاستعادة تستبدل كل ما في التطبيق الآن بما في الملف.',
       'settingsTitle': 'الإعدادات',
       'language': 'اللغة',
       'themeSystem': 'النظام',
@@ -939,6 +963,18 @@ class Strings {
       'careUrgent':
           'Hiç idrar yapamıyorsanız, şiddetli ağrı, yoğun kanama veya ateşle seyreden enfeksiyon belirtisi varsa egzersiz yerine hemen tıbbi yardım alın.',
       'stopIfPain': 'Ağrırsa dur',
+      'backupTitle': 'Verilerimin yedeği',
+      'backupExport': 'Yedek dosyası kaydet',
+      'backupRestore': 'Yedekten geri yükle',
+      'backupNote':
+          'Yedek dosyası sağlık bilgilerinizi içerir. Nerede saklayacağınız veya kime göndereceğiniz size bağlıdır.',
+      'backupPasteHint': 'Yedek metnini buraya yapıştırın',
+      'backupRestored': 'Geri yüklendi: seanslarınız ve kaydınız geri geldi.',
+      'backupRefusedNewer':
+          'Bu yedek, uygulamanın daha yeni bir sürümüyle oluşturulmuş ({v}). Uygulamayı güncelleyip tekrar deneyin.',
+      'backupRefusedBroken': 'Bu dosya bu uygulamanın yedeği değil.',
+      'backupRestoreConfirm':
+          'Geri yükleme, uygulamadaki her şeyi dosyadakilerle değiştirir.',
       'settingsTitle': 'Ayarlar',
       'language': 'Dil',
       'themeSystem': 'Sistem',

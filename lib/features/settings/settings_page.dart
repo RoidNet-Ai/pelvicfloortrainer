@@ -1,13 +1,16 @@
-import 'dart:io' show Platform;
+import 'dart:io' show File, Platform;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/data/backup.dart';
 import '../../core/data/programme.dart';
 import '../../core/art/art.dart';
 import '../../core/l10n/strings.dart';
@@ -129,6 +132,28 @@ class SettingsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           SectionCard(
+            title: context.tr('backupTitle'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PressFeedback(
+                  child: FilledButton(
+                    onPressed: () => _exportBackup(context, ref),
+                    child: Text(context.tr('backupExport')),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  onPressed: () => _restoreBackup(context, ref),
+                  child: Text(context.tr('backupRestore')),
+                ),
+                const SizedBox(height: 10),
+                NoteLine(context.tr('backupNote')),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          SectionCard(
             title: context.tr('aboutTitle'),
             child: Column(
               children: [
@@ -236,6 +261,106 @@ class SettingsPage extends ConsumerWidget {
 
   /// A version string, or nothing at all: a plugin that cannot answer must
   /// not take the settings screen down with it.
+  /// One JSON file through the share sheet. No account, no server: where the
+  /// file goes is the person's own choice, and the note on the card says so.
+  Future<void> _exportBackup(BuildContext context, WidgetRef ref) async {
+    final subject = context.tr('backupTitle');
+    try {
+      final text = writeBackup(ref.read(appProvider));
+      final dir = await getTemporaryDirectory();
+      final day = DateTime.now().toIso8601String().substring(0, 10);
+      final file = File('${dir.path}/pelvic-floor-backup-$day.json');
+      await file.writeAsString(text, flush: true);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path, mimeType: 'application/json')],
+          subject: subject,
+        ),
+      );
+    } catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('$subject: $error')));
+    }
+  }
+
+  /// Read a backup back, refuse it out loud if it came from a newer app, and
+  /// put the reminders back on the restored times.
+  Future<void> _restoreBackup(BuildContext context, WidgetRef ref) async {
+    final controller = TextEditingController();
+    String? problem;
+    final result = await showDialog<BackupRead>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) => AlertDialog(
+          title: Text(context.tr('backupRestore')),
+          content: SingleChildScrollView(
+            child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(context.tr('backupRestoreConfirm'),
+                  style: Theme.of(ctx).textTheme.bodySmall),
+              const SizedBox(height: 10),
+              TextField(
+                controller: controller,
+                minLines: 3,
+                maxLines: 8,
+                decoration:
+                    InputDecoration(hintText: context.tr('backupPasteHint')),
+              ),
+              if (problem != null) ...[
+                const SizedBox(height: 8),
+                Text(problem!,
+                    style: TextStyle(color: Theme.of(ctx).colorScheme.error)),
+              ],
+            ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(context.tr('cancel')),
+            ),
+            TextButton(
+              onPressed: () {
+                final read = readBackup(controller.text);
+                if (read.ok) {
+                  Navigator.of(ctx).pop(read);
+                  return;
+                }
+                setLocal(() => problem = _problemText(context, read));
+              },
+              child: Text(context.tr('continueLabel')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (result == null || !result.ok) return;
+    await ref.read(appProvider.notifier).restoreFrom(result.state!);
+    if (!context.mounted) return;
+    final restored = ref.read(appProvider);
+    if (restored.remindersOn) {
+      await Reminders.scheduleDaily(
+        times: restored.sessionTimes,
+        title: context.tr('appName'),
+        body: context.tr('reminderBody'),
+      );
+    }
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(context.tr('backupRestored'))));
+  }
+
+  /// One sentence a person can act on, per refusal.
+  String _problemText(BuildContext context, BackupRead read) =>
+      switch (read.problem) {
+        BackupProblem.newerVersion => context.tr(
+            'backupRefusedNewer', {'v': context.d('${read.newerVersion}')}),
+        _ => context.tr('backupRefusedBroken'),
+      };
+
   /// Rate button responds on every tap: official rating UI once with
   /// a short timeout, else the store page (owner rule 2026-12-18).
   Future<void> _rate(BuildContext context) async {
