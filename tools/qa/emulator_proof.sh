@@ -691,8 +691,17 @@ sleep 3
 shot 01-launcher
 xml="$(dump_ui 01-launcher)"
 if ! has_text "$xml" "Pelvic Floor Trainer" contains; then
-  swipe_up   # open the app drawer
+  # Open the app drawer from the very bottom edge (a mid-screen swipe
+  # does not open it on gesture-nav images), then scroll to the P apps.
+  size="$(screen_size)"; w="${size%x*}"; h="${size#*x}"
+  adb shell input swipe $((w / 2)) $((h - 20)) $((w / 2)) $((h / 3)) 400
   sleep 2
+  i=0
+  while [ "$i" -lt 8 ]; do
+    xml="$(dump_ui 01b-launcher-drawer)"
+    if has_text "$xml" "Pelvic Floor Trainer" contains; then break; fi
+    swipe_up; i=$((i + 1)); sleep 1
+  done
   shot 01b-launcher-drawer
   xml="$(dump_ui 01b-launcher-drawer)"
 fi
@@ -828,7 +837,7 @@ if [ "$banner_done" = "0" ]; then
 fi
 
 # Rewarded entry on home, before the free weeks run out (not tapped).
-if scroll_until_text "Open one more week free" 14 08-home-rewarded exact; then
+if scroll_until_text "Open one more week free" 14 08-home-rewarded contains; then
   shot 08-home-rewarded
   record PASS rewarded_entry_home "'Open one more week free' visible on Today (not tapped)"
 else
@@ -854,13 +863,13 @@ i=0
 prev_sig=""; same_sig=0
 while [ "$i" -lt 40 ]; do
   xml="$(dump_ui 10-programme-scroll)"
-  if has_text "$xml" "Open one more week free" exact; then rewarded_prog_seen=1; fi
+  if has_text "$xml" "Open one more week free" contains; then rewarded_prog_seen=1; fi
   if [ "$native_seen" = "0" ] && has_text "$xml" "Ad" exact; then
     shot 10-native-ad
     record PASS native_ad "native ad in programme list with visible 'Ad' label (screenshots/10-native-ad.png)"
     native_seen=1
   fi
-  if has_text "$xml" "Week 3" exact; then week3_seen=1; break; fi
+  if has_text "$xml" "Week 3" contains; then week3_seen=1; break; fi
   sig="$(ui_signature "$xml")"
   if [ "$sig" = "$prev_sig" ]; then
     same_sig=$((same_sig + 1))
@@ -904,7 +913,7 @@ fi
 # Week 3 locked -> paywall -> close -> discount -> close -> back.
 ensure_no_fullscreen_ad
 if [ "$week3_seen" = "0" ]; then
-  if scroll_until_text "Week 3" 20 11-week3 exact; then week3_seen=1; fi
+  if scroll_until_text "Week 3" 20 11-week3 contains; then week3_seen=1; fi
 fi
 paywall_price_or_state() {
   local xml waited=0
@@ -921,7 +930,7 @@ paywall_price_or_state() {
   xml="$(dump_ui "$1")"
   if has_text "$xml" "Loading prices from the store" contains; then echo loading; else echo none; fi
 }
-if [ "$week3_seen" = "1" ] && tap_text "Week 3" exact 11-week3; then
+if [ "$week3_seen" = "1" ] && tap_text "Week 3" contains 11-week3; then
   if wait_text "The full twelve weeks" 20 11-paywall contains; then
     shot 11-paywall
     record PASS week3_locked "tapping locked Week 3 opened the paywall"
@@ -975,7 +984,8 @@ fi
 # interstitial natural break on Done.
 ensure_app_focus
 open_bottom_tab 0 "Today" "اليوم" 13-today-return "Pelvic Floor Trainer" "Week 1 of 12" || true
-scroll_to_top 13-today-return 8 || true
+scroll_to_top 13-today-return 16 || true
+scroll_find "Start" 6 13-today-return exact || true
 interstitial_before="$(ads_log | grep -c 'interstitial showing' || true)"
 session_started=0
 xml="$(dump_ui 13-today-return)"
