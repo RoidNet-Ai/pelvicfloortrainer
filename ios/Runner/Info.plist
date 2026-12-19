@@ -2,9 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>Pelvic Floor Trainer uses this identifier only to show ads that fit you better and to measure how they perform, which keeps the first two weeks and the daily beginner session free. You can decline and still use every part of the app. No ad ever appears during a session or in your symptom log.</string>
-	<key>GADApplicationIdentifier</key>
+<key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APP_ID)</string>
 	<key>SKAdNetworkItems</key>
 	<array>
