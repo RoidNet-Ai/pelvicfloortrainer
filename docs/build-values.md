@@ -1,32 +1,54 @@
-# Build values: one page to paste from
+# Build values and monetization decision (2026-12-19)
 
-Every id this app needs at build time. Nothing here is written into the source;
-an empty value means that feature is off in that build. CI passes them, and the
-app reads them with `--dart-define` (or the workflow's env).
+Version: `1.1.0+2`. Package/bundle: `com.roidnet.pelvicfloortrainer`.
 
-| Value | What it is | Empty means |
-|---|---|---|
-| `ADMOB_APP_ID_ANDROID` | AdMob app id, `ca-app-pub-…~…` | no ads, no SDK initialised |
-| `ADMOB_REPORT_BANNER` | banner unit for the 12-week report | no banner there |
-| `ADMOB_LOG_BANNER` | banner unit for the symptom log | no banner there |
-| `PELVIC_SUB_MONTHLY` | subscription product id, monthly | that option is hidden |
-| `PELVIC_SUB_YEARLY` | subscription product id, yearly (the default tier) | that option is hidden |
-| `PELVIC_LIFETIME` | one-time product id, lifetime | that option is hidden |
+## Free and Pro
 
-## What is set in the store, not here
+Free forever: weeks 1 and 2, a daily beginner session after that,
+reminders, the symptom log, the stop-if-it-hurts screen and basic
+progress. Pro unlocks weeks 3-12 and the 12-week report and removes
+all ads. A rewarded video opens one more week for 7 days. If
+RevenueCat or the store is unreachable, paid weeks stay locked and
+the free tier stays open (fail-closed).
 
-Prices live in Play Console, never in code. The paywall asks the store for the
-product and shows the store's own localized price, so the app cannot disagree
-with the listing. The numbers agreed for this app:
+## Products (USD base prices; the paywall shows store prices only)
 
-- monthly: $3.99
-- yearly: $19.99, shown as the default tier, "about $1.67 a month"
-- lifetime: $49.99, one payment
-- no trial on top of the two free weeks
+| Product | Price |
+|---|---|
+| `pro_weekly` | 2.99/week |
+| `pro_monthly` | 6.99/month |
+| `pro_yearly` | 29.99/year, 7-day free trial |
+| `pro_yearly_discount` | 19.99/year, shown when the first paywall closes |
+| `pro_lifetime` | 59.99 once |
+| `pro_lifetime_discount` | 39.99 once, shown when the first paywall closes |
 
-## The rules that ride with these values
+Entitlement: `pro`. Offerings: `default` and `discount`.
+RevenueCat project: `proj006ad327`. Public SDK keys are built into
+`lib/core/billing/billing.dart` and can be overridden by
+`--dart-define=RC_ANDROID_KEY` / `RC_IOS_KEY`; an empty define falls
+back to the built-in public key.
 
-- No ad on the session screen, ever, on any plan.
-- Free tier keeps weeks 1 and 2, the symptom log and the red-flag screen forever.
-- The consent flow runs before the first ad request and needs a privacy policy
-  that actually covers health data, which this fleet still does not have.
+## Ads (free tier only, health-safe placements)
+
+Real AdMob app/unit ids are committed in
+`lib/core/ads/ad_config.dart`, `android/gradle.properties` and
+`ios/Flutter/AdMob.xcconfig`. They are the surplus
+`nooraniqaida.learnquran` records (that app has no ads by owner rule),
+renamed/rebound in the AdMob console by the owner; no id is invented
+and no test id ships.
+
+- Banner above the compact bottom bar, outside sessions and never on
+  the symptom-log tab; collapses when unfilled.
+- Interstitial only after a completed session, capped.
+- App-open only on warm resume, never cold launch, never over a
+  session/log/paywall/disclaimer/report.
+- Native labelled `Ad` in the programme list after week 2.
+- Rewarded entry visible on Today and Programme before the free
+  weeks run out; opens one week for 7 days.
+- Pro removes all ads. ATT runs before UMP/ads on iOS; refusing
+  tracking serves non-personalised ads and keeps the app working.
+- Sensitive ad categories are blocked in the AdMob console (no API);
+  see `docs/ads.md`.
+
+Market study and decision record: `docs/market-study-2026-12-19.md`.
+Store answers: `docs/store/store-answers.md`.

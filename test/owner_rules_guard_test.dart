@@ -4,7 +4,8 @@
 // Fails on: Arabic-Indic digits in lib/ (incl. ARB), a Turkish (+90)
 // number in lib/, a phone number rendered as text, an Arabic-locale
 // NumberFormat (digit conversion), a WhatsApp prefilled message
-// that is not the approved app-development text, a fat bottom bar
+// that breaks contact-by-market (Arabic development-services text;
+// English/Turkish app-support text with email first), a fat bottom bar
 // (height literal >= 80 in a file with a bottom navigation bar),
 // icon-only delete/edit with no text label in the same file, a
 // reserved banner placeholder height, or (when ARB files exist)
@@ -90,13 +91,20 @@ void main() {
     }
   });
 
-  test('WhatsApp message is the approved app-development text', () {
+  test('contact follows the market (owner rule 2026-12-18)', () {
     final all = files.map(read).join('\n');
+    // Arabic UI: WhatsApp with the development-services message.
     expect(all.contains('أرغب في الاستفسار عن خدمات تطوير التطبيقات'),
         isTrue,
         reason: 'approved Arabic WhatsApp message missing');
-    expect(all.contains('inquire about custom app development'), isTrue,
-        reason: 'approved English WhatsApp message missing');
+    // English/Turkish UI: support email first, WhatsApp only secondary
+    // with an app-support message; never sell development services there.
+    expect(all.contains('Hello, I need help with the'), isTrue,
+        reason: 'English app-support WhatsApp message missing');
+    expect(all.contains('info@roidnet.com'), isTrue,
+        reason: 'support email missing');
+    expect(all.contains('inquire about custom app development'), isFalse,
+        reason: 'English development-services WhatsApp message is forbidden');
     expect(all.contains('ملاحظات تطبيق'), isFalse,
         reason: 'app-notes WhatsApp message is forbidden');
   });

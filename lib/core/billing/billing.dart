@@ -15,14 +15,14 @@ import '../state/app_state.dart';
 class BillingConfig {
   BillingConfig._();
 
-  /// This app's own RevenueCat project. A public SDK key is made to ship
+  /// This app's own RevenueCat project proj006ad327 (created 2026-12-19). A public SDK key is made to ship
   /// inside the app: it can only read this project's offerings, never the
   /// account. So a build needs no extra input and no secret, and
   /// `--dart-define` still overrides it for a test-store build.
   static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
   static const String _iosDefine = String.fromEnvironment('RC_IOS_KEY');
-  static const String _androidBuiltIn = '';
-  static const String _iosBuiltIn = '';
+  static const String _androidBuiltIn = 'goog_hDcYqwLsgZgKNAMmoCQqoWVdREL';
+  static const String _iosBuiltIn = 'appl_HYLsALoWobJwvMOTqcicCfcoKTO';
 
   /// An empty `--dart-define` (a workflow passing an unset secret) must not
   /// blank the key: it falls back to the built-in one.

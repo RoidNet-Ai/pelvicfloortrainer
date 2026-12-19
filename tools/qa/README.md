@@ -45,16 +45,18 @@ dart-defines) carrying **arm64-v8a + x86_64**, because an arm64-only APK
 cannot install on the x86_64 emulator image. CI's artifact is arm64-only.
 
 Flow, by uiautomator text matching:
-clean install -> launcher label/icon screenshot -> onboarding (welcome,
-intake, window result) -> disclaimer -> paywall -> close -> discount
-offer -> close -> home (banner position vs bottom bar, rewarded entry) ->
-program (help dialog, free count, lesson 1 opens, interstitial at the
-finished-lesson break, native ad with `Ad` label, lesson 29 locked with
-rewarded entry) -> settings English -> Arabic -> English -> HOME 20s ->
-warm resume (app-open; a loaded-but-unshown ad gets a second attempt
-after 60s in the background) -> final pid/FATAL/ANR checks.
+clean install -> launcher label/icon screenshot -> onboarding (5 steps:
+welcome, dose, free/paid, path, reminder times) -> disclaimer -> home
+(banner position vs bottom bar, rewarded entry) -> programme (weeks 1-2
+free, native ad with `Ad` label after week 2, week 3 locked -> paywall
+-> close -> discount offer -> close) -> a real week-1 session (no ad
+inside; interstitial at the completed-session break) -> symptom log
+(no banner) -> settings English (email support first) -> Arabic ->
+Turkish -> English -> HOME 20s -> warm resume (app-open; a
+loaded-but-unshown ad gets a second attempt after 60s in the
+background) -> relaunches -> final pid/FATAL/ANR checks.
 
-Bottom tabs (Tonight/Diary/Program/Settings) are tapped by the
+Bottom tabs (Today/Week/Symptom log/Settings) are tapped by the
 bottom-most label match inside the bottom-bar strip — never a first match
 in page content (home carries a `The program` action and a `Tonight`
 kicker; tab semantics may also merge the label, e.g. `Program, tab 3 of
@@ -67,8 +69,8 @@ every attempt's route (`label-exact` / `label-contains` / `coords` /
 detection (the visible-text signature stops changing) and a
 from-the-top retry, so a row jumped over by one swipe — or a header
 count inside merged semantics — is not reported missing; a genuinely
-missing lesson 29 records the highest lesson seen, and a missing
-free-count line quotes what the header showed. Launch is proved by the
+missing week row is
+reported with the scroll evidence. Launch is proved by the
 rendered onboarding plus no FATAL; pid/focus are retried (pidof can read
 empty for a moment after launch) and reported as evidence, not as a
 single-shot gate.
@@ -131,9 +133,10 @@ the APK.
    detail but does not fail a rendered, FATAL-free launch.
 5. **A `[FAIL]` mid-flow** — the matching numbered screenshot + `ui/*.xml`
    show what was actually on screen; usually a copy change in
-   `lib/core/l10n/strings.dart` (the script matches exact EN/AR strings:
-   e.g. `Sleep can be rebuilt`, `Watch an ad, open lesson 29`,
-   `28 of 78 lessons free`) or a consent/store dialog in the way.
+   `lib/core/l10n/strings.dart` (the script matches exact EN/AR/TR
+   strings: e.g. `The dose, in the open`, `Open one more week free`,
+   `The full twelve weeks`, `One lower offer`) or a consent/store
+   dialog in the way.
 6. **Ad NOTEs** — read the quoted `AdsInit` line: code 3 is no-fill
    (new/unlinked AdMob app, emulator traffic), `unconfigured` means the
    AdMob app id did not reach the build, `consentDenied` means the UMP

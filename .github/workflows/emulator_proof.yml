@@ -1,0 +1,131 @@
+name: Emulator proof (release APK)
+
+# Manual proof run: builds the signed release APK and drives the real
+# first-run flow on an Android emulator (launcher icon, onboarding,
+# disclaimer, home/banner/rewarded, programme (weeks 1-2 free, week 3
+# locked -> paywall -> discount, native ad), a real free session with
+# no ad inside and the interstitial break after it, symptom log with
+# no banner, settings EN/AR/TR, app-open on warm resume, relaunches).
+# Evidence (screenshots, UI dumps, redacted
+# logcat, dumpsys, PASS/NOTE/FAIL summary) is uploaded as an artifact.
+# See tools/qa/README.md for how to read the verdicts.
+#
+# ABI note: the proof APK is the same signed release build (same version,
+# signing, dart-defines) carrying arm64-v8a AND x86_64, because an
+# arm64-only APK cannot install on the x86_64 emulator image. The arm64
+# code inside it is the release code; ci.yml's artifact is arm64-only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      strict_ads:
+        description: 'Fail the run when an ad format no-fills (default: documented NOTE)'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: emulator-proof-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  FLUTTER_NO_INTERACTIVE: true
+  GRADLE_OPTS: >-
+    -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+    -Dorg.gradle.daemon=false
+    -Dorg.gradle.vfs.watch=false
+    -Dorg.gradle.parallel=true
+    -Dorg.gradle.caching=true
+  JAVA_OPTS: "-Xmx3g"
+
+jobs:
+  emulator-proof:
+    name: Release APK on emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Accept Android licenses
+        run: yes | flutter doctor --android-licenses || true
+
+      - name: Read version from pubspec
+        id: version
+        run: |
+          VERSION="$(grep -E '^version:' pubspec.yaml | head -1 | awk '{print $2}')"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version: $VERSION"
+
+      - name: Build signed release APK (arm64 + x86_64 for the emulator, fail-closed)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+        run: |
+          bash tools/qa/build_release_apk.sh android-arm64,android-x64 \
+            "dist/pelvicfloortrainer-${{ steps.version.outputs.version }}-release-proof.apk"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Boot emulator and run the proof
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          STRICT_ADS: ${{ inputs.strict_ads && '1' || '0' }}
+        with:
+          api-level: 34
+          target: google_apis_playstore
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tools/qa/emulator_proof.sh "dist/pelvicfloortrainer-${{ steps.version.outputs.version }}-release-proof.apk" proof-output
+
+      - name: Publish proof summary
+        if: always()
+        run: |
+          if [ -f proof-output/summary.txt ]; then
+            {
+              echo '## Emulator proof summary'
+              echo '```'
+              cat proof-output/summary.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            cat proof-output/summary.txt
+          else
+            echo "No proof-output/summary.txt was produced (build or emulator boot failed before the proof script ran)."
+          fi
+
+      - name: Upload proof evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pelvicfloortrainer-${{ steps.version.outputs.version }}-emulator-proof
+          path: |
+            proof-output/**
+            dist/*
+          if-no-files-found: warn
+          retention-days: 14

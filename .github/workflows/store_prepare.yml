@@ -1,0 +1,161 @@
+name: Store prepare (inspect / apply, no review submission)
+
+# Store preparation for pelvicfloortrainer. API/CI only; this workflow NEVER
+# sends anything for review and never creates a production release:
+#   play        mode=apply: listings + icon/feature/8 screenshots per
+#               language from fastlane/metadata/android, committed with
+#               changesNotSentForReview=true (aborts if Play refuses the
+#               parameter instead of auto-sending), release notes onto
+#               the existing internal draft only, then read-back counts.
+#               mode=apply-products: monetization products ONLY (4 Pro
+#               subscriptions created/activated + lifetime one-time
+#               products created/activated) outside any edit; no edit is created
+#               or committed, so nothing can be sent for review on this
+#               auto-send app. This is the safe products path.
+#   apple       categories Health & Fitness + Lifestyle, truthful age
+#               rating (Advertising Yes, Health/wellness Yes, Medical
+#               information Infrequent/Mild; Apple computes 13+),
+#               copyright, releaseType MANUAL, free price,
+#               availability all territories, localizations from
+#               fastlane/metadata/ios, screenshots 10/locale x 2 iPhone sizes,
+#               header/search creative placements, review notes from
+#               docs/store/app-review-notes.txt, subscription group +
+#               4 subscriptions (weekly 2.99/monthly 6.99/yearly 29.99 trial/
+#               yearly_discount 19.99 USD) and IAPs pro_lifetime
+#               USD 59.99 + pro_lifetime_discount USD 39.99 complete
+#               (localizations, USA-base equalized price, availability,
+#               review screenshot), then full read-back.
+#               mode=apply-products: subscriptions + IAPs only.
+#   revenuecat  push store credentials from org secrets (flags only in
+#               logs), 6 products x 2 platforms, entitlement pro,
+#               offerings default ($rc_weekly/$rc_monthly/$rc_annual/
+#               $rc_lifetime) + discount (yearly/lifetime discount);
+#               old welcome offering emptied, wrong-id products
+#               detached (nothing deleted).
+#
+# mode=inspect (default) is read-only everywhere. mode=apply is idempotent
+# and safe to re-run; mode=apply-products touches products only on every
+# target. Each job fails loudly with the API error.
+# If the Apple log prints SUB_FALLBACK_CREATED (pro_yearly_discount was
+# burned on ASC), re-run revenuecat with
+# apple_yearly_discount_suffix=pro_yearly_offer.
+# target selects which jobs run (all default). This workflow only
+# prepares; store_publish.yml sends for review immediately once the
+# app records, images and builds are ready (owner delegation
+# 2026-12-19), with Apple release after approval left manual.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'inspect (read only), apply (prepare stores), or apply-products (products only); none submits for review'
+        type: choice
+        options: [inspect, apply, apply-products, apply-listings]
+        default: inspect
+      apple_yearly_discount_suffix:
+        description: 'Apple yearly-discount suffix; pro_yearly_offer only if asc_prepare printed SUB_FALLBACK_CREATED'
+        type: choice
+        options: [pro_yearly_discount, pro_yearly_offer]
+        default: pro_yearly_discount
+      target:
+        description: 'which store(s) to run: all, play, apple, or revenuecat'
+        type: choice
+        options: [all, play, apple, revenuecat]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-prepare
+  cancel-in-progress: false
+
+env:
+  PACKAGE_NAME: com.roidnet.pelvicfloortrainer
+  BUNDLE_ID: com.roidnet.pelvicfloortrainer
+  ASC_KEY_ID: XNCL6YSP92
+  ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+  ASC_VERSION: '1.1'
+  ASC_COPYRIGHT: '2026 RoidNet'
+  RC_PROJECT_ID: proj006ad327
+  ASC_VENDOR_NUMBER: '91129713'
+
+jobs:
+  play:
+    name: Google Play ${{ inputs.mode }}
+    if: inputs.target == 'all' || inputs.target == 'play'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet google-auth requests pillow
+      - name: Play service-account secret must reach this repo
+        env:
+          # FIREBASE_SA_JSON is the shared roidnet-ci service account
+          # (same secret the sibling play_upload.yml uses for Play).
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          test -n "$PLAY_SA_JSON" || { echo "::error::FIREBASE_SA_JSON secret is empty for this repo"; exit 1; }
+          echo "FIREBASE_SA_JSON present (value never printed)"
+      - name: Play ${{ inputs.mode }}
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: python3 tools/store/play_prepare.py "${{ inputs.mode }}"
+
+  apple:
+    name: App Store Connect ${{ inputs.mode }}
+    if: inputs.target == 'all' || inputs.target == 'apple'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests pillow
+      - name: ASC secret must reach this repo
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          test -n "$ASC_KEY_P8" || { echo "::error::ASC_KEY_P8 secret is empty for this repo"; exit 1; }
+          echo "ASC_KEY_P8 present (len ${#ASC_KEY_P8})"
+      - name: Apple ${{ inputs.mode }}
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tools/ios/asc_prepare.py "${{ inputs.mode }}"
+
+  revenuecat:
+    name: RevenueCat ${{ inputs.mode }}
+    if: inputs.target == 'all' || inputs.target == 'revenuecat'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: RevenueCat secret must reach this repo
+        env:
+          REVENUECAT_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+        run: |
+          test -n "$REVENUECAT_DEV_KEY" || { echo "::error::REVENUECAT_DEV_KEY secret is empty for this repo (org secret scope?)"; exit 1; }
+          echo "REVENUECAT_DEV_KEY present (value never printed)"
+      - name: RevenueCat ${{ inputs.mode }}
+        env:
+          REVENUECAT_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          # Org secrets, selected-repositories scope (standing rule
+          # 2026-12-12): if this repo is not selected they arrive empty
+          # and rc_align.py fails loudly naming them.
+          ASC_SUBSCRIPTION_KEY_P8: ${{ secrets.ASC_SUBSCRIPTION_KEY_P8 }}
+          ASC_SUBSCRIPTION_KEY_ID: ${{ secrets.ASC_SUBSCRIPTION_KEY_ID }}
+          ASC_SUBSCRIPTION_ISSUER_ID: ${{ secrets.ASC_SUBSCRIPTION_ISSUER_ID }}
+          # Play service account for RevenueCat = the same roidnet-ci SA
+          # secret Play itself uses; there is no separate Play SA secret
+          # in the templates.
+          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+          ASC_YEARLY_DISCOUNT_SUFFIX: ${{ inputs.apple_yearly_discount_suffix }}
+        run: python3 tools/revenuecat/rc_align.py "${{ inputs.mode }}"

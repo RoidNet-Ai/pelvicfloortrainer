@@ -1,0 +1,107 @@
+name: Store publish (Play production / Apple assets+submit)
+
+# Final publish for pelvicfloortrainer on Muhammad's explicit publish order.
+#   play    one Play edit: listings + images + AAB (from the v1.1.0-2
+#           GitHub release) + production release, commit sent for
+#           review, independent read-back.
+#   apple-assets  replace Apple screenshots/header/search with repo
+#           sets, delete iPad sets (iPhone-only), read-back counts.
+#   apple-submit  one reviewSubmission: version + group + 4 subs + 2
+#           IAPs, MANUAL, read-back.
+#   inspect read-only both stores.
+# No certificates are created or revoked anywhere here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'play, apple-assets, apple-submit, play-verify, apple-inspect, play-inspect'
+        type: choice
+        options: [play, apple-assets, apple-submit, play-verify, apple-inspect, play-inspect]
+        default: play
+      version_code:
+        description: 'Android version code / AAB release suffix'
+        required: false
+        default: '2'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-publish
+  cancel-in-progress: false
+
+env:
+  PACKAGE_NAME: com.roidnet.pelvicfloortrainer
+  BUNDLE_ID: com.roidnet.pelvicfloortrainer
+  ASC_KEY_ID: XNCL6YSP92
+  ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+  ASC_VERSION: '1.1'
+  ASC_COPYRIGHT: '2026 RoidNet'
+
+jobs:
+  play:
+    if: startsWith(inputs.target, 'play')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet google-auth requests pillow
+      - name: Download AAB from GitHub release
+        if: inputs.target == 'play'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          tag = "v1.1.0-${{ inputs.version_code }}"
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/${{ github.repository }}/releases/tags/{tag}",
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                       "Accept": "application/vnd.github+json"})
+          rel = json.load(urllib.request.urlopen(req, timeout=60))
+          assets = [a for a in rel["assets"] if a["name"].endswith(".aab")]
+          print("release", tag, "assets", [a["name"] for a in rel["assets"]])
+          assert assets, "no .aab asset on release " + tag
+          a = assets[0]
+          req = urllib.request.Request(a["url"], headers={
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/octet-stream"})
+          data = urllib.request.urlopen(req, timeout=300).read()
+          open("app-release.aab", "wb").write(data)
+          print("downloaded", a["name"], len(data), "bytes")
+          PY
+      - name: Play ${{ inputs.target }}
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          test -n "$PLAY_SA_JSON" || { echo "::error::FIREBASE_SA_JSON empty"; exit 1; }
+          case "${{ inputs.target }}" in
+            play) python3 tools/store/play_publish.py publish app-release.aab "${{ inputs.version_code }}" ;;
+            play-verify) python3 tools/store/play_publish.py verify "${{ inputs.version_code }}" ;;
+            play-inspect) python3 tools/store/play_publish.py inspect ;;
+          esac
+
+  apple:
+    if: startsWith(inputs.target, 'apple')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests pillow
+      - name: Apple ${{ inputs.target }}
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          test -n "$ASC_KEY_P8" || { echo "::error::ASC_KEY_P8 empty"; exit 1; }
+          case "${{ inputs.target }}" in
+            apple-assets) python3 tools/ios/asc_publish.py assets ;;
+            apple-submit) python3 tools/ios/asc_publish.py submit ;;
+            apple-inspect) python3 tools/ios/asc_publish.py inspect ;;
+          esac

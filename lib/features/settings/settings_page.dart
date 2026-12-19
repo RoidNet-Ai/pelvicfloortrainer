@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -249,7 +251,15 @@ class SettingsPage extends ConsumerWidget {
     } catch (_) {
       // Fall through to the store page.
     }
-    await launchUrl(Uri.parse(AppConfig.playStoreUrl),
+    // Fallback store page by platform. The Apple app record does not
+    // exist yet (App Store Connect has no create-app API), so iOS opens
+    // the App Store search for the exact store name until the numeric
+    // app id exists; then this becomes the direct product page.
+    final url = Platform.isIOS
+        ? 'https://apps.apple.com/search?term='
+            '${Uri.encodeComponent(AppConfig.appNameEn)}'
+        : AppConfig.playStoreUrl;
+    await launchUrl(Uri.parse(url),
         mode: LaunchMode.externalApplication);
   }
 

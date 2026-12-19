@@ -1,8 +1,11 @@
 # Store listing copy
 
-Copy-paste ready. Names are within the 30-character limit; the short
-description is within Play's 80; keywords are within Apple's 100.
-The clinical claims are the ones verified in `docs/country-sources.md`.
+Human-readable mirror only. The shipped copy is
+`fastlane/metadata/android/{en-US,ar,tr-TR}/` and
+`fastlane/metadata/ios/{en-US,ar-SA,tr}/`; if they differ, fastlane
+wins. Names are within the 30-character limit; the short description
+is within Play's 80; keywords are within Apple's 100. The clinical
+claims are the ones verified in `docs/country-sources.md`.
 
 ## English
 
@@ -33,7 +36,7 @@ This app is not a medical device. It does not diagnose, treat, cure or prevent a
 
 FREE AND PAID, STATED PLAINLY
 
-The first two weeks of the programme, the symptom log and the stop-if-it-hurts screen are free, and they stay free. One subscription carries weeks 3 to 12, the 12-week report, and no ads anywhere in the app. A one-off lifetime purchase does the same and never expires. There is never an ad during a session, on any plan.
+The first two weeks, a daily beginner session after that, reminders, the symptom log, basic progress and the stop-if-it-hurts screen are free, and they stay free. The free tier shows ads outside sessions; never an ad during a session or in the symptom log, on any plan. One subscription or a one-off lifetime purchase carries weeks 3 to 12, the 12-week report, and no ads anywhere in the app.
 
 No account. No cloud. Your entries stay on your phone.
 
@@ -48,7 +51,7 @@ No account. No cloud. Your entries stay on your phone.
 
 تدريب لقاع الحوض يكتب جرعته على الشاشة الأولى.
 
-يقول إرشاد NICE رقم NG123 في الفقرة 1.4.5 إن برنامج تمارين قاع الحوض يجب أن يتضمن 8 انقباضات على الأقل تُؤدى 3 مرات يوميًا، ويقول في الفقرة 1.4.4 إن التدريب الخاضع للإشراف لمدة 3 أشهر على الأقل هو العلاج الأول لسلس البول الإجهادي أو المختلط. معظم التطبيقات تخفي الخطة خلف اشتراك ولا تذكر الجرعة التي تتبعها. هذا التطبيق يعطيك البرنامج كاملًا، مجانًا، والمصدر على بعد لمسة.
+يقول إرشاد NICE رقم NG123 في الفقرة 1.4.5 إن برنامج تمارين قاع الحوض يجب أن يتضمن 8 انقباضات على الأقل تُؤدى 3 مرات يوميًا، ويقول في الفقرة 1.4.4 إن التدريب الخاضع للإشراف لمدة 3 أشهر على الأقل هو العلاج الأول لسلس البول الإجهادي أو المختلط. معظم التطبيقات تخفي الخطة خلف اشتراك ولا تذكر الجرعة التي تتبعها. هذا التطبيق يكتب الجرعة على الشاشة الأولى، والمصدر على بعد لمسة، وأول أسبوعين مجانًا مع جلسة مبتدئ يومية بعدها.
 
 ما تحصل عليه
 
@@ -66,7 +69,7 @@ No account. No cloud. Your entries stay on your phone.
 
 مجاني ومدفوع، بصراحة
 
-أول أسبوعين من البرنامج، وسجل الأعراض، وشاشة التوقف عند الألم مجانية وتبقى مجانية. اشتراك واحد يفتح الأسابيع من 3 إلى 12، والتقرير، ويزيل الإعلانات. ودفعة واحدة مدى الحياة تفعل الشيء نفسه ولا تنتهي. ولا إعلان أبدًا داخل الجلسة، في أي خطة.
+أول أسبوعين، وجلسة مبتدئ يومية بعدها، والتذكيرات، وسجل الأعراض، والتقدم الأساسي، وشاشة التوقف عند الألم مجانية وتبقى مجانية. النسخة المجانية تعرض إعلانات خارج الجلسات؛ ولا إعلان أبدًا داخل الجلسة أو سجل الأعراض، في أي خطة. اشتراك واحد أو دفعة واحدة مدى الحياة يفتح الأسابيع من 3 إلى 12، والتقرير، ويزيل الإعلانات.
 
 لا حساب. لا سحابة. مدخلاتك تبقى على هاتفك.
 
@@ -99,10 +102,10 @@ Bu uygulama tıbbi bir cihaz değildir. Hiçbir durumu teşhis etmez, tedavi etm
 
 ÜCRETSİZ VE ÜCRETLİ, AÇIKÇA
 
-Programın ilk iki haftası, belirti günlüğü ve ağrıda dur ekranı ücretsizdir ve ücretsiz kalır. Tek bir abonelik 3. haftadan 12. haftaya, 12 haftalık rapora ve uygulamada reklamsızlığa açılır. Tek ödemeli ömür boyu seçenek aynısını yapar ve süresi dolmaz. Hangi planda olursanız olun, seans sırasında asla reklam yoktur.
+Programın ilk iki haftası, sonrasında günlük başlangıç seansı, hatırlatmalar, belirti günlüğü, temel ilerleme ve ağrıda dur ekranı ücretsizdir ve ücretsiz kalır. Ücretsiz sürüm seanslar dışında reklam gösterir; hangi planda olursanız olun seans sırasında veya belirti günlüğünde asla reklam yoktur. Tek bir abonelik veya tek ödemeli ömür boyu seçenek 3. haftadan 12. haftaya, 12 haftalık rapora ve uygulamada reklamsızlığa açılır.
 
 Hesap yok. Bulut yok. Kayıtlarınız telefonunuzda kalır.
 
 ## Not for the listing, for us
-- Play category: Health & Fitness. Tags must come from the official Play tags list in the skills repo, which this sandbox cannot reach; not invented here.
+- Play category: Health & Fitness. Tags verbatim from the official Play tags list in RoidNet-Ai/skills: Health & fitness, Workout, Self-help, Activity tracker, Medical, Lifestyle (see docs/store/store-answers.md).
 - The Arabic and Turkish copy names NICE as the source of the dose. Neither ministry issued it (see docs/country-sources.md).
