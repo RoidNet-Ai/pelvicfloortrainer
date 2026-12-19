@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/rewarded_unlock_card.dart';
 import '../../core/art/art.dart';
 import '../../core/data/programme.dart';
 import '../../core/l10n/strings.dart';
@@ -93,6 +94,7 @@ class HomePage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
+          const RewardedUnlockCard(),
           const EnterFade(index: 2, child: _DoseCard()),
           const SizedBox(height: 20),
           EnterFade(index: 3, child: _Rows(logToday: log != null)),
