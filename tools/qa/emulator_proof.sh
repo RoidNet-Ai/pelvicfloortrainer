@@ -525,7 +525,9 @@ dismiss_fullscreen_ad() {
   local xml i
   for i in 1 2 3 4 5; do
     xml="$(dump_ui ad-dismiss)"
-    if has_text "$xml" "CLOSE" contains; then
+    if has_text "$xml" "Skip" contains && has_text "$xml" "Test Ad" contains; then
+      tap_text "Skip" contains ad-dismiss || true
+    elif has_text "$xml" "CLOSE" contains; then
       tap_text "CLOSE" contains ad-dismiss || true
     elif has_text "$xml" "Close" contains && ad_in_focus; then
       tap_text "Close" contains ad-dismiss || true
@@ -541,7 +543,7 @@ dismiss_fullscreen_ad() {
 # Never tap a bottom tab (or anything) through a fullscreen ad: that would
 # be an ad click. Dismiss first if one is in focus.
 ensure_no_fullscreen_ad() {
-  if ad_in_focus || has_text "$(dump_ui ad-check)" "CLOSE" contains; then
+  if ad_in_focus || has_text "$(dump_ui ad-check)" "Test Ad" contains; then
     echo "Fullscreen ad in focus; dismissing before continuing."
     dismiss_fullscreen_ad
     sleep 2
