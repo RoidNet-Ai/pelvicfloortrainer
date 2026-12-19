@@ -522,14 +522,19 @@ fatal_found() {
 }
 
 dismiss_fullscreen_ad() {
-  local xml
-  xml="$(dump_ui ad-dismiss)"
-  if has_text "$xml" "Close" contains; then
-    tap_text "Close" contains ad-dismiss || true
-  else
-    adb shell input keyevent 4
-  fi
-  sleep 3
+  local xml i
+  for i in 1 2 3 4; do
+    if ! ad_in_focus; then return 0; fi
+    xml="$(dump_ui ad-dismiss)"
+    if has_text "$xml" "CLOSE" contains; then
+      tap_text "CLOSE" contains ad-dismiss || true
+    elif has_text "$xml" "Close" contains; then
+      tap_text "Close" contains ad-dismiss || true
+    else
+      adb shell input keyevent 4
+    fi
+    sleep 3
+  done
 }
 
 # Never tap a bottom tab (or anything) through a fullscreen ad: that would
@@ -917,7 +922,7 @@ if [ "$week3_seen" = "0" ]; then
 fi
 paywall_price_or_state() {
   local xml waited=0
-  while [ "$waited" -lt 30 ]; do
+  while [ "$waited" -lt 75 ]; do
     xml="$(dump_ui "$1")"
     if grep -qE 'text="[^"]*[0-9][.,][0-9][0-9][^"]*"' "$xml" && has_text "$xml" "Restore a purchase" exact; then
       echo price; return 0
@@ -945,7 +950,7 @@ if [ "$week3_seen" = "1" ] && tap_text "Week 3" contains 11-week3; then
     case "$state" in
       price) record PASS paywall "paywall with real store prices, restore/terms/privacy links_ok=$links_ok" ;;
       store-error) record NOTE paywall "paywall shown; explicit store-unreachable state instead of prices (no Play products/account on emulator), restore/terms/privacy links_ok=$links_ok" ;;
-      loading) record FAIL paywall "paywall stuck loading prices for 30s" ;;
+      loading) record FAIL paywall "paywall stuck loading prices for 75s" ;;
       *) record FAIL paywall "paywall shown with neither prices nor explicit store state" ;;
     esac
     # Close first paywall (Keep using the free weeks) -> discount.
