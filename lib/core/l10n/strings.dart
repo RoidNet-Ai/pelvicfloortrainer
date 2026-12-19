@@ -170,7 +170,7 @@ class Strings {
       // programme
       'programmeTitle': 'The programme',
       'programmeSub':
-          'Twelve weeks of holds that get longer. Week 7 of each block is a recovery day.',
+          'Twelve weeks of holds that get longer. Every seventh day is a recovery day.',
       'thisWeek': 'This week',
       'nextWeeks': 'Weeks ahead',
       'currentWeekPill': 'Now',

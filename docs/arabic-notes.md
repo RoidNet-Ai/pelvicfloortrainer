@@ -32,7 +32,8 @@ otherwise well-formed sentence. Do not read that pass as "the bodies were
 read".
 
 ## Open items
-One item left open for Muhammad: programmeSub says "Week 7 of each block is a
-recovery day" while restDaySub says one rest day each week. The Arabic follows
-restDaySub (اليوم السابع في كل أسبوع). The English contradicts itself, so the
-Arabic was not changed.
+
+None. The programmeSub contradiction is settled: the code makes every seventh
+day a recovery day (isRestDay: days % 7 == 6), there is no seven-week block, so
+the English was corrected to "Every seventh day is a recovery day" and the
+Arabic was already right.
