@@ -383,7 +383,7 @@ if force != 'coords':
         print(n[1], n[2], 'label-contains', n[3], n[4], n[5], n[6]); sys.exit(0)
 bar_ys = sorted(n[2] for n in nodes
                 if any(label in n[0] for label in all_labels))
-bar_y = bar_ys[len(bar_ys) // 2] if bar_ys else height - height // 24
+bar_y = bar_ys[len(bar_ys) // 2] if bar_ys else int(height * 0.94)
 print(slot_x, bar_y, 'coords-rtl' if rtl else 'coords', 0, 0, 0, 0)
 PYEOF
 }
@@ -523,15 +523,16 @@ fatal_found() {
 
 dismiss_fullscreen_ad() {
   local xml i
-  for i in 1 2 3 4; do
-    if ! ad_in_focus; then return 0; fi
+  for i in 1 2 3 4 5; do
     xml="$(dump_ui ad-dismiss)"
     if has_text "$xml" "CLOSE" contains; then
       tap_text "CLOSE" contains ad-dismiss || true
-    elif has_text "$xml" "Close" contains; then
+    elif has_text "$xml" "Close" contains && ad_in_focus; then
       tap_text "Close" contains ad-dismiss || true
-    else
+    elif ad_in_focus; then
       adb shell input keyevent 4
+    else
+      return 0
     fi
     sleep 3
   done
@@ -540,7 +541,7 @@ dismiss_fullscreen_ad() {
 # Never tap a bottom tab (or anything) through a fullscreen ad: that would
 # be an ad click. Dismiss first if one is in focus.
 ensure_no_fullscreen_ad() {
-  if ad_in_focus; then
+  if ad_in_focus || has_text "$(dump_ui ad-check)" "CLOSE" contains; then
     echo "Fullscreen ad in focus; dismissing before continuing."
     dismiss_fullscreen_ad
     sleep 2
@@ -930,7 +931,8 @@ paywall_price_or_state() {
     if has_text "$xml" "Prices could not be loaded" contains; then
       echo store-error; return 0
     fi
-    sleep 3; waited=$((waited + 3))
+    swipe_small_up
+    sleep 2; waited=$((waited + 3))
   done
   xml="$(dump_ui "$1")"
   if has_text "$xml" "Loading prices from the store" contains; then echo loading; else echo none; fi
