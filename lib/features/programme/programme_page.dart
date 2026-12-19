@@ -107,14 +107,17 @@ class ProgrammePage extends ConsumerWidget {
           const SizedBox(height: 8),
           const RewardedUnlockCard(),
           for (final plan in basePlan) ...[
-            _WeekRow(
-              plan: planFor(state.path, plan.week),
-              current: plan.week == week,
-              rest: plan.week == week && isRestDay(state.startDate, now),
-              locked: !weekUnlocked(
-                  ref.watch(entitlementsProvider), plan.week,
-                  rewarded: ref.watch(rewardedWeekProvider)),
-              onTap: () => context.push('/paywall?reason=week'),
+            EnterFade(
+              index: 2 + plan.week,
+              child: _WeekRow(
+                plan: planFor(state.path, plan.week),
+                current: plan.week == week,
+                rest: plan.week == week && isRestDay(state.startDate, now),
+                locked: !weekUnlocked(
+                    ref.watch(entitlementsProvider), plan.week,
+                    rewarded: ref.watch(rewardedWeekProvider)),
+                onTap: () => context.push('/paywall?reason=week'),
+              ),
             ),
             // Native ad in the programme list only (labelled, never in
             // the symptom log or a session), after week 2.

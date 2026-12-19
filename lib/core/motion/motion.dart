@@ -4,10 +4,11 @@ import 'package:material_ui/material_ui.dart';
 /// The app's motion vocabulary: a small, fixed set of durations and curves, so
 /// nothing animates at a speed someone invented on the spot.
 ///
-/// Two rules ride with it. Nothing animates while the app is in the background
-/// ([MotionGate] mutes every ticker), and every duration collapses to zero when
-/// the phone asks for reduced motion, because a health app that ignores that
-/// setting hurts the people who need it most.
+/// Three rules ride with it. Every movement ends at rest: nothing loops, so a
+/// screen that has settled draws no frames. Nothing animates while the app is
+/// in the background ([MotionGate] mutes every ticker). And every duration
+/// collapses to zero when the phone asks for reduced motion, because a health
+/// app that ignores that setting hurts the people who need it most.
 class Motion {
   const Motion._();
 
@@ -16,8 +17,12 @@ class Motion {
   static const Duration slow = Duration(milliseconds: 520);
   static const Duration reveal = Duration(milliseconds: 760);
 
-  /// One full breath in, and the same out again. Slow on purpose: a resting
-  /// body, not a loading spinner.
+  /// A page arriving, and a page being covered.
+  static const Duration route = Duration(milliseconds: 340);
+  static const Duration routeOut = Duration(milliseconds: 240);
+
+  /// One breath in, and the same out again. Slow on purpose: a resting body,
+  /// not a loading spinner. It plays once, then the picture is still.
   static const Duration breath = Duration(milliseconds: 2400);
 
   static const Curve enter = Curves.easeOutCubic;
@@ -100,27 +105,85 @@ class AnimatedCount extends StatelessWidget {
   }
 }
 
-/// A pushed screen arrives rather than appearing: a short fade with the
-/// smallest lift, so the eye can follow where it came from.
+/// The primary control answers the thumb: it gives a few percent under the
+/// press and comes back to rest when the finger lifts. It watches the pointer
+/// rather than claiming the tap, so the button underneath still gets its tap.
+class PressFeedback extends StatefulWidget {
+  const PressFeedback({
+    super.key,
+    required this.child,
+    this.depth = 0.035,
+  });
+
+  final Widget child;
+
+  /// How far the control shrinks under the finger, as a fraction of its size.
+  final double depth;
+
+  @override
+  State<PressFeedback> createState() => _PressFeedbackState();
+}
+
+class _PressFeedbackState extends State<PressFeedback>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: Motion.quick,
+    reverseDuration: Motion.quick,
+  );
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  void _down(PointerDownEvent _) {
+    if (Motion.reduced(context)) return;
+    _c.forward();
+  }
+
+  void _release() {
+    if (_c.value == 0) return;
+    _c.reverse();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Listener(
+      behavior: HitTestBehavior.deferToChild,
+      onPointerDown: _down,
+      onPointerUp: (_) => _release(),
+      onPointerCancel: (_) => _release(),
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (context, child) => Transform.scale(
+          scale: 1 - widget.depth * Curves.easeOut.transform(_c.value),
+          child: child,
+        ),
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+/// A pushed screen arrives: it rises the last few pixels and settles into its
+/// size while it fades in, and the screen it covers steps back a little. No
+/// sideways slide, so the movement reads as depth rather than as a carousel.
 Page<void> appPage(Widget child) {
   return CustomTransitionPage<void>(
     child: child,
-    transitionDuration: Motion.base,
-    reverseTransitionDuration: const Duration(milliseconds: 200),
+    transitionDuration: Motion.route,
+    reverseTransitionDuration: Motion.routeOut,
     transitionsBuilder: (context, animation, secondary, child) {
       if (Motion.reduced(context)) return child;
-      final curved = CurvedAnimation(
-        parent: animation,
-        curve: Motion.enter,
-        reverseCurve: Curves.easeInCubic,
-      );
-      return FadeTransition(
-        opacity: curved,
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0, 0.04),
-            end: Offset.zero,
-          ).animate(curved),
+      return ColoredBox(
+        // The page carries its own ground while it settles, so the edges of a
+        // shrinking page never show the window behind it.
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: PageRise(
+          animation: animation,
+          secondary: secondary,
           child: child,
         ),
       );
@@ -128,8 +191,47 @@ Page<void> appPage(Widget child) {
   );
 }
 
-/// A slow breath on any widget: the same movement as the hero rings, for
-/// things that should feel alive rather than decorated.
+/// The arrival itself, kept as its own widget so a test can watch it.
+class PageRise extends StatelessWidget {
+  const PageRise({
+    super.key,
+    required this.animation,
+    required this.secondary,
+    required this.child,
+  });
+
+  /// 0 while the page is off screen, 1 when it has fully arrived.
+  final Animation<double> animation;
+
+  /// 0 while this page is on top, 1 when another page has covered it.
+  final Animation<double> secondary;
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: Listenable.merge([animation, secondary]),
+      builder: (context, _) {
+        final arrive = Motion.enter.transform(animation.value.clamp(0.0, 1.0));
+        final covered = Motion.enter.transform(secondary.value.clamp(0.0, 1.0));
+        final scale = (0.965 + 0.035 * arrive) * (1 - 0.015 * covered);
+        final lift = 18 * (1 - arrive) - 10 * covered;
+        return Opacity(
+          opacity: arrive,
+          child: Transform.translate(
+            offset: Offset(0, lift),
+            child: Transform.scale(scale: scale, child: child),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// One slow breath on any widget, then it rests: in, out, still. It is the
+/// same movement as the hero rings, for pictures that should feel alive
+/// rather than decorated. Reduce motion keeps the picture still.
 class Breathing extends StatefulWidget {
   const Breathing({
     super.key,
@@ -149,17 +251,27 @@ class _BreathingState extends State<Breathing>
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: Motion.breath,
-  )..repeat(reverse: true);
+  );
+  bool _started = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (Motion.reduced(context)) {
+      _started = true;
       if (_c.isAnimating) _c.stop();
       _c.value = 0;
-    } else if (!_c.isAnimating) {
-      _c.repeat(reverse: true);
+      return;
     }
+    if (_started) return;
+    _started = true;
+    _breathe();
+  }
+
+  Future<void> _breathe() async {
+    await _c.forward();
+    if (!mounted) return;
+    await _c.reverse();
   }
 
   @override
@@ -240,7 +352,7 @@ class _EnterFadeState extends State<EnterFade>
 /// Art that is alive without costing frames: the picture is painted once,
 /// isolated in its own layer, and the movement is a transform on that layer.
 /// No repaint per frame, no layout, nothing that competes with a scroll or a
-/// session timer. Reduce motion parks it.
+/// session timer. One breath, then still. Reduce motion parks it.
 class Live extends StatelessWidget {
   const Live({super.key, required this.child, this.amplitude = 0.012});
 

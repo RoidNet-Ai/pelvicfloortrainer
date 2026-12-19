@@ -356,10 +356,14 @@ class _SessionPageState extends ConsumerState<SessionPage>
         Row(
           children: [
             Expanded(
-              child: OutlinedButton(
-                onPressed: () => _setPaused(!_paused),
-                child: Text(
-                  _paused ? context.tr('resumeLabel') : context.tr('pauseLabel'),
+              child: PressFeedback(
+                child: OutlinedButton(
+                  onPressed: () => _setPaused(!_paused),
+                  child: Text(
+                    _paused
+                        ? context.tr('resumeLabel')
+                        : context.tr('pauseLabel'),
+                  ),
                 ),
               ),
             ),

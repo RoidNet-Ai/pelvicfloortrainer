@@ -116,16 +116,18 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   if (_step > 0) const SizedBox(width: 12),
                   Expanded(
                     flex: 2,
-                    child: FilledButton(
-                      onPressed: () {
-                        if (_step < 4) {
-                          setState(() => _step += 1);
-                        } else {
-                          _finish();
-                        }
-                      },
-                      child: Text(
-                        _step < 4 ? context.tr('next') : context.tr('start'),
+                    child: PressFeedback(
+                      child: FilledButton(
+                        onPressed: () {
+                          if (_step < 4) {
+                            setState(() => _step += 1);
+                          } else {
+                            _finish();
+                          }
+                        },
+                        child: Text(
+                          _step < 4 ? context.tr('next') : context.tr('start'),
+                        ),
                       ),
                     ),
                   ),

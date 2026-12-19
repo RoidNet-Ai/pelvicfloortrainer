@@ -146,21 +146,23 @@ class _LogPageState extends ConsumerState<LogPage> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                FilledButton(
-                  onPressed: () async {
-                    await ref.read(appProvider.notifier).saveLog(
-                          leaks: _leaks,
-                          pads: _pads,
-                          urgency: _urgency,
-                          pain: _pain,
-                          note: _note.text.trim(),
-                        );
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(context.tr('logSaved'))),
-                    );
-                  },
-                  child: Text(context.tr('saveLog')),
+                PressFeedback(
+                  child: FilledButton(
+                    onPressed: () async {
+                      await ref.read(appProvider.notifier).saveLog(
+                            leaks: _leaks,
+                            pads: _pads,
+                            urgency: _urgency,
+                            pain: _pain,
+                            note: _note.text.trim(),
+                          );
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(context.tr('logSaved'))),
+                      );
+                    },
+                    child: Text(context.tr('saveLog')),
+                  ),
                 ),
               ],
             ),
@@ -171,8 +173,10 @@ class _LogPageState extends ConsumerState<LogPage> {
           if (logs.isEmpty)
             NoteLine(context.tr('noLogs'))
           else
-            for (final entry in logs.take(14))
-              Container(
+            for (final (i, entry) in logs.take(14).indexed)
+              EnterFade(
+                index: i,
+                child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
@@ -197,6 +201,7 @@ class _LogPageState extends ConsumerState<LogPage> {
                       ),
                     ),
                   ],
+                ),
                 ),
               ),
           if (logs.length >= 2) ...[

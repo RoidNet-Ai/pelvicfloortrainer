@@ -52,11 +52,13 @@ class DisclaimerPage extends ConsumerWidget {
           NoteLine(context.tr('offlineNote')),
           const SizedBox(height: 22),
           if (!accepted)
-            FilledButton(
-              onPressed: () async {
-                await ref.read(appProvider.notifier).acceptDisclaimer();
-              },
-              child: Text(context.tr('disclaimerAccept')),
+            PressFeedback(
+              child: FilledButton(
+                onPressed: () async {
+                  await ref.read(appProvider.notifier).acceptDisclaimer();
+                },
+                child: Text(context.tr('disclaimerAccept')),
+              ),
             )
           else
             OutlinedButton(

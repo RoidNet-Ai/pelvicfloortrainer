@@ -280,11 +280,13 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 6),
           Text(sub, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
-          FilledButton(
-            onPressed: onStart,
-            child: AnimatedSwitcher(
-              duration: Motion.d(context, Motion.quick),
-              child: Text(cta, key: ValueKey(cta)),
+          PressFeedback(
+            child: FilledButton(
+              onPressed: onStart,
+              child: AnimatedSwitcher(
+                duration: Motion.d(context, Motion.quick),
+                child: Text(cta, key: ValueKey(cta)),
+              ),
             ),
           ),
         ],
