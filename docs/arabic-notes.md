@@ -37,3 +37,11 @@ None. The programmeSub contradiction is settled: the code makes every seventh
 day a recovery day (isRestDay: days % 7 == 6), there is no seven-week block, so
 the English was corrected to "Every seventh day is a recovery day" and the
 Arabic was already right.
+
+## How much was looked at
+
+0 pairs were extracted and compared against their English, out of
+279 Arabic strings in this repo - about 0%. Everything outside the
+pair set was not read at all. Inside it, the strings in the sections above are
+the ones that failed a check; the rest passed a comparison against their
+English, which is not the same as a full review by a reader.
