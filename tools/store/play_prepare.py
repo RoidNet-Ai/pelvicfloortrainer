@@ -352,6 +352,17 @@ def regions_version(s, existing):
             print("REGIONS_VERSION from live pro_lifetime", version,
                   flush=True)
             return version
+    # No live product yet: ask Play's own price conversion which
+    # regions version its prices belong to. The old 2022/01 fallback
+    # rejected converted prices (AR expected USD, conversion gave ARS).
+    r = s.post(f"{BASE}/pricing:convertRegionPrices",
+               json={"price": money("USD", 2.99)})
+    if r.ok:
+        version = (r.json().get("regionVersion") or {}).get("version")
+        if version:
+            print("REGIONS_VERSION from convertRegionPrices", version,
+                  flush=True)
+            return version
     print("WARN no live regionsVersion found; falling back to 2022/01",
           flush=True)
     return "2022/01"
