@@ -1,7 +1,7 @@
 name: pelvicfloortrainer
 description: "Pelvic floor training with the dose stated: three sessions a day, twelve weeks. First two weeks and a daily beginner session free."
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.1.1+3
 
 environment:
   sdk: ^3.14.0
@@ -10,9 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
-  # The cupertino localizations delegate comes from here: this app's MaterialApp
-  # is material_ui's, and it asserts against its own package family.
-  cupertino_ui: ^1.1.1
+  cupertino_ui: ^1.1.8
 
   flutter_riverpod: ^3.5.0
   go_router: ^18.2.1
@@ -31,7 +29,6 @@ dependencies:
     sdk: flutter
   purchases_flutter: ^11.0.0
   google_mobile_ads: ^9.2.0
-  app_tracking_transparency: ^2.0.7
   in_app_review: ^2.0.12
 
 dev_dependencies:

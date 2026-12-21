@@ -298,8 +298,25 @@ def app_and_version(c):
         if a.get("versionString") == VERSION:
             ver = v
     if ver is None:
-        raise SystemExit(f"ASC version {VERSION} not found; preparation "
-                         "does not create or rename versions")
+        # A fresh record starts at 1.0 while the shipped build is 1.1.0:
+        # rename the single editable version to VERSION in apply modes
+        # (inspect stays read-only and reports the mismatch).
+        editable = [v for v in versions if v["attributes"].get(
+            "appStoreState") in ("PREPARE_FOR_SUBMISSION",
+                                "DEVELOPER_REJECTED", "REJECTED",
+                                "METADATA_REJECTED")]
+        if MODE == "inspect" or len(editable) != 1:
+            raise SystemExit(f"ASC version {VERSION} not found "
+                             f"(editable={len(editable)}, mode={MODE})")
+        ver = editable[0]
+        st, d = c.call("PATCH", f"/v1/appStoreVersions/{ver['id']}",
+                       {"data": {"type": "appStoreVersions",
+                                 "id": ver["id"],
+                                 "attributes": {"versionString": VERSION}}})
+        print("VERSION RENAME ->", VERSION, st, flush=True)
+        if st >= 300:
+            raise SystemExit(f"version rename failed {st}")
+        ver["attributes"]["versionString"] = VERSION
     return app, ver
 
 

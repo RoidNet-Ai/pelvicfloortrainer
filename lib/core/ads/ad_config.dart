@@ -19,39 +19,26 @@ class AdConfig {
   /// Google's test publisher. Nothing in this app may point at it.
   static const String testPublisher = 'ca-app-pub-3940256099942544';
 
-  // App records: the surplus manual records formerly named
-  // nooraniqaida.learnquran (that app has no ads by owner rule),
-  // read live 2026-12-19, 5 units per platform. AdMob create is
-  // permission-denied via API/MCP and rename has no API, so the
-  // console rename to pelvicfloortrainer + store linking after
-  // publication + sensitive-category blocking are the owner's
-  // console steps (docs/ads.md). The ids themselves are real.
-  static const String androidAppId = 'ca-app-pub-1953373847953177~1063672675';
-  static const String iosAppId = 'ca-app-pub-1953373847953177~1339004845';
+  // App records: created by the owner in the AdMob console
+  // 2026-12-21 as 'pelvicfloortrainer' (Android + iOS, 5 units each,
+  // read live run 50792662560). Store linking after publication and
+  // sensitive-category blocking are console steps (docs/ads.md).
+  static const String androidAppId = 'ca-app-pub-1953373847953177~7409970047';
+  static const String iosAppId = 'ca-app-pub-1953373847953177~7244292399';
 
-  static const String androidBannerUnitId =
-      'ca-app-pub-1953373847953177/5278249850';
-  static const String iosBannerUnitId =
-      'ca-app-pub-1953373847953177/2404674502';
-  static const String androidRewardedUnitId =
-      'ca-app-pub-1953373847953177/3965168182';
-  static const String iosRewardedUnitId =
-      'ca-app-pub-1953373847953177/6124427666';
-  static const String androidInterstitialUnitId =
-      'ca-app-pub-1953373847953177/8970082857';
-  static const String iosInterstitialUnitId =
-      'ca-app-pub-1953373847953177/9968624708';
-  static const String androidAppOpenUnitId =
-      'ca-app-pub-1953373847953177/2281706378';
-  static const String iosAppOpenUnitId =
-      'ca-app-pub-1953373847953177/1909850489';
-  static const String androidNativeUnitId =
-      'ca-app-pub-1953373847953177/2652086510';
-  static const String iosNativeUnitId =
-      'ca-app-pub-1953373847953177/4811345995';
+  static const String androidBannerUnitId = 'ca-app-pub-1953373847953177/3305047383';
+  static const String iosBannerUnitId = 'ca-app-pub-1953373847953177/3662296721';
+  static const String androidRewardedUnitId = 'ca-app-pub-1953373847953177/1445170807';
+  static const String iosRewardedUnitId = 'ca-app-pub-1953373847953177/5961157005';
+  static const String androidInterstitialUnitId = 'ca-app-pub-1953373847953177/8625336029';
+  static const String iosInterstitialUnitId = 'ca-app-pub-1953373847953177/7274238670';
+  static const String androidAppOpenUnitId = 'ca-app-pub-1953373847953177/8395748653';
+  static const String iosAppOpenUnitId = 'ca-app-pub-1953373847953177/4648075337';
+  static const String androidNativeUnitId = 'ca-app-pub-1953373847953177/3334993666';
+  static const String iosNativeUnitId = 'ca-app-pub-1953373847953177/2349215055';
 
-  /// Set by the ATT answer on iOS: authorised means personalised ads may
-  /// be requested; anything else is non-personalised only.
+  /// Non-personalised ads only, always (owner rule 2026-12-20):
+  /// no ATT prompt, no tracking declaration.
   static bool nonPersonalized = true;
 
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
@@ -72,7 +59,7 @@ class AdConfig {
   /// Capture builds run with ads off: a store screenshot may not carry
   /// an ad. Defaults to false, so only the screenshot job turns it on.
   static const bool captureMode =
-      bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
+      !kReleaseMode && bool.fromEnvironment('CAPTURE_MODE');
 
   static bool get isConfigured =>
       !captureMode &&
