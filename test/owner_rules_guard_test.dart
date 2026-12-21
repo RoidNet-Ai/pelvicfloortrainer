@@ -8,7 +8,9 @@
 // English/Turkish app-support text with email first), a fat bottom bar
 // (height literal >= 80 in a file with a bottom navigation bar),
 // icon-only delete/edit with no text label in the same file, a
-// reserved banner placeholder height, or (when ARB files exist)
+// reserved banner placeholder height, a missing double-tap back
+// exit on the home shell (first press shows the localized prompt,
+// second press within 2 seconds exits), or (when ARB files exist)
 // no first-entry explanation strings, or a multi-digit hyphen range
 // ("0-10") inside an Arabic string, which bidi renders reversed as
 // "10-0". Store-image freshness after a redesign cannot be
@@ -172,5 +174,31 @@ void main() {
             'no first-entry explanation/onboarding strings in ARB; '
             'non-obvious features must explain themselves on first '
             'entry with a simple example');
+  });
+
+  test('double-tap back exit on the home shell (RoidNet standards)', () {
+    // Muhammad, 2026-12-21: back left the app on the first press.
+    // The shell must intercept back (canPop: false), show the
+    // localized pressBackAgainToExit prompt on the first press, and
+    // exit via SystemNavigator.pop only on a second press inside
+    // the 2-second window; back on another tab returns home first.
+    final all = files
+        .where((f) => f.path.endsWith('.dart'))
+        .map(read)
+        .join('\n');
+    expect(all.contains('PopScope('), isTrue,
+        reason: 'no PopScope: back exits the app on the first press');
+    expect(all.contains('canPop: false'), isTrue,
+        reason: 'the home shell must block the first back press');
+    expect(all.contains('pressBackAgainToExit'), isTrue,
+        reason: 'the first back press must show the exit prompt');
+    expect(all.contains('SystemNavigator.pop()'), isTrue,
+        reason: 'the second back press must exit the app');
+    expect(all.contains('Duration(seconds: 2)'), isTrue,
+        reason: 'the exit window is 2 seconds per RoidNet standards');
+    expect(all.contains('Press back again to exit'), isTrue,
+        reason: 'English exit prompt missing');
+    expect(all.contains('اضغط مرة أخرى للخروج'), isTrue,
+        reason: 'Arabic exit prompt missing');
   });
 }

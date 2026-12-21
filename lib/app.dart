@@ -209,50 +209,89 @@ class _FirstRunGateState extends ConsumerState<_FirstRunGate>
   }
 }
 
-class _Shell extends ConsumerWidget {
+class _Shell extends ConsumerStatefulWidget {
   const _Shell({required this.shell});
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      body: shell,
-      // Banner above the compact bottom bar, outside the session and
-      // never on the symptom-log tab; collapses when unfilled or Pro.
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (!ref.watch(billingProvider).pro && shell.currentIndex != 2)
-            const BannerAdBar(),
-          NavigationBar(
-            height: 60,
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.today_outlined),
-            selectedIcon: const Icon(Icons.today_rounded),
-            label: context.tr('today'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.calendar_view_week_outlined),
-            selectedIcon: const Icon(Icons.calendar_view_week_rounded),
-            label: context.tr('week'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.event_note_outlined),
-            selectedIcon: const Icon(Icons.event_note_rounded),
-            label: context.tr('logTitle'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings_rounded),
-            label: context.tr('settingsTitle'),
-          ),
-            ],
-          ),
-        ],
+  ConsumerState<_Shell> createState() => _ShellState();
+}
+
+class _ShellState extends ConsumerState<_Shell> {
+  DateTime? _lastBackPress;
+
+  StatefulNavigationShell get shell => widget.shell;
+
+  @override
+  Widget build(BuildContext context) {
+    // Double-tap back to exit (RoidNet standards): on the home tab the
+    // first back press only shows the prompt, a second press within
+    // 2 seconds exits. Back on another tab returns to the home tab
+    // first. Inner screens pushed above the shell keep normal back
+    // navigation and never reach this handler.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (shell.currentIndex != 0) {
+          shell.goBranch(0);
+          return;
+        }
+        final now = DateTime.now();
+        if (_lastBackPress == null ||
+            now.difference(_lastBackPress!) > const Duration(seconds: 2)) {
+          _lastBackPress = now;
+          ScaffoldMessenger.of(context).clearSnackBars();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(context.tr('pressBackAgainToExit')),
+              duration: const Duration(seconds: 2),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        } else {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        body: shell,
+        // Banner above the compact bottom bar, outside the session and
+        // never on the symptom-log tab; collapses when unfilled or Pro.
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!ref.watch(billingProvider).pro && shell.currentIndex != 2)
+              const BannerAdBar(),
+            NavigationBar(
+              height: 60,
+              selectedIndex: shell.currentIndex,
+              onDestinationSelected: (i) =>
+                  shell.goBranch(i, initialLocation: i == shell.currentIndex),
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.today_outlined),
+                  selectedIcon: const Icon(Icons.today_rounded),
+                  label: context.tr('today'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.calendar_view_week_outlined),
+                  selectedIcon: const Icon(Icons.calendar_view_week_rounded),
+                  label: context.tr('week'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.event_note_outlined),
+                  selectedIcon: const Icon(Icons.event_note_rounded),
+                  label: context.tr('logTitle'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings_rounded),
+                  label: context.tr('settingsTitle'),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
