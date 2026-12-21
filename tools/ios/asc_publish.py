@@ -19,6 +19,7 @@ Modes:
   verify   read-back only.
 Auth: ASC_KEY_P8 / ASC_KEY_ID / ASC_ISSUER_ID env. Never certificates.
 """
+import base64
 import glob
 import hashlib
 import os
@@ -281,7 +282,8 @@ def product_items(c, st):
         for iv in c.all(f"/v2/inAppPurchases/{iap['id']}/versions"):
             print(" IAPVERSION", iv["id"], iv["attributes"], flush=True)
             if iv["attributes"].get("state") in (
-                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"):
+                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION",
+                    "READY_FOR_REVIEW"):
                 items.append(("inAppPurchaseVersion",
                               "inAppPurchaseVersions", iv["id"], pid))
                 found = True
@@ -292,7 +294,8 @@ def product_items(c, st):
         for gv in c.all(f"/v1/subscriptionGroups/{group['id']}/versions"):
             print("GROUPVERSION", gv["id"], gv["attributes"], flush=True)
             if gv["attributes"].get("state") in (
-                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"):
+                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION",
+                    "READY_FOR_REVIEW"):
                 items.append(("subscriptionGroupVersion",
                               "subscriptionGroupVersions", gv["id"],
                               "group " + group["id"]))
@@ -311,7 +314,8 @@ def product_items(c, st):
         for sv in c.all(f"/v1/subscriptions/{sub['id']}/versions"):
             print(" SUBVERSION", sv["id"], sv["attributes"], flush=True)
             if sv["attributes"].get("state") in (
-                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"):
+                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION",
+                    "READY_FOR_REVIEW"):
                 items.append(("subscriptionVersion",
                               "subscriptionVersions", sv["id"], pid))
                 found = True
@@ -372,6 +376,16 @@ def submit(c, st):
             dd = rv.get("data") or {}
             if dd.get("id"):
                 existing.add(dd["id"])
+        # Item ids are base64 "submissionId|typeCode|entityId" and the
+        # items list carries no relationship data, so decode the id to
+        # recognise items already in a reused submission.
+        try:
+            raw = it["id"]
+            decoded = base64.b64decode(
+                raw + "=" * (-len(raw) % 4)).decode()
+            existing.add(decoded.rsplit("|", 1)[-1])
+        except Exception:
+            pass
     for rel, typ, rid, label in items:
         if rid in existing:
             print("ADD ITEM (already)", rel, label, flush=True)
