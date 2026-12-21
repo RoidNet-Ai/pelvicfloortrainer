@@ -840,13 +840,59 @@ def apply_data_safety(s):
     return 0
 
 
+def apply_bundle_internal(s):
+    """Upload the release AAB onto the INTERNAL track as a draft only.
+
+    Needed so Play registers the BILLING permission and allows creating
+    the lifetime one-time products. Commits with
+    changesNotSentForReview=true explicitly; if Play refuses because
+    this app auto-sends, abort and discard instead of sending review.
+    """
+    aab = os.environ.get("AAB_PATH", "app-release.aab")
+    data = open(aab, "rb").read()
+    print("AAB", aab, len(data), "bytes")
+    eid = new_edit(s)
+    r = s.post(f"{UPLOAD}/edits/{eid}/bundles",
+               params={"uploadType": "media"}, data=data,
+               headers={"Content-Type": "application/octet-stream"})
+    print("BUNDLE UPLOAD", r.status_code, r.text[:300])
+    if not r.ok:
+        s.delete(f"{BASE}/edits/{eid}")
+        return 1
+    vc = str(r.json().get("versionCode"))
+    print("BUNDLE versionCode", vc)
+    rel = {"name": "1.1.1", "versionCodes": [vc], "status": "draft",
+           "releaseNotes": release_notes()}
+    r = s.put(f"{BASE}/edits/{eid}/tracks/internal",
+              json={"track": "internal", "releases": [rel]})
+    print("TRACK internal draft PUT", r.status_code, r.text[:300])
+    if not r.ok:
+        s.delete(f"{BASE}/edits/{eid}")
+        return 1
+    r = s.post(f"{BASE}/edits/{eid}:commit",
+               params={"changesNotSentForReview": "true"})
+    print("COMMIT changesNotSentForReview=true", r.status_code,
+          r.text[:400])
+    if not r.ok:
+        print("ABORT: Play refused not-sent commit; discarding edit, "
+              "nothing sent for review")
+        s.delete(f"{BASE}/edits/{eid}")
+        return 1
+    eid2 = new_edit(s)
+    read_state(s, eid2, "AFTER")
+    s.delete(f"{BASE}/edits/{eid2}")
+    print("RESULT apply-bundle-internal ok, internal draft", vc)
+    return 0
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "inspect"
     if mode not in ("inspect", "apply", "apply-products",
-                    "apply-listings", "apply-data-safety"):
+                    "apply-listings", "apply-data-safety",
+                    "apply-bundle-internal"):
         raise SystemExit("usage: play_prepare.py "
                          "inspect|apply|apply-products|apply-listings|"
-                         "apply-data-safety")
+                         "apply-data-safety|apply-bundle-internal")
     s = session()
     if mode == "inspect":
         return inspect(s)
@@ -854,6 +900,8 @@ def main():
         return apply_products(s)
     if mode == "apply-data-safety":
         return apply_data_safety(s)
+    if mode == "apply-bundle-internal":
+        return apply_bundle_internal(s)
     return apply(s, listings_only=(mode == "apply-listings"))
 
 
