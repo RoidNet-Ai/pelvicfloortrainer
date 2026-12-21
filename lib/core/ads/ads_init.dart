@@ -52,13 +52,12 @@ class AdsInit {
   /// Starts the ads path. Never throws: an unconfigured, refused or failing
   /// build runs with ads off.
   ///
-  /// [askConsent], [askTracking], [initialize] and [configured] are the
+  /// [askConsent], [initialize] and [configured] are the
   /// seams the tests drive a refusal and a success through.
   static Future<AdsState> start({
     Future<bool> Function()? askConsent,
     Future<bool> Function()? canRequestAds,
     Future<void> Function()? initialize,
-    Future<bool> Function()? askTracking,
     bool? configured,
   }) async {
     adsReady.value = false;
@@ -68,21 +67,9 @@ class AdsInit {
       debugPrint(logLine);
       return state;
     }
-    // iOS: App Tracking Transparency first, before consent and before the
-    // ads SDK initialises, like the sibling apps. Authorised means
-    // personalised ads may be requested; denied, restricted or an ATT
-    // failure means non-personalised only. Android has no ATT prompt.
-    AdConfig.nonPersonalized = defaultTargetPlatform == TargetPlatform.iOS;
-    if (defaultTargetPlatform == TargetPlatform.iOS) {
-      try {
-        final authorised = await (askTracking ?? _askTracking)();
-        AdConfig.nonPersonalized = !authorised;
-        debugPrint('$logTag: trackingAuthorised=$authorised');
-      } catch (e) {
-        AdConfig.nonPersonalized = true;
-        debugPrint('$logTag: tracking request failed $e');
-      }
-    }
+    // Non-personalised ads only (owner rule 2026-12-20): no ATT
+    // prompt on iOS, no tracking declaration anywhere.
+    AdConfig.nonPersonalized = true;
     final check =
         canRequestAds ?? () => ConsentInformation.instance.canRequestAds();
     var allowed = false;
@@ -123,13 +110,6 @@ class AdsInit {
     if (!_readyCompleter.isCompleted) _readyCompleter.complete();
     debugPrint(logLine);
     return state;
-  }
-
-  /// The ATT prompt. True only when the user authorised tracking; every
-  /// other status (denied, restricted, not determined) is non-personalised.
-  static Future<bool> _askTracking() async {
-    // App Tracking Transparency is not requested: this app never tracks.
-    return false;
   }
 
   /// Consent where it is required (EEA/UK), awaited, and whether the SDK may

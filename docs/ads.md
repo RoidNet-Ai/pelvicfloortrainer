@@ -22,10 +22,11 @@ five AdMob formats; Pro removes every one.
 
 ## Consent and tracking
 
-ATT prompt on iOS after onboarding and the health note, before the
-ads SDK initialises; denied means non-personalised only. UMP consent
-where required, awaited, before any request. Pro users never start
-the ads path.
+Non-personalised ads only (owner rule 2026-12-20): no ATT prompt,
+no NSUserTrackingUsageDescription, PrivacyInfo exactly 9 types
+Not Linked / Tracking No, NSPrivacyTracking=false, empty tracking
+domains. UMP consent where required, awaited, before any request.
+Pro users never start the ads path.
 
 ## Sensitive categories (console-only, no API)
 

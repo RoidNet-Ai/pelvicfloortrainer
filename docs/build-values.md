@@ -32,10 +32,10 @@ back to the built-in public key.
 
 Real AdMob app/unit ids are committed in
 `lib/core/ads/ad_config.dart`, `android/gradle.properties` and
-`ios/Flutter/AdMob.xcconfig`. They are the surplus
-`nooraniqaida.learnquran` records (that app has no ads by owner rule),
-renamed/rebound in the AdMob console by the owner; no id is invented
-and no test id ships.
+`ios/Flutter/AdMob.xcconfig`. They are the records the owner created in the AdMob console
+2026-12-21 named pelvicfloortrainer (Android ~7409970047, iOS
+~7244292399, 5 units each, live run 50792662560); no id is invented
+and no test id ships. Store linking after publication.
 
 - Banner above the compact bottom bar, outside sessions and never on
   the symptom-log tab; collapses when unfilled.
@@ -45,8 +45,8 @@ and no test id ships.
 - Native labelled `Ad` in the programme list after week 2.
 - Rewarded entry visible on Today and Programme before the free
   weeks run out; opens one week for 7 days.
-- Pro removes all ads. ATT runs before UMP/ads on iOS; refusing
-  tracking serves non-personalised ads and keeps the app working.
+- Pro removes all ads. Non-personalised ads only, no ATT prompt
+  (owner rule 2026-12-20).
 - Sensitive ad categories are blocked in the AdMob console (no API);
   see `docs/ads.md`.
 
