@@ -15,6 +15,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pelvicfloortrainer/core/state/app_state.dart';
 import 'package:pelvicfloortrainer/core/theme/app_theme.dart';
 import 'package:pelvicfloortrainer/features/onboarding/onboarding_page.dart';
+import 'support/capture_device.dart';
 import 'support/pro_billing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -123,8 +124,8 @@ void main() {
             {'pft_state_v1': _seed(code: code)});
         final prefs = await SharedPreferences.getInstance();
         final key = GlobalKey();
-        tester.view.physicalSize = const Size(1080, 2290);
-        tester.view.devicePixelRatio = 3.0;
+        tester.view.physicalSize = capturePhysicalSize;
+        tester.view.devicePixelRatio = capturePixelRatio;
         addTearDown(tester.view.reset);
 
         await tester.pumpWidget(
@@ -162,9 +163,9 @@ void main() {
         expect(tester.takeException(), isNull);
         final boundary =
             tester.renderObject<RenderRepaintBoundary>(find.byKey(key));
-        final file = File('fastlane/screenshots/$locale/raw/$number.png');
+        final file = File(captureRawPath(locale, number));
         await tester.runAsync(() async {
-          final image = await boundary.toImage(pixelRatio: 3.0);
+          final image = await boundary.toImage(pixelRatio: capturePixelRatio);
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
           file.parent.createSync(recursive: true);
           file.writeAsBytesSync(bytes!.buffer.asUint8List());

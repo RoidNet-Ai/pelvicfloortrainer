@@ -9,6 +9,7 @@ Outputs (all 24-bit RGB, no alpha):
 
   fastlane/screenshots/<apple-locale>/designed/           1320x2868, 10 frames
   fastlane/screenshots/<apple-locale>/designed-1179x2556/ 1179x2556, 10 frames
+  fastlane/screenshots/<apple-locale>/ipad13/             2048x2732, 10 frames
   fastlane/screenshots/<apple-locale>/header.png          3840x1646
   fastlane/screenshots/<apple-locale>/search.png          3840x2560
   fastlane/metadata/android/<play-locale>/images/phoneScreenshots/designed/ 1080x1920, 8 frames
@@ -187,7 +188,7 @@ def rounded_mask(size, radius):
 
 
 def device(img: Image.Image, screen: Image.Image, top: int, width: int,
-           bezel: int, shadow: int = 0):
+           bezel: int, shadow: int = 0, top_pad: int = 0, bottom_pad: int = 0):
     """Paste the whole screen inside a device outline: nothing is cropped, so no
     word can be cut, and the frame ends above the bottom edge."""
     w, h = img.size
@@ -208,10 +209,21 @@ def device(img: Image.Image, screen: Image.Image, top: int, width: int,
                           radius=radius + bezel, fill=(10, 20, 18))
 
     inner_w = width
-    inner_h = int(round(width * screen.size[1] / screen.size[0]))
-    crop = screen.convert("RGB").resize((inner_w, inner_h), Image.LANCZOS)
+    screen_h = int(round(width * screen.size[1] / screen.size[0]))
+    inner_h = screen_h + top_pad + bottom_pad
+    # top_pad / bottom_pad: bands in the app's own colours above and below the
+    # capture. The corner radius is cut out of the screen corners, and a
+    # capture has no status bar or home-indicator inset, so the app bar and the
+    # bottom buttons sit flush against those arcs and lose their corners. The
+    # bands push the content clear of the arcs without cropping anything.
+    src = screen.convert("RGB")
+    panel = Image.new("RGB", (inner_w, inner_h), src.getpixel((src.size[0] // 2, 1)))
+    ImageDraw.Draw(panel).rectangle(
+        [0, inner_h - bottom_pad, inner_w, inner_h],
+        fill=src.getpixel((src.size[0] // 2, src.size[1] - 2)))
+    panel.paste(src.resize((inner_w, screen_h), Image.LANCZOS), (0, top_pad))
     mask = rounded_mask((inner_w, inner_h), radius)
-    img.paste(crop, (x0, y0), mask)
+    img.paste(panel, (x0, y0), mask)
 
     # No island drawn over the screen: at this width it sits on the app bar and
     # covers the app's own name, and a name half-covered is a defect.
@@ -232,7 +244,8 @@ def badge(img, text, y, f, rtl, lang):
 
 
 def compose_frame(screen_path: str, out_path: str, size, locale: str,
-                  title: str, sub: str) -> None:
+                  title: str, sub: str, top_pad_frac: float = 0.0,
+                  bottom_pad_frac: float = 0.0) -> None:
     w, h = size
     name, direction, lang = LOCALES[locale]
     rtl = direction == "rtl"
@@ -274,9 +287,13 @@ def compose_frame(screen_path: str, out_path: str, size, locale: str,
     device_top = max(int(h * (0.20 if compact else 0.235)), sub_y + gap)
     bottom_margin = int(h * 0.022)
     avail_h = h - device_top - bottom_margin
-    fit_w = int(avail_h * screen.size[0] / screen.size[1])
-    device(img, screen, device_top, min(int(w * 0.80), fit_w), int(w * 0.011),
-           shadow=int(w * 0.012))
+    cap_w = int(w * 0.80)
+    pads = int(cap_w * (top_pad_frac + bottom_pad_frac))
+    fit_w = int((avail_h - pads) * screen.size[0] / screen.size[1])
+    dev_w = min(cap_w, fit_w)
+    device(img, screen, device_top, dev_w, int(w * 0.011),
+           shadow=int(w * 0.012), top_pad=int(dev_w * top_pad_frac),
+           bottom_pad=int(dev_w * bottom_pad_frac))
 
     img.convert("RGB").save(out_path, "PNG")
 
@@ -323,9 +340,26 @@ def compose_banner(screen_paths, out_path, size, locale, title, sub, screens=1):
         draw_text(draw, (left, y), line, f, (255, 255, 255), rtl, lang, anchor=anchor)
         y += int(size_px * 1.2)
 
+    # Where the text actually puts ink. The wrap width is only an upper bound, and
+    # Arabic shaping makes the measured length a poor guide to the drawn width, so
+    # the screens are placed clear of the real ink: a title can then never end up
+    # behind a phone, in either direction.
     sub_f = font(reg, int(w * 0.0175))
+    sub_lines = wrap(draw, sub, sub_f, text_w, rtl, lang)[:2]
+    probe = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(probe)
+    py = int(h * 0.30)
+    for line in lines:
+        draw_text(pd, (left, py), line, f, (255, 255, 255, 255), rtl, lang, anchor=anchor)
+        py += int(size_px * 1.2)
+    py += int(h * 0.02)
+    for line in sub_lines:
+        draw_text(pd, (left, py), line, sub_f, (222, 234, 228, 255), rtl, lang, anchor=anchor)
+        py += int(sub_f.size * 1.35)
+    ink = probe.getbbox() or (left, 0, left, 0)
+
     y += int(h * 0.02)
-    for line in wrap(draw, sub, sub_f, text_w, rtl, lang)[:2]:
+    for line in sub_lines:
         draw_text(draw, (left, y), line, sub_f, (222, 234, 228), rtl, lang, anchor=anchor)
         y += int(sub_f.size * 1.35)
 
@@ -334,9 +368,12 @@ def compose_banner(screen_paths, out_path, size, locale, title, sub, screens=1):
     screen_area_w = int(w * (0.50 if screens > 1 else 0.40))
     gap = int(w * 0.02)
     each = (screen_area_w - gap * (screens - 1)) // screens
-    start_x = int(w * 0.52) if not rtl else int(w * 0.48 - screen_area_w)
     if rtl:
-        start_x = int(w * 0.06)
+        # The right-hand text column runs from the right margin inwards, so the
+        # screens keep their 6% margin only while they stay clear of the ink.
+        start_x = min(int(w * 0.06), ink[0] - gap - screen_area_w)
+    else:
+        start_x = max(int(w * 0.52), ink[2] + gap)
     top = int(h * 0.22)
     for i, path in enumerate(screen_paths):
         sc = Image.open(path).convert("RGB")
@@ -421,6 +458,19 @@ def main() -> None:
                 title, sub = frame[locale]
                 compose_frame(os.path.join(raw, f"{frame['source']}.png"),
                               os.path.join(out_dir, f"{i:02d}.png"), size, locale, title, sub)
+
+        # iPad set: same ten frames and captions, 2048x2732, from the iPad
+        # captures. The app has no tablet layout, so these show the phone
+        # layout on the iPad canvas, which is what the build renders.
+        ipad_raw = os.path.join(root, "fastlane/screenshots", locale, "ipad13-raw")
+        ipad_out = os.path.join(root, "fastlane/screenshots", locale, "ipad13")
+        os.makedirs(ipad_out, exist_ok=True)
+        for i, frame in enumerate(FRAMES, start=1):
+            title, sub = frame[locale]
+            compose_frame(os.path.join(ipad_raw, f"{frame['source']}.png"),
+                          os.path.join(ipad_out, f"{i:02d}.png"), (2048, 2732),
+                          locale, title, sub, top_pad_frac=0.075,
+                          bottom_pad_frac=0.065)
 
         # App Store header and search art.
         compose_banner([os.path.join(raw, "01.png"), os.path.join(raw, "02.png")],
