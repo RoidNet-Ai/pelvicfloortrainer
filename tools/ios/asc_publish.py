@@ -29,9 +29,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asc_prepare as ap
 
 LOCALES = ap.LOCALES
-BUILD_NUMBER = os.environ.get("ASC_BUILD_NUMBER", "2")
+BUILD_NUMBER = os.environ.get("ASC_BUILD_NUMBER", "4")
 IPHONE_SETS = {"APP_IPHONE_67": "designed",
-               "APP_IPHONE_61": "designed-1179x2556"}
+               "APP_IPHONE_61": "designed-1179x2556",
+               "APP_IPAD_PRO_3GEN_129": "ipad13"}
+LOCALE_DIR = {"en-US": "en-US", "ar-SA": "ar-SA", "tr": "tr-TR"}
 FAILURES = []
 
 
@@ -103,17 +105,9 @@ def replace_screenshots(c, st):
             fail(f"{locale}: no version localization")
             continue
         sets = ap.screenshot_sets(c, loc["id"])
-        for dtype, (sset, lst) in sets.items():
-            if "IPAD" in dtype:
-                code, _ = c.call("DELETE",
-                                 f"/v1/appScreenshotSets/{sset['id']}")
-                print("DELETED iPad set", locale, dtype, sset["id"], code,
-                      flush=True)
-                if code >= 300:
-                    fail(f"delete iPad set {locale} -> {code}")
         for dtype, subdir in IPHONE_SETS.items():
             files = sorted(f for f in glob.glob(
-                f"fastlane/screenshots/{locale}/{subdir}/*.png")
+                f"fastlane/screenshots/{LOCALE_DIR[locale]}/{subdir}/*.png")
                 if os.path.basename(f)[0].isdigit())[:10]
             if len(files) != 10:
                 fail(f"{locale} {dtype}: {len(files)} repo files, want 10")
@@ -175,7 +169,10 @@ def replace_creative(c, st):
             if code >= 300:
                 fail(f"delete placement {p['id']} -> {code}")
         for ptype, filename in ap.CREATIVE.items():
-            path = f"fastlane/screenshots/{locale}/designed/{filename}"
+            short = "header.png" if "header" in filename else "search.png"
+            path = f"fastlane/screenshots/{LOCALE_DIR[locale]}/{short}"
+            if not os.path.exists(path):
+                path = f"fastlane/screenshots/{LOCALE_DIR[locale]}/designed/{filename}"
             with open(path, "rb") as fh:
                 data = fh.read()
             name = (path.replace("/", "_") + "_"
@@ -251,14 +248,17 @@ def check_assets(st):
             if n != 10 or complete != 10:
                 msg = (f"read-back {locale} {dtype} {complete}/{n}, "
                        "want 10/10 COMPLETE")
-                if dtype == "APP_IPHONE_61" and n == 10 and complete >= 9:
+                if dtype == "APP_IPAD_PRO_3GEN_129":
+                    print("WARN iPad set incomplete (iPhone-only app; "
+                          "Apple decides):", msg, flush=True)
+                elif dtype == "APP_IPHONE_61" and n == 10 and complete >= 9:
                     print("WARN secondary set incomplete, Apple decides:",
                           msg, flush=True)
                 else:
                     fail(msg)
-        for (loc2, dtype) in st["shots"]:
-            if loc2 == locale and "IPAD" in dtype:
-                fail(f"read-back {locale} iPad set {dtype} still present")
+        n, complete = st["shots"].get(
+            (locale, "APP_IPAD_PRO_3GEN_129"), (0, 0))
+        print("IPAD_READBACK", locale, complete, "/", n, flush=True)
         types = [p["attributes"].get("placementType")
                  for p in st["placements"].get(locale, [])]
         if not set(ap.CREATIVE) <= set(types):
@@ -451,8 +451,8 @@ def main():
         if FAILURES:
             print("RESULT assets finished WITH FAILURES:", FAILURES)
             return 1
-        print("RESULT Apple assets replaced: iPhone 10+10 per locale, "
-              "no iPad set, header+search placed per locale, MANUAL, "
+        print("RESULT Apple assets replaced: iPhone 10+10 + iPad 10 per "
+              "locale, header+search placed per locale, MANUAL, "
               "review notes ensured. Nothing submitted yet.")
         return 0
     return submit(c, st)

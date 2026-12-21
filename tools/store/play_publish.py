@@ -143,7 +143,7 @@ def publish(s, aab_path, code):
                 print("BUNDLE uploaded versionCode=", got, flush=True)
                 if got != code:
                     fail(f"uploaded bundle versionCode {got} != {code}")
-        release = {"name": f"1.1.0 ({code})", "status": "draft",
+        release = {"name": f"1.1.2 ({code})", "status": "draft",
                    "versionCodes": [str(code)], "releaseNotes": notes}
         r = s.put(f"{BASE}/edits/{eid}/tracks/production",
                   json={"track": "production", "releases": [release]})
