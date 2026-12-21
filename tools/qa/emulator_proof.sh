@@ -1199,6 +1199,83 @@ else
   record FAIL three_launches "relaunch_ok=$relaunch_ok/2 or FATAL found"
 fi
 
+# ------------------------------------------------- double-tap back exit
+# Owner rule (RoidNet standards): on the home tab the first back press
+# only shows "Press back again to exit" and the app stays open; a
+# second press within 2 seconds exits. Back on another tab returns
+# to the home tab, and an inner screen pushed above the shell keeps
+# normal back navigation.
+ensure_no_fullscreen_ad
+open_bottom_tab 0 "Today" "اليوم" 26-exit-home "Pelvic Floor Trainer" || true
+scroll_to_top 26-exit-home 8 || true
+shot 26-exit-home
+# Inner screen: Sources is pushed above the shell from the home app bar.
+if tap_text "Sources and limits" contains 26-exit-home \
+   && wait_any_text 15 26-sources "Sources and limits"; then
+  shot 26-sources
+  adb shell input keyevent 4
+  sleep 2
+  if wait_any_text 15 26-sources-back "Pelvic Floor Trainer" "Today"; then
+    shot 26-sources-back
+    record PASS inner_back "back from the inner Sources screen returned home normally (screenshots/26-sources*.png)"
+  else
+    shot 26-sources-back-failure
+    record FAIL inner_back "back from the inner Sources screen did not return home"
+  fi
+else
+  shot 26-sources-failure
+  record FAIL inner_back "inner Sources screen did not open from home"
+fi
+# Another tab: back returns to the home tab instead of exiting.
+ensure_no_fullscreen_ad
+if open_bottom_tab 1 "Week" "الأسبوع" 26-week-tab "The programme"; then
+  adb shell input keyevent 4
+  sleep 2
+  xml="$(dump_ui 26-week-back)"
+  if app_in_focus && has_text "$xml" "Pelvic Floor Trainer" contains; then
+    shot 26-week-back
+    record PASS tab_back_home "back on the Week tab returned to the home tab, app still open (screenshots/26-week-back.png)"
+  else
+    shot 26-week-back-failure
+    record FAIL tab_back_home "back on the Week tab did not return home (app in focus: $(app_in_focus && echo yes || echo no))"
+  fi
+else
+  record FAIL tab_back_home "Week tab did not open for the back test"
+fi
+# Home tab, first press: prompt shown, app stays open.
+ensure_no_fullscreen_ad
+open_bottom_tab 0 "Today" "اليوم" 27-exit-home "Pelvic Floor Trainer" || true
+adb shell input keyevent 4
+xml="$(dump_ui 27-exit-first-back)"
+shot 27-exit-first-back
+if app_in_focus && has_text "$xml" "Press back again to exit" contains; then
+  record PASS double_back_first "first back press on home showed 'Press back again to exit' and the app stayed open (screenshots/27-exit-first-back.png)"
+else
+  record FAIL double_back_first "first back press on home: app in focus=$(app_in_focus && echo yes || echo no), prompt in UI dump=$(has_text "$xml" "Press back again to exit" contains && echo yes || echo no) (screenshots/27-exit-first-back.png)"
+fi
+sleep 3
+# Home tab, two presses inside the 2-second window: the app exits.
+adb shell input keyevent 4
+sleep 1
+adb shell input keyevent 4
+sleep 3
+shot 27-exit-second-back
+if app_in_focus; then
+  record FAIL double_back_exit "second back press within 2 seconds did not exit (app still in focus)"
+else
+  record PASS double_back_exit "second back press within 2 seconds exited to the launcher (screenshots/27-exit-second-back.png)"
+fi
+# Relaunch so the final checks below run with the app open again.
+adb shell am start -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
+if wait_any_text 25 28-exit-relaunched "Pelvic Floor Trainer" "Today"; then
+  shot 28-exit-relaunched
+  echo "relaunched after double-back exit"
+else
+  shot 28-exit-relaunched-failure
+  echo "WARN: relaunch after double-back exit did not render home markers"
+fi
+ensure_no_fullscreen_ad
+
 # -------------------------------------------------------------------- final
 sleep 2
 shot 25-final
