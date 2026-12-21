@@ -15,7 +15,7 @@ import 'package:pelvicfloortrainer/core/theme/app_theme.dart';
 import 'package:pelvicfloortrainer/features/sources/sources_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-String _seed({required bool arabic}) {
+String _seed({required String code}) {
   final start = DateTime(2026, 10, 2);
   final today = DateTime(2026, 12, 18);
   final sessions = <Map<String, dynamic>>[];
@@ -53,7 +53,7 @@ String _seed({required bool arabic}) {
   }
   return jsonEncode({
     'themeCode': 'system',
-    'localeCode': arabic ? 'ar' : 'en',
+    'localeCode': code,
     'onboarded': true,
     'disclaimerAccepted': true,
     'path': 'women',
@@ -114,9 +114,9 @@ void main() {
     await _loadFonts();
   });
 
-  for (final (locale, arabic) in [('en-US', false), ('ar-SA', true)]) {
+  for (final (locale, code) in [('en-US', 'en'), ('ar-SA', 'ar'), ('tr-TR', 'tr')]) {
     testWidgets('capture sources $locale', (tester) async {
-      SharedPreferences.setMockInitialValues({'pft_state_v1': _seed(arabic: arabic)});
+      SharedPreferences.setMockInitialValues({'pft_state_v1': _seed(code: code)});
       final prefs = await SharedPreferences.getInstance();
       final key = GlobalKey();
       tester.view.physicalSize = const Size(1080, 2290);
@@ -127,14 +127,14 @@ void main() {
         ProviderScope(
           overrides: [
             prefsProvider.overrideWithValue(prefs),
-            countryProvider.overrideWith(() => _FixedCountry(arabic ? 'SA' : 'GB')),
+            countryProvider.overrideWith(() => _FixedCountry(code == 'ar' ? 'SA' : (code == 'tr' ? 'TR' : 'GB'))),
           ],
           child: RepaintBoundary(
             key: key,
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
-              theme: AppTheme.build(Brightness.light, arabic: arabic),
-              locale: Locale(arabic ? 'ar' : 'en'),
+              theme: AppTheme.build(Brightness.light, arabic: code == 'ar'),
+              locale: Locale(code),
               supportedLocales: const [Locale('en'), Locale('ar'), Locale('tr')],
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
               home: const SourcesPage(),
