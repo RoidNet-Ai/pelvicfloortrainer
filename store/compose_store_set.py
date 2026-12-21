@@ -57,7 +57,7 @@ FRAMES = [
     },
     {
         "source": "02",
-        "en-US": ("Guided, eyes-free sessions", "Squeeze, rest, repeat"),
+        "en-US": ("Guided sessions, no screen needed", "Squeeze, rest, repeat"),
         "ar-SA": ("جلسات موجّهة بلا شاشة", "اقبضي، ارتاحي، أعيدي"),
         "tr-TR": ("Göz serbest, yönlendirilmiş seans", "Sık, dinlen, tekrarla"),
     },
@@ -245,7 +245,7 @@ def badge(img, text, y, f, rtl, lang):
 
 def compose_frame(screen_path: str, out_path: str, size, locale: str,
                   title: str, sub: str, top_pad_frac: float = 0.0,
-                  bottom_pad_frac: float = 0.0) -> None:
+                  bottom_pad_frac: float = 0.0, big: bool = False) -> None:
     w, h = size
     name, direction, lang = LOCALES[locale]
     rtl = direction == "rtl"
@@ -258,11 +258,12 @@ def compose_frame(screen_path: str, out_path: str, size, locale: str,
 
     compact = h / w < 1.95
     badge_f = font(bold, int(w * (0.0205 if compact else 0.0225)))
-    badge(img, name, int(h * (0.030 if compact else 0.038)), badge_f, rtl, lang)
+    badge_y = int(h * (0.026 if big else (0.030 if compact else 0.038)))
+    badge(img, name, badge_y, badge_f, rtl, lang)
 
     # Headline: the biggest size that still fits in at most three lines.
     max_w = int(w * 0.88)
-    size_px = int(w * (0.055 if compact else 0.062))
+    size_px = int(w * (0.048 if big else (0.055 if compact else 0.062)))
     while size_px > int(w * 0.030):
         f = font(bold, size_px)
         lines = wrap(draw, title, f, max_w, rtl, lang)
@@ -271,23 +272,24 @@ def compose_frame(screen_path: str, out_path: str, size, locale: str,
         size_px -= 2
     f = font(bold, size_px)
     line_h = int(size_px * 1.18)
-    y = int(h * (0.075 if compact else 0.088))
+    y = int(h * (0.062 if big else (0.075 if compact else 0.088)))
     for line in lines:
         draw_text(draw, (w // 2, y), line, f, (255, 255, 255), rtl, lang, anchor="ma")
         y += line_h
 
-    sub_f = font(reg, int(w * (0.0255 if compact else 0.0285)))
+    sub_f = font(reg, int(w * (0.022 if big else (0.0255 if compact else 0.0285))))
     sub_y = y + int(h * 0.008)
     for line in wrap(draw, sub, sub_f, max_w, rtl, lang)[:1 if compact else 2]:
         draw_text(draw, (w // 2, sub_y), line, sub_f, (222, 234, 228), rtl, lang, anchor="ma")
         sub_y += int(sub_f.size * 1.30)
 
     screen = Image.open(screen_path)
-    gap = int(h * (0.030 if compact else 0.035))
-    device_top = max(int(h * (0.20 if compact else 0.235)), sub_y + gap)
-    bottom_margin = int(h * 0.022)
+    gap = int(h * (0.020 if big else (0.030 if compact else 0.035)))
+    device_top = max(int(h * (0.155 if big else (0.20 if compact else 0.235))),
+                     sub_y + gap)
+    bottom_margin = int(h * (0.012 if big else 0.022))
     avail_h = h - device_top - bottom_margin
-    cap_w = int(w * 0.80)
+    cap_w = int(w * (0.92 if big else 0.80))
     pads = int(cap_w * (top_pad_frac + bottom_pad_frac))
     fit_w = int((avail_h - pads) * screen.size[0] / screen.size[1])
     dev_w = min(cap_w, fit_w)
@@ -469,8 +471,8 @@ def main() -> None:
             title, sub = frame[locale]
             compose_frame(os.path.join(ipad_raw, f"{frame['source']}.png"),
                           os.path.join(ipad_out, f"{i:02d}.png"), (2048, 2732),
-                          locale, title, sub, top_pad_frac=0.075,
-                          bottom_pad_frac=0.065)
+                          locale, title, sub, top_pad_frac=0.050,
+                          bottom_pad_frac=0.045, big=True)
 
         # App Store header and search art.
         compose_banner([os.path.join(raw, "01.png"), os.path.join(raw, "02.png")],

@@ -112,7 +112,11 @@ void main() {
       SharedPreferences.setMockInitialValues({'pft_state_v1': _seed(code: code)});
       final prefs = await SharedPreferences.getInstance();
       final key = GlobalKey();
-      tester.view.physicalSize = capturePhysicalSize;
+      // Arabic home is a little taller than the phone canvas: its card wraps
+      // to two lines, which pushes the first list row into the frame edge and
+      // cuts it in half. More viewport, not a scroll, so nothing moves.
+      tester.view.physicalSize =
+          code == 'ar' ? const Size(1080, 2380) : capturePhysicalSize;
       tester.view.devicePixelRatio = capturePixelRatio;
       addTearDown(tester.view.reset);
 
