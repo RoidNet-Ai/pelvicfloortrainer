@@ -553,13 +553,22 @@ ensure_no_fullscreen_ad() {
 # An ad tap can land in Chrome; never judge a tab while another app is
 # in focus. Bring our app back first.
 ensure_app_focus() {
+  local i xml
   ensure_no_fullscreen_ad
-  if ! app_in_focus; then
-    echo "App not in focus (ad click-through?); relaunching MainActivity"
+  for i in 1 2 3; do
+    if app_in_focus; then
+      xml="$(dump_ui focus-check)"
+      if has_text "$xml" "Settings" contains || has_text "$xml" "Today" contains; then
+        return 0
+      fi
+    fi
+    echo "App UI not verified (ad click-through?); back + relaunch MainActivity ($i)"
+    adb shell input keyevent 4 >/dev/null 2>&1 || true
+    sleep 2
     adb shell am start -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
-    sleep 4
+    sleep 5
     ensure_no_fullscreen_ad
-  fi
+  done
 }
 
 # Revisit the native placement (after week 3 in the program list) when
