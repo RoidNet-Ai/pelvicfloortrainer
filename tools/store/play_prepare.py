@@ -600,7 +600,10 @@ def ensure_yearly_trial(s, version):
     body = {"packageName": PKG, "productId": pid, "basePlanId": bp_id,
             "offerId": offer_id,
             "phases": [{"recurrenceCount": 1, "duration": "P1W",
-                        "freeTrial": {}}],
+                        "regionalConfigs": [
+                            {"regionCode": c["regionCode"], "free": {}}
+                            for c in bp.get("regionalConfigs", [])],
+                        "otherRegionsConfig": {"free": {}}}],
             "regionalConfigs": regional,
             "otherRegionsConfig": {"otherRegionsNewSubscriberAvailability": True}}
     r = s.post(f"{BASE}/subscriptions/{pid}/basePlans/{bp_id}/offers",
