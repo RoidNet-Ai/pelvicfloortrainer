@@ -59,7 +59,7 @@ FRAMES = [
         "source": "02",
         "en-US": ("Guided sessions, no screen needed", "Squeeze, rest, repeat"),
         "ar-SA": ("جلسات موجّهة بلا شاشة", "اقبضي، ارتاحي، أعيدي"),
-        "tr-TR": ("Göz serbest, yönlendirilmiş seans", "Sık, dinlen, tekrarla"),
+        "tr-TR": ("Yönlendirilmiş seans, ekrana gerek yok", "Sık, dinlen, tekrarla"),
     },
     {
         "source": "03",

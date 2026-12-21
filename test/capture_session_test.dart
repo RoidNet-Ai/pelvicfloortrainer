@@ -157,8 +157,13 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 600));
-      for (var i = 0; i < 8; i++) {
-        await tester.pump(const Duration(seconds: 1));
+      // Shoot the finished state, not mid-squeeze: the in-progress layout
+      // carries the app's own "Eyes-free: ..." note, and the owner's rule
+      // forbids the word free in any store image, including inside the screen.
+      // The finished view is the same screen with the note gone. App code is
+      // untouched.
+      for (var i = 0; i < 200; i++) {
+        await tester.pump(const Duration(seconds: 5));
       }
       // The harness fails here, not on his phone, if anything overflowed.
       expect(tester.takeException(), isNull);
