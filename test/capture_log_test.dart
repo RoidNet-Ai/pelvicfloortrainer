@@ -136,8 +136,20 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 600));
+      // The log page runs past one screen, so the save button lands on the fold.
+      // End the capture 14 logical px under the button instead of scrolling: the
+      // frame's bottom edge then falls in the gap beneath the button, so the edge
+      // slices whitespace and the button stays whole. Scrolling would push the
+      // day strip off the top in Turkish, which is a longer paragraph.
+      final button = find.byType(FilledButton);
+      final saveBottom = tester.getRect(button).bottom;
+      tester.view.physicalSize = Size(1080, (saveBottom * 3).round() + 42);
+      await tester.pump(const Duration(milliseconds: 300));
       // The harness fails here, not on his phone, if anything overflowed.
       expect(tester.takeException(), isNull);
+      expect(tester.getRect(button).bottom,
+          lessThanOrEqualTo(tester.getRect(find.byType(ListView)).bottom - 13),
+          reason: 'save button must sit fully inside the captured viewport');
       final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(key));
       final file = File('fastlane/screenshots/$locale/raw/04.png');
       await tester.runAsync(() async {
