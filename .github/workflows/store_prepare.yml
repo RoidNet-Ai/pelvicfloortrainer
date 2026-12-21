@@ -50,7 +50,7 @@ on:
       mode:
         description: 'inspect (read only), apply (prepare stores), or apply-products (products only); none submits for review'
         type: choice
-        options: [inspect, apply, apply-products, apply-listings]
+        options: [inspect, apply, apply-products, apply-listings, apply-data-safety]
         default: inspect
       apple_yearly_discount_suffix:
         description: 'Apple yearly-discount suffix; pro_yearly_offer only if asc_prepare printed SUB_FALLBACK_CREATED'

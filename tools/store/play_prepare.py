@@ -36,6 +36,7 @@ exactly the repo set (1 icon, 1 featureGraphic, 8 phoneScreenshots).
 Auth: PLAY_SA_JSON env (the workflow maps secrets.FIREBASE_SA_JSON, the
 shared roidnet-ci service account, onto it). Contents never printed.
 """
+import csv
 import glob
 import hashlib
 import json
@@ -803,17 +804,56 @@ def apply(s, listings_only=False):
     return 0
 
 
+def apply_data_safety(s):
+    """POST docs/store/data-safety.csv via the official write-only
+    dataSafety endpoint. Structural check first: every selected data
+    type needs an explicit ephemeral answer (blank_ephemeral=0).
+    POST 204 is the evidence; there is no read-back."""
+    path = "docs/store/data-safety.csv"
+    with open(path, newline="", encoding="utf-8") as fh:
+        text = fh.read()
+    rows = list(csv.DictReader(text.splitlines()))
+    selected = [r["Response ID (machine readable)"] for r in rows
+                if "DATA_TYPES" in r["Question ID (machine readable)"]
+                and r["Response value"].strip().lower() == "true"]
+    blank = []
+    for kind in selected:
+        eph = [r for r in rows if r["Question ID (machine readable)"] ==
+               f"PSL_DATA_USAGE_RESPONSES:{kind}:PSL_DATA_USAGE_EPHEMERAL"]
+        if not eph or eph[0]["Response value"].strip().lower() not in (
+                "true", "false"):
+            blank.append(kind)
+    print("DATA_SAFETY selected=", selected, "blank_ephemeral=",
+          len(blank), flush=True)
+    if blank:
+        fail(f"data safety blank ephemeral for {blank}")
+        return 1
+    r = s.post(f"https://androidpublisher.googleapis.com"
+               f"/androidpublisher/v3/applications/{PKG}/dataSafety",
+               json={"safetyLabels": text})
+    show("DATA_SAFETY POST", r)
+    if r.status_code != 204:
+        fail(f"data safety POST -> {r.status_code}")
+        return 1
+    print("RESULT Data Safety posted (204, write-only, no read-back).",
+          flush=True)
+    return 0
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "inspect"
     if mode not in ("inspect", "apply", "apply-products",
-                    "apply-listings"):
+                    "apply-listings", "apply-data-safety"):
         raise SystemExit("usage: play_prepare.py "
-                         "inspect|apply|apply-products|apply-listings")
+                         "inspect|apply|apply-products|apply-listings|"
+                         "apply-data-safety")
     s = session()
     if mode == "inspect":
         return inspect(s)
     if mode == "apply-products":
         return apply_products(s)
+    if mode == "apply-data-safety":
+        return apply_data_safety(s)
     return apply(s, listings_only=(mode == "apply-listings"))
 
 
