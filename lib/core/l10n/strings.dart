@@ -364,7 +364,7 @@ class Strings {
       'myPath': 'My path',
       'resetData': 'Erase everything',
       'resetConfirm':
-          'This deletes your sessions, log and report data from this phone. There is no account and no backup.',
+          'This deletes your sessions, log and report data from this phone. There is no account and no copy on a server; a backup file you saved yourself is the only other copy.',
       'aboutTitle': 'About',
       'versionLabel': 'Version',
       'privacy': 'Privacy policy',
@@ -674,7 +674,7 @@ class Strings {
       'myPath': 'مساري',
       'resetData': 'حذف كل شيء',
       'resetConfirm':
-          'هذا يحذف جلساتك وسجلك وبيانات التقرير من هذا الهاتف. لا حساب ولا نسخة احتياطية.',
+          'هذا يحذف جلساتك وسجلك وبيانات التقرير من هذا الهاتف. لا حساب ولا نسخة على خادم؛ وملف النسخة الذي حفظته بنفسك هو النسخة الأخرى الوحيدة.',
       'aboutTitle': 'حول التطبيق',
       'versionLabel': 'الإصدار',
       'privacy': 'سياسة الخصوصية',

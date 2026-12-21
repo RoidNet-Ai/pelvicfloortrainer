@@ -7,7 +7,7 @@ class AppConfig {
   static const String packageName = 'com.roidnet.pelvicfloortrainer';
   static const String packageSuffix = 'pelvicfloortrainer';
   static const String appNameEn = 'Pelvic Floor Trainer: Kegel';
-  static const String appNameAr = 'تمارين كيجل: قاع الحوض';
+  static const String appNameAr = 'تمارين قاع الحوض';
   static const String appNameTr = 'Pelvik Taban Egzersizleri';
   static const String developerName = 'RoidNet';
 

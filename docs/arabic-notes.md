@@ -66,11 +66,14 @@ that follow, holds from 3 to 10 seconds, the recovery day every seventh day,
 the 7-day trial wording, the auto-renew sentence, and every country block that
 says which health authority states the dose and which does not.
 
-Not changed, and it is his call: the launcher name is «تمارين كيجل: قاع الحوض»
-against "Pelvic Floor Trainer" in English, and Kegel appears nowhere else in the
-app. That is a store-name decision, not a translation.
+## Settled the same day
 
-Open, and it is an English problem rather than an Arabic one: `resetConfirm`
-says "There is no account and no backup" while the app ships a backup feature.
-The Arabic mirrors the English faithfully. Both should probably say there is no
-server copy and that the backup file is the reader's own.
+- The launcher name is «تمارين قاع الحوض», aligned with "Pelvic Floor Trainer".
+  It had been «تمارين كيجل: قاع الحوض», and Kegel appears nowhere inside the
+  app, so a reader tapping a Kegel icon landed in an app that never says the
+  word. If Kegel is worth having for search it belongs in the store title, not
+  on the icon.
+- `resetConfirm` said "There is no account and no backup" while the app ships a
+  backup feature. That was an English defect and the Arabic mirrored it
+  faithfully. Both now say there is no account and no copy on a server, and
+  that a backup file the reader saved is the only other copy.
