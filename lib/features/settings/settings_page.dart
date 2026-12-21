@@ -21,11 +21,24 @@ import '../../core/state/entitlements.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 
-class SettingsPage extends ConsumerWidget {
+class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends ConsumerState<SettingsPage> {
+  late final Future<String> _versionFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _versionFuture = _version();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final p = AppPalette.of(context);
     final state = ref.watch(appProvider);
     final notifier = ref.read(appProvider.notifier);
@@ -237,7 +250,7 @@ class SettingsPage extends ConsumerWidget {
                 ),
                 Divider(color: p.line),
                 FutureBuilder<String>(
-                  future: _version(),
+                  future: _versionFuture,
                   builder: (context, snap) => NavRow(
                     icon: Icons.info_outline_rounded,
                     label: context.tr('versionLabel'),
