@@ -144,7 +144,9 @@ def repo_images(lang):
         "icon": [os.path.join(folder, "icon.png")],
         "featureGraphic": [os.path.join(folder, "featureGraphic.png")],
         "phoneScreenshots": sorted(
-            glob.glob(os.path.join(folder, "phoneScreenshots", "*.png"))),
+            glob.glob(os.path.join(folder, "phoneScreenshots", "*.png"))
+            or glob.glob(os.path.join(folder, "phoneScreenshots",
+                                      "designed", "*.png"))),
     }
     for kind, files in images.items():
         for path in files:

@@ -862,6 +862,11 @@ def ensure_screenshots(c, vlocs):
             files = sorted(f for f in glob.glob(
                 f"fastlane/screenshots/{locale}/{subdir}/*.png")
                 if os.path.basename(f)[0].isdigit())[:10]
+            if len(files) < 10:  # Omar layout: tr-TR folder for tr
+                alt = {"tr": "tr-TR"}.get(locale, locale)
+                files = sorted(f for f in glob.glob(
+                    f"fastlane/screenshots/{alt}/{subdir}/*.png")
+                    if os.path.basename(f)[0].isdigit())[:10]
             if len(files) < 10:
                 fail(f"screenshots {locale} {dtype}: only {len(files)} "
                      f"repo files in {subdir}, want 10")
@@ -929,6 +934,12 @@ def ensure_creative(c, app, vlocs):
                 print("creative exists", locale, ptype, flush=True)
                 continue
             path = f"fastlane/screenshots/{locale}/designed/{filename}"
+            if not os.path.exists(path):  # Omar layout: header.png/search.png
+                alt = {"tr": "tr-TR"}.get(locale, locale)
+                short = "header.png" if "header" in filename else "search.png"
+                cand = f"fastlane/screenshots/{alt}/{short}"
+                if os.path.exists(cand):
+                    path = cand
             if not os.path.exists(path):
                 fail(f"creative file missing {path}")
                 continue
