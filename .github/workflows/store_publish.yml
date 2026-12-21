@@ -22,7 +22,7 @@ on:
       version_code:
         description: 'Android version code / AAB release suffix'
         required: false
-        default: '2'
+        default: '4'
 
 permissions:
   contents: read
@@ -38,6 +38,7 @@ env:
   ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
   ASC_VERSION: '1.1'
   ASC_COPYRIGHT: '2026 RoidNet'
+  ASC_BUILD_NUMBER: '4'
 
 jobs:
   play:
@@ -57,7 +58,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
-          tag = "v1.1.0-${{ inputs.version_code }}"
+          tag = "v1.1.2-${{ inputs.version_code }}"
           req = urllib.request.Request(
               f"https://api.github.com/repos/${{ github.repository }}/releases/tags/{tag}",
               headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
