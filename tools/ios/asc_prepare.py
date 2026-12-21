@@ -779,7 +779,7 @@ def ensure_localizations(c, ver, info, vlocs, ilocs):
                 rel_name = ("appStoreVersion" if kind.startswith("appStore")
                             else "appInfo")
                 st, d = c.call("POST", f"/v1/{kind}", {"data": {
-                    "type": kind, "attributes": {"locale": locale},
+                    "type": kind, "attributes": {"locale": locale, **{k: v for k, v in attrs.items() if v is not None and k != "whatsNew"}},
                     "relationships": {rel_name: {
                         "data": {"type": parent_kind, "id": parent_id}}}}})
                 if st >= 300:

@@ -1,10 +1,10 @@
 APP REVIEW NOTES - Pelvic Floor Trainer: Kegel (com.roidnet.pelvicfloortrainer)
 
 PURPOSE AND AUDIENCE
-Guided pelvic floor exercise programme for adults: a 12-week plan, three sessions a day, four paths (men, women, prenatal, postpartum), audio/vibration/screen cues, reminders, a symptom log (leaks, pads, urgency, pain), and a 12-week PDF report. The dose and its source are stated in the app: NICE guideline NG123 recommendations 1.4.4 and 1.4.5, with a link. English, Arabic and Turkish, changeable in Settings.
+Guided pelvic floor programme for adults: 12-week plan, three sessions a day, four paths (men, women, prenatal, postpartum), audio/vibration/screen cues, reminders, symptom log, 12-week PDF report. Dose source stated in app: NICE NG123 rec. 1.4.4 and 1.4.5, with link. English, Arabic, Turkish.
 
 NO ACCOUNT / DEMO ACCESS
-No account, no sign-in, no demo credentials. First launch shows short onboarding (path, reminder times, language) and a health note that must be accepted, then the Today screen. Sessions and log stay on the device; there is no backend and no cloud copy.
+No account or demo credentials. First launch: short onboarding (path, reminders, language), health note to accept, then Today. Sessions and log stay on device; no backend.
 
 FREE VS PAID - HOW TO REACH IT
 Free forever: weeks 1 and 2, a daily beginner session after that, reminders, the symptom log, the stop-if-it-hurts screen and basic progress. Weeks 3-12 and the 12-week report are locked and marked. Tapping a locked week, the report, or Settings > Subscription opens the paywall. Closing the first paywall shows discounted yearly and lifetime offers with real store prices; closing that returns to the app. Restore Purchases, Terms of Use and Privacy Policy are on the paywall. A rewarded video (card on Today and Programme) opens one more week for 7 days. If the store is unreachable, paid weeks stay locked and the free tier remains open.
@@ -24,13 +24,13 @@ EXTERNAL SERVICES
 - Apple In-App Purchase for the six products above.
 - RevenueCat validates purchases and manages the Pro entitlement; no user account, only an anonymous app-user id and receipts.
 - Google AdMob in the free tier only, health-safe placements: banner above the bottom bar outside sessions, interstitial only after a completed session, app-open only on warm resume, native ads labelled "Ad" in the programme list, rewarded ad to open one more week. Never an ad inside a session and never in the symptom log. Pro removes all ads.
-- App Tracking Transparency prompt before any personalised ad request, then Google UMP consent where required (EEA/UK). If denied, only non-personalised ads. No analytics, backend, or AI service. Health entries are never uploaded.
+- Non-personalised ads only: no App Tracking Transparency prompt and no tracking declaration. Google UMP consent where required (EEA/UK). No analytics, backend, or AI service. Health entries are never uploaded.
 
 REGIONAL DIFFERENCES
 Same app, content, free/paid split and price structure in every region. Only language (English/Arabic/Turkish) and localised store price differ. Contact follows UI language: Arabic shows a WhatsApp button; English/Turkish lead with support email.
 
 MEDICAL / REGULATED POSITION
-General wellness exercise app, not a medical device; it does not diagnose, treat, cure, prevent or monitor any condition and is not affiliated with NICE, the NHS, or any clinic. The description, onboarding and health note say supervised training with a pelvic health physiotherapist is the first-line treatment in the guideline the app follows, tell users to stop if an exercise hurts, and direct pain, heaviness, pressure, bleeding or worsening leaking to a clinician. Prenatal/postpartum paths use gentler holds and no breath holding. No health data leaves the device; no HealthKit.
+General wellness app, not a medical device; does not diagnose, treat, cure, prevent or monitor any condition; not affiliated with NICE, NHS, or any clinic. App says supervised training with a pelvic health physiotherapist is first-line treatment, stop if it hurts, and see a clinician for pain, heaviness, pressure, bleeding or worsening leaking. Prenatal/postpartum: gentler holds, no breath holding. No HealthKit.
 
 CONTACT
 Support: info@roidnet.com
