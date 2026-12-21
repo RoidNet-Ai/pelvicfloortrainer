@@ -863,7 +863,7 @@ def apply_bundle_internal(s):
         return 1
     vc = str(r.json().get("versionCode"))
     print("BUNDLE versionCode", vc)
-    rel = {"name": "1.1.1", "versionCodes": [vc], "status": "draft",
+    rel = {"name": "1.1.2", "versionCodes": [vc], "status": "draft",
            "releaseNotes": release_notes()}
     r = s.put(f"{BASE}/edits/{eid}/tracks/internal",
               json={"track": "internal", "releases": [rel]})
