@@ -45,3 +45,32 @@ Arabic was already right.
 pair set was not read at all. Inside it, the strings in the sections above are
 the ones that failed a check; the rest passed a comparison against their
 English, which is not the same as a full review by a reader.
+
+## Second read, 21 December 2026 (every pair, both languages)
+
+The first section records a pass that extracted 0 pairs - the whole app was
+unread. This pass read all 279 pairs: the entire string table, the source
+labels, the limits and the paywall.
+
+Strings changed: 2, both Arabic.
+
+- `dose44` quotes NICE NG123 1.4.4 and had dropped "pelvic floor muscle" from
+  "supervised pelvic floor muscle training". The quoted line now names the
+  muscle; a quoted guideline is not ours to shorten.
+- `restDaySub` said «تمرّن إن كنت مرتاحًا» for "train anyway if you feel well".
+  مرتاح is comfortable, not well. Now «إن كنت بخير».
+
+Read and found correct, so recorded here rather than changed: the dose (8
+contractions, three times a day, twelve weeks), the two free weeks and the ten
+that follow, holds from 3 to 10 seconds, the recovery day every seventh day,
+the 7-day trial wording, the auto-renew sentence, and every country block that
+says which health authority states the dose and which does not.
+
+Not changed, and it is his call: the launcher name is «تمارين كيجل: قاع الحوض»
+against "Pelvic Floor Trainer" in English, and Kegel appears nowhere else in the
+app. That is a store-name decision, not a translation.
+
+Open, and it is an English problem rather than an Arabic one: `resetConfirm`
+says "There is no account and no backup" while the app ships a backup feature.
+The Arabic mirrors the English faithfully. Both should probably say there is no
+server copy and that the backup file is the reader's own.
