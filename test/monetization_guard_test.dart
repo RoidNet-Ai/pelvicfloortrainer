@@ -133,7 +133,7 @@ void main() {
     expect(plist.contains('NSUserTrackingUsageDescription'), isFalse);
     final privacy = read('ios/Runner/PrivacyInfo.xcprivacy');
     expect(privacy.contains('<key>NSPrivacyTracking</key>\n\t<false/>'), isTrue);
-    expect('NSPrivacyCollectedDataType>'.allMatches(privacy).length, 9);
+    expect('NSPrivacyCollectedDataTypeLinked'.allMatches(privacy).length, 9);
     expect(privacy.contains('doubleclick'), isFalse);
     expect(plist.contains('GADApplicationIdentifier'), isTrue);
     expect(File('assets/plan/plans.json').existsSync(), isFalse);
