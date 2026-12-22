@@ -258,7 +258,7 @@ class _SessionPageState extends ConsumerState<SessionPage>
     final accent = phase.kind == PhaseKind.squeeze ? p.sea : p.sand;
     final counter = phase.flick > 0
         ? context.tr('quickFlicks')
-        : '${context.d('${phase.contraction}')} / ${context.d('${_plan.contractions}')}';
+        : '${context.d('${phase.contraction}')} ${context.tr('of')} ${context.d('${_plan.contractions}')}';
 
     return Column(
       children: [

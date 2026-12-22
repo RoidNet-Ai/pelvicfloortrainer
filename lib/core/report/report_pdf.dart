@@ -149,7 +149,7 @@ Future<Uint8List> buildReportPdf({
         row(labels['bestHold'] ?? 'Longest hold',
             '${numbers.bestHold} s'),
         row(labels['weeksCompleted'] ?? 'Weeks completed',
-            '${numbers.weeksDone} / 12'),
+            '${numbers.weeksDone} ${labels['of'] ?? '/'} 12'),
         pw.SizedBox(height: 16),
         pw.Text(labels['symptoms'] ?? 'Symptoms',
             style: pw.TextStyle(
