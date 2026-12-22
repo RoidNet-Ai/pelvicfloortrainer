@@ -96,6 +96,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --quiet pyjwt cryptography requests pillow
+      - name: Release type gate (releaseType must be AFTER_APPROVAL)
+        if: inputs.target == 'apple-submit'
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tools/ios/asc_release_type_gate.py "$BUNDLE_ID" "*"
+
       - name: Apple ${{ inputs.target }}
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
