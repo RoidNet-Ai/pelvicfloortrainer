@@ -335,7 +335,7 @@ def submit(c, st):
         code, _ = c.call("PATCH", f"/v1/appStoreVersions/{ver['id']}",
                          {"data": {"type": "appStoreVersions",
                                    "id": ver["id"],
-                                   "attributes": {"releaseType": "MANUAL"}}})
+                                   "attributes": {"releaseType": "AFTER_APPROVAL"}}})
         print("releaseType -> MANUAL", code, flush=True)
         if code >= 300:
             fail("set MANUAL failed")
