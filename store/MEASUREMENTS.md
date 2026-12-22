@@ -18,3 +18,13 @@ word between them, the 'of' string already in the table (en "of", ar "من", tr 
 commit ad84e42 on arabic-bidi-numbers rather than invented here. The PDF's "weeks completed" line
 has the same shape and the same fix on that branch. The composed frame is where you find out,
 because it is the first place the string is read the way a buyer reads it.
+
+## The tablet layout is not the phone layout enlarged
+
+At tablet width the ring was a fixed 320-point box whose painter sizes the circle off the box
+width, so on a 1032-point canvas the ring was drawn at 0.46 x 1032 in a 320-tall box and the note
+and buttons sat at the bottom of a tall empty column. The session screen now has a breakpoint at
+shortestSide 600: the ring is a square sized to min(0.62 x width, 0.52 x height), capped by a
+560-point column, and the counter, dots, ring, note and buttons are one composition centred in
+the height. The phone layout is untouched, and that is measured, not assumed: after the change the
+phone captures re-shot byte-identical.
