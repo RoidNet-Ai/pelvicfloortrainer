@@ -260,7 +260,24 @@ class _SessionPageState extends ConsumerState<SessionPage>
         ? context.tr('quickFlicks')
         : '${context.d('${phase.contraction}')} ${context.tr('of')} ${context.d('${_plan.contractions}')}';
 
-    return Column(
+    // Tablet layout: the ring is sized against the shorter side of the screen
+    // and the note and the buttons sit under it, in the same composition. The
+    // phone layout is untouched - 320 is what it always was, and the width
+    // there is the padded content width, which is exactly 320 on a 360pt phone.
+    final media = MediaQuery.sizeOf(context);
+    final wide = media.shortestSide >= 600;
+    final ringSide = wide
+        ? (media.width * 0.62 < media.height * 0.52
+            ? media.width * 0.62
+            : media.height * 0.52)
+        : 320.0;
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: wide ? 560 : double.infinity),
+        child: Column(
+      mainAxisAlignment:
+          wide ? MainAxisAlignment.center : MainAxisAlignment.start,
       children: [
         const SizedBox(height: 6),
         Text(
@@ -280,7 +297,8 @@ class _SessionPageState extends ConsumerState<SessionPage>
         ),
         const SizedBox(height: 18),
         SizedBox(
-          height: 320,
+          width: ringSide,
+          height: ringSide,
           child: AnimatedBuilder(
             animation: Listenable.merge([_drain, _breath]),
             builder: (context, _) {
@@ -350,7 +368,7 @@ class _SessionPageState extends ConsumerState<SessionPage>
             },
           ),
         ),
-        const Spacer(),
+        if (wide) const SizedBox(height: 28) else const Spacer(),
         NoteLine(context.tr('eyesFree')),
         const SizedBox(height: 16),
         Row(
@@ -377,6 +395,8 @@ class _SessionPageState extends ConsumerState<SessionPage>
           ],
         ),
       ],
+        ),
+      ),
     );
   }
 

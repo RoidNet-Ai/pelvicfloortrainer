@@ -159,7 +159,7 @@ class Strings {
       'painTitle': 'If it hurts',
       'painBody':
           'Stop. Pain is not part of the programme. If it continues, or you feel heaviness, pressure or bleeding, speak to a clinician before training again.',
-      'eyesFree': 'Eyes-free: the phone can stay in your pocket. The cue is a tone and a buzz.',
+      'eyesFree': 'No need to look: the phone can stay in your pocket. The cue is a tone and a buzz.',
       'pauseLabel': 'Pause',
       'resumeLabel': 'Resume',
       'contractionsLabel': 'Contractions',
@@ -481,7 +481,7 @@ class Strings {
       'painTitle': 'إذا كان هناك ألم',
       'painBody':
           'توقف. الألم ليس جزءًا من البرنامج. إذا استمر، أو شعرت بثقل أو ضغط أو نزيف، راجع طبيبًا قبل أن تعود للتمرين.',
-      'eyesFree': 'بدون نظر: يمكن أن يبقى الهاتف في جيبك. الإشارة نغمة واهتزاز.',
+      'eyesFree': 'لا حاجة للنظر: يمكن أن يبقى الهاتف في جيبك. الإشارة نغمة واهتزاز.',
       'pauseLabel': 'إيقاف مؤقت',
       'resumeLabel': 'متابعة',
       'contractionsLabel': 'الانقباضات',
@@ -793,7 +793,7 @@ class Strings {
       'painTitle': 'Ağrı olursa',
       'painBody':
           'Durun. Ağrı programın parçası değil. Ağrı sürerse ya da ağırlık, baskı veya kanama olursa yeniden çalışmadan önce bir hekime danışın.',
-      'eyesFree': 'Bakmadan: telefon cebinizde kalabilir. İşaret bir ton ve titreşim.',
+      'eyesFree': 'Bakmaya gerek yok: telefon cebinizde kalabilir. İşaret bir ton ve titreşim.',
       'pauseLabel': 'Duraklat',
       'resumeLabel': 'Devam',
       'contractionsLabel': 'Kasılmalar',
