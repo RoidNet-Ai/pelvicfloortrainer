@@ -181,7 +181,7 @@ def main():
     if ver["attributes"].get("releaseType") != "MANUAL":
         c.call("PATCH", f"/v1/appStoreVersions/{ver['id']}", {"data": {
             "type": "appStoreVersions", "id": ver["id"],
-            "attributes": {"releaseType": "MANUAL"}}})
+            "attributes": {"releaseType": "AFTER_APPROVAL"}}})
         print("releaseType set MANUAL", flush=True)
 
     existing = find_build(c, app, short, number)
