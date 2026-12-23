@@ -49,3 +49,7 @@ concurrency:
 jobs:
   check:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-check.yml@main
+    with:
+      # This repo's composer writes its own tree; the check follows the frames
+      # rather than the frames moving to suit the check.
+      store_sets: "fastlane/screenshots/*/designed fastlane/screenshots/*/designed-1179x2556 fastlane/screenshots/*/ipad13 fastlane/metadata/android/*/images/phoneScreenshots/designed"
