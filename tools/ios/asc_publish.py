@@ -171,9 +171,14 @@ def replace_creative(c, st):
                 fail(f"delete placement {p['id']} -> {code}")
         for ptype, filename in ap.CREATIVE.items():
             short = "header.png" if "header" in filename else "search.png"
-            path = f"fastlane/screenshots/{LOCALE_DIR[locale]}/{short}"
+            # designed/ first, the locale short name as the fallback: the same
+            # order asc_prepare.py resolves in. With the orders opposite, a repo
+            # holding both files would have prepare upload one creative and
+            # publish read the other, and nothing would complain - the store
+            # would show whichever ran last.
+            path = f"fastlane/screenshots/{LOCALE_DIR[locale]}/designed/{filename}"
             if not os.path.exists(path):
-                path = f"fastlane/screenshots/{LOCALE_DIR[locale]}/designed/{filename}"
+                path = f"fastlane/screenshots/{LOCALE_DIR[locale]}/{short}"
             with open(path, "rb") as fh:
                 data = fh.read()
             name = (path.replace("/", "_") + "_"
