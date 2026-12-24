@@ -100,3 +100,22 @@ two strings, both now fixed:
 - English fixed too: `beginnerSessionNote` said "part of Pro" where the app has
   no Pro, only a subscription; the Arabic already said الاشتراك. The Turkish
   line still says Pro and was left for a Turkish pass.
+
+## Correction, same day: the support message is not the English message
+
+The note above says the Arabic WhatsApp message contradicted its English and
+was replaced with an app-support line. That was wrong, and it is corrected
+here so nobody repeats it.
+
+The difference is deliberate. skills/flutter/reference/roidnet-standards.md and
+the app's own test/owner_rules_guard_test.dart both say: Arabic UI gets one
+WhatsApp button carrying the app-development message; English/US UI gets the
+support email first and never a message selling development services
+(2026-12-18). The English "I need help with the app" is the US rule, not the
+translation of the Arabic. Replacing the Arabic with the English meaning would
+have broken the app's owner-rules guard.
+
+What was actually wrong was the grammar at the end of the message: «خدمات تطوير
+التطبيقات مخصصة» left مخصصة with nothing to agree with. The message is restored
+in full and now reads «وأرغب في الاستفسار عن خدمات تطوير التطبيقات المخصصة.»
+The guard test's substring still matches.
