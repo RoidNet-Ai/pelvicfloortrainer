@@ -76,3 +76,27 @@ docMohPost) and both were read too.
 The inline Arabic in the five feature files - programme_page, log_page,
 report_page, onboarding_page, paywall_page - plus app_config and the settings
 section. That is the remaining work in this app; the string table is done.
+
+## Correction to "Not yet read", same day
+
+The five feature pages carry no inline Arabic prose. What the earlier grep
+counted in programme_page, log_page, report_page, onboarding_page, paywall_page
+and settings_page was punctuation and the language names العربية / Türkçe, not
+sentences. So the string table was the whole of this app's Arabic apart from
+two strings, both now fixed:
+
+- `resetConfirm` told the user "There is no account and no backup" in both
+  languages, while Settings ships a backup and restore. That is the dialog a
+  person reads right before erasing their data, so it was the one screen most
+  likely to cost someone their record. Now: no account and no cloud copy, and
+  export a backup first if you want to keep it. Both languages changed.
+- The WhatsApp support message in lib/core/config/app_config.dart said
+  «أنا قادم من تطبيق ... وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة»
+  against an English that only says "I need help with the app". The Arabic was
+  a word-for-word calque and ungrammatical at the end (مخصصة has nothing to
+  agree with). Now «مرحبًا، أحتاج مساعدة في تطبيق ...», which is what the
+  English says. This template is shared across the RoidNet apps and should be
+  fixed in the template, not app by app.
+- English fixed too: `beginnerSessionNote` said "part of Pro" where the app has
+  no Pro, only a subscription; the Arabic already said الاشتراك. The Turkish
+  line still says Pro and was left for a Turkish pass.

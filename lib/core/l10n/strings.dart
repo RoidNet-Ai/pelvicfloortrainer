@@ -332,7 +332,7 @@ class Strings {
       'rateApp': 'Rate the app',
       'emailSupport': 'Email support',
       'contactWhatsApp': 'WhatsApp',
-      'beginnerSessionNote': 'Your free daily beginner session stays open. Weeks 3 to 12 are part of Pro.',
+      'beginnerSessionNote': 'Your free daily beginner session stays open. Weeks 3 to 12 are part of the subscription.',
       'disclaimerTitle': 'Before you start',
       'disclaimerBody':
           'This app teaches pelvic floor muscle training. It is not a medical device, it does not diagnose, and it does not treat or cure any condition. It does not replace a pelvic health physiotherapist, who is the first-line treatment in the guideline this app follows. Stop if an exercise hurts, and speak to a clinician about pain, heaviness, pressure, bleeding, or leaking that gets worse.',
@@ -365,7 +365,7 @@ class Strings {
       'myPath': 'My path',
       'resetData': 'Erase everything',
       'resetConfirm':
-          'This deletes your sessions, log and report data from this phone. There is no account and no backup.',
+          'This deletes your sessions, log and report data from this phone. There is no account and no cloud copy, so export a backup first if you want to keep it.',
       'aboutTitle': 'About',
       'versionLabel': 'Version',
       'privacy': 'Privacy policy',
@@ -676,7 +676,7 @@ class Strings {
       'myPath': 'مساري',
       'resetData': 'حذف كل شيء',
       'resetConfirm':
-          'هذا يحذف جلساتك وسجلك وبيانات التقرير من هذا الهاتف. لا حساب ولا نسخة احتياطية.',
+          'هذا يحذف جلساتك وسجلك وبيانات التقرير من هذا الهاتف. لا حساب ولا نسخة في السحابة، فاحفظ نسخة احتياطية أولًا إن أردت الاحتفاظ بها.',
       'aboutTitle': 'حول التطبيق',
       'versionLabel': 'الإصدار',
       'privacy': 'سياسة الخصوصية',
