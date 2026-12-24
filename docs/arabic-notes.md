@@ -45,3 +45,34 @@ Arabic was already right.
 pair set was not read at all. Inside it, the strings in the sections above are
 the ones that failed a check; the rest passed a comparison against their
 English, which is not the same as a full review by a reader.
+
+## Second pass, 24 Dec: the string table, read whole
+
+lib/core/l10n/strings.dart: 275 English keys, all 275 read against their Arabic,
+key by key, in order. Two Arabic-only keys exist (countryDoseBorrowed,
+docMohPost) and both were read too.
+
+### Fixed
+
+- `sourcesDisclaimer` dropped "or prevent": the English says the app does not
+  diagnose, treat, cure or prevent any condition; the Arabic said three of the
+  four. Now «ولا يشخّص ولا يعالج ولا يشفي ولا يقي أي حالة». The other disclaimer
+  (`disclaimerBody`) matches its own English and was left alone.
+
+### Checked and correct, worth knowing
+
+- `beginnerSessionNote` says الاشتراك where the English says "Pro". The Arabic
+  is right and the English is the one off the word list (subscription =
+  الاشتراك, never Pro). Not changed here; it is an English fix.
+- `resetConfirm` says "There is no account and no backup" in both languages,
+  but the app has a backup feature in Settings. Same stale claim in both, so
+  it is not an Arabic defect - but it is wrong in both.
+- Every number in the table matches: 8 contractions, three sessions, 12 weeks,
+  two free weeks, holds 3 to 10 seconds, the 7-day trial, the 1.4.4 to 1.4.7
+  recommendation range, 10 seconds of hold in the NHS line.
+
+### Not yet read
+
+The inline Arabic in the five feature files - programme_page, log_page,
+report_page, onboarding_page, paywall_page - plus app_config and the settings
+section. That is the remaining work in this app; the string table is done.
