@@ -10,7 +10,7 @@ claims are the ones verified in `docs/country-sources.md`.
 ## English
 
 - **Name (27):** Pelvic Floor Trainer: Kegel
-- **Subtitle, Apple (29):** The dose, stated. Two weeks free.
+- **Subtitle, Apple (29):** The dose, stated.
 - **Short description, Play (78):** Pelvic floor sessions, three a day. Two weeks free, then subscribe.
 - **Keywords, Apple (99):** kegel,pelvic floor,pelvic floor exercises,kegel exercises,incontinence,bladder,postpartum,prenatal
 
@@ -43,7 +43,7 @@ No account. No cloud. Your entries stay on your phone.
 ## Arabic
 
 - **Name (22):** تمارين كيجل: قاع الحوض
-- **Subtitle, Apple (28):** الجرعة مكتوبة. أسبوعان مجانًا.
+- **Subtitle, Apple (28):** الجرعة مكتوبة.
 - **Short description, Play (72):** ثلاث جلسات قاع حوض يوميًا. أسبوعان مجانًا ثم اشتراك.
 - **Keywords, Apple:** تمارين كيجل,قاع الحوض,تمارين الحوض,سلس البول,بعد الولادة,الحمل,المثانة
 
