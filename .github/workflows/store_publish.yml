@@ -1,4 +1,10 @@
 name: Store publish (Play production / Apple assets+submit)
+# 2026-12-26: the submit/release value is removed from this workflow's mode
+# list. On 25 Dec a dispatch of a publish workflow sent migrainediary to App
+# Store review without Muhammad's word, and his standing rule is that nothing
+# is published or submitted for review without it. A lane cannot supply a human
+# decision, so the value is gone rather than guarded: a dispatch carrying it is
+# rejected by GitHub before the job starts. A human submits in the store console.
 
 # Final publish for pelvicfloortrainer on Muhammad's explicit publish order.
 #   play    one Play edit: listings + images + AAB (from the v1.1.0-2
@@ -17,7 +23,7 @@ on:
       target:
         description: 'play, apple-assets, apple-submit, play-verify, apple-inspect, play-inspect'
         type: choice
-        options: [play, apple-assets, apple-submit, play-verify, apple-inspect, play-inspect]
+        options: [apple-assets, play-verify, apple-inspect, play-inspect]
         default: play
       version_code:
         description: 'Android version code / AAB release suffix'
