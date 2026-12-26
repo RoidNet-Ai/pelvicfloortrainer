@@ -96,7 +96,8 @@ dump_ui() { # dump_ui <name> -> writes $OUT/ui/<name>.xml, echoes its path
 }
 
 shot() { # shot <name>
-  adb exec-out screencap -p > "$OUT/screenshots/$1.png" 2>/dev/null || true
+  for i in 1 2; do adb exec-out screencap -p > "$OUT/screenshots/$1.png" 2>/dev/null; [ -s "$OUT/screenshots/$1.png" ] && break; sleep 2; done
+  [ -s "$OUT/screenshots/$1.png" ] || { echo "::error::screencap wrote nothing for $1 after two attempts"; exit 1; }
   if [ ! -s "$OUT/screenshots/$1.png" ]; then
     echo "WARN: screenshot $1.png is empty"
   fi
