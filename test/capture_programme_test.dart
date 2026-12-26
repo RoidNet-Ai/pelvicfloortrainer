@@ -103,6 +103,20 @@ Future<void> _loadFonts() async {
 }
 
 void main() {
+  // A plain `flutter test` must not write committed store art. This file writes
+  // into fastlane/screenshots/<locale>/raw/, a shipped path, so every suite run
+  // rewrote it. The capture pass runs when a person asks for it:
+  //
+  //   CAPTURE_RAW=1 flutter test test/capture_home_test.dart
+  //
+  // Without it the file is skipped and says so, rather than passing quietly.
+  if (Platform.environment['CAPTURE_RAW'] != '1') {
+    test('capture the store raw frames', () {},
+        skip: 'set CAPTURE_RAW=1 to render the raw frames into '
+            'fastlane/screenshots: a plain test run does not write store art');
+    return;
+  }
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await _loadFonts();
