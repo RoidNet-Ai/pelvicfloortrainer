@@ -34,7 +34,13 @@ if (admobAppId.isEmpty()) {
         "  Pass -PrequireAdmobAppId=true to make this a build failure.",
         "==============================================================",
     ).joinToString("\n")
-    if ((project.findProperty("requireAdmobAppId") as String?) == "true") {
+    // An empty id is not "ads off": the MobileAds SDK reads the application id from the
+    // merged manifest at process start and throws before the first screen, so a release
+    // built without one closes on launch. Debug and proof builds may run with ads off;
+    // a release build must carry a real id or fail here.
+    val wantsRelease = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) } ||
+        System.getenv("ADMOB_RELEASE") == "true"
+    if (wantsRelease || (project.findProperty("requireAdmobAppId") as String?) == "true") {
         throw GradleException(admobMessage)
     }
     logger.warn(admobMessage)
